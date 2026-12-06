@@ -83,8 +83,8 @@ export const faqs: FaqItem[] = [
   {
     question: "How do you use variable reward schedules to improve retention ethically?",
     answer:
-      "Reward the behavior the user actually wants, not raw time in the app, and give every loop a clear stopping point. Sina Dehesh's Dopamine Box simulates the exploitative version — near-misses, shard progress and scarcity tags — so the pattern can be recognised, while OopsCupid uses a gentler variable daily challenge.",
-    proof: ["dopamine-box", "oopscupid"],
+      "Reward the behavior the user actually wants, not raw time in the app, and give every loop a clear stopping point. Sina Dehesh's Dopamine Box simulates the exploitative version — near-misses, shard progress and scarcity tags — so the pattern can be recognised, while OopsCupid uses a gentler variable daily challenge. Middlemost, a free prediction game, drops the streak altogether: a flat daily top-up means a missed day costs nothing.",
+    proof: ["dopamine-box", "oopscupid", "middlemost"],
   },
   {
     question: "How do you build an app blocker that people don't uninstall?",

@@ -35,6 +35,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const focus: Record<string, string> = {
   costly: "object-left",
   "app-lockers": "object-left",
+  middlemost: "object-left",
 };
 
 export function liveLabel(c: CaseStudy) {

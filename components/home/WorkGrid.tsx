@@ -3,7 +3,7 @@ import { DeckCard, WorkRow } from "@/components/work/WorkTile";
 import { publishedCaseStudies, type CaseStudy } from "@/lib/content";
 
 /** Apps in deck order, then the games (their own section). */
-const appsOrder = ["costly", "app-lockers", "oopscupid", "debubble", "daily-sublime"];
+const appsOrder = ["costly", "app-lockers", "middlemost", "oopscupid", "debubble", "daily-sublime"];
 /** Games with a silent preview loop come first, so the homepage shows them moving. */
 export const gamesOrder = ["gem-jar", "zombie-bomber", "the-loop", "merge-farmstead"];
 
