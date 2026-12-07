@@ -213,6 +213,8 @@ export const education = [
 ];
 
 export const certifications = [
+  { name: "Semrush Social Media Marketing Crash Course", issuer: "Semrush" },
+  { name: "HubSpot Digital Marketing", issuer: "HubSpot" },
   { name: "Google UX Design", issuer: "Google" },
   { name: "Google Data Analytics", issuer: "Google" },
   { name: "Generative AI for Data Scientists", issuer: "IBM" },
