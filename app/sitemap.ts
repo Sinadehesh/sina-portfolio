@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { articlePath, articlesIn, getArticles, topicPath, topics } from "@/lib/articles";
 import { publishedCaseStudies } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
+import { italianCaseStudyPaths } from "@/lib/case-studies-it";
 import { loZioPaths } from "@/lib/lozio";
 import { playableGames, playPath } from "@/lib/play";
 import { absoluteUrl, caseStudyPath } from "@/lib/schema";
@@ -21,7 +22,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/consumer-psychology"), lastModified, priority: 1 },
     ...expertise.map((e) => ({ url: absoluteUrl(e.path), lastModified, priority: 0.9 })),
     { url: absoluteUrl("/work"), lastModified, priority: 0.9 },
-    ...publishedCaseStudies.map((c) => ({ url: absoluteUrl(caseStudyPath(c.slug)), lastModified, priority: 0.8 })),
+    ...publishedCaseStudies.flatMap((c) => {
+      const en = absoluteUrl(caseStudyPath(c.slug));
+      const it = italianCaseStudyPaths[c.slug] ? absoluteUrl(italianCaseStudyPaths[c.slug]) : undefined;
+      if (!it) return [{ url: en, lastModified, priority: 0.8 }];
+      const alternates = { languages: { en, it } };
+      return [
+        { url: en, lastModified, priority: 0.8, alternates },
+        { url: it, lastModified, priority: 0.8, alternates },
+      ];
+    }),
     { url: absoluteUrl("/play"), lastModified, priority: 0.9 },
     ...playableGames().map((g) => ({ url: absoluteUrl(playPath(g.slug)), lastModified, priority: 0.8 })),
     { url: absoluteUrl("/insights"), lastModified, priority: 0.9 },

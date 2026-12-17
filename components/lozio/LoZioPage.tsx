@@ -233,7 +233,7 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
           </dl>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={caseStudyPath(example.slug)} hrefLang="en" className="btn btn-ember">
+            <a href={copy.example.casePath} className="btn btn-ember">
               {copy.example.caseLink} <span aria-hidden="true">→</span>
             </a>
             <a href={example.url} target="_blank" rel="noopener" className="btn btn-ghost">
@@ -282,7 +282,14 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
         </dl>
       </Section>
 
-      <Faq items={faqs} title={copy.faqTitle} eyebrow={copy.faqEyebrow} seeLabel={copy.faqSee} tone="paper" />
+      <Faq
+        items={faqs}
+        title={copy.faqTitle}
+        eyebrow={copy.faqEyebrow}
+        seeLabel={copy.faqSee}
+        proofHref={(slug) => (slug === loZioExample ? copy.example.casePath : caseStudyPath(slug))}
+        tone="paper"
+      />
       <Contact
         title={copy.contact.title}
         subject={copy.name}

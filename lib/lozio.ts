@@ -45,6 +45,7 @@ export interface LoZioCopy {
     phones: { src: string; alt: string; step: string; caption: string }[];
     results: { value: string; label: string }[];
     caseLink: string;
+    casePath: string;
     siteLink: string;
   };
   stepsEyebrow: string;
@@ -72,6 +73,12 @@ export const loZioExample = "turkish-bar-torino";
 
 /** Both language versions, for hreflang links. The English page is the default. */
 export const loZioPaths = { en: "/lo-zio-del-marketing", it: "/it/lo-zio-del-marketing" } as const;
+
+/** The example case study in each language. The Italian one lives under the Italian Lo Zio page. */
+export const loZioCasePaths = {
+  en: `/work/${loZioExample}`,
+  it: `${loZioPaths.it}/${loZioExample}`,
+} as const;
 
 export const loZio: LoZioCopy = {
   lang: "en",
@@ -165,6 +172,7 @@ export const loZio: LoZioCopy = {
       { value: "1 tap", label: "from the table card to a Google review or the menu" },
     ],
     caseLink: "How it was built: the full case study",
+    casePath: loZioCasePaths.en,
     siteLink: "Visit turkishbartorino.it ↗",
   },
   stepsEyebrow: "How it works",
@@ -300,7 +308,8 @@ export const loZioIt: LoZioCopy = {
       { value: "A", label: "il voto di un controllo SEO indipendente (The HOTH)" },
       { value: "1 tocco", label: "dalla card sul tavolo a una recensione su Google o al menu" },
     ],
-    caseLink: "Come è stato costruito: il caso completo (in inglese)",
+    caseLink: "Come è stato costruito: il caso completo",
+    casePath: loZioCasePaths.it,
     siteLink: "Visita turkishbartorino.it ↗",
   },
   stepsEyebrow: "Come funziona",

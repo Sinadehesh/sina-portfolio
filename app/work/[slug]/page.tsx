@@ -10,6 +10,7 @@ import InvestmentSection from "@/components/work/Investment";
 import VisionSection from "@/components/work/Vision";
 import ArticleCard from "@/components/insights/ArticleCard";
 import { getArticles } from "@/lib/articles";
+import { italianCaseStudyPaths } from "@/lib/case-studies-it";
 import { getCaseStudy, personalInfo, publishedCaseStudies } from "@/lib/content";
 import { hueFor, videoFiles, workVideo } from "@/lib/media";
 import { playPath } from "@/lib/play";
@@ -26,10 +27,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = getCaseStudy(slug);
   if (!c) return {};
   const title = `${c.name} case study: ${c.tagline} | ${personalInfo.name}`;
+  const italian = italianCaseStudyPaths[c.slug];
   return {
     title,
     description: c.summary,
-    alternates: { canonical: caseStudyPath(c.slug) },
+    alternates: {
+      canonical: caseStudyPath(c.slug),
+      ...(italian
+        ? { languages: { en: caseStudyPath(c.slug), it: italian, "x-default": caseStudyPath(c.slug) } }
+        : {}),
+    },
     openGraph: { type: "article", title, description: c.summary, url: caseStudyPath(c.slug) },
   };
 }
@@ -43,6 +50,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!c) notFound();
 
   const seeAlso = c.seeAlso ? getCaseStudy(c.seeAlso.slug) : undefined;
+  const italian = italianCaseStudyPaths[c.slug];
   const index = publishedCaseStudies.findIndex((s) => s.slug === c.slug);
   const next = publishedCaseStudies[(index + 1) % publishedCaseStudies.length];
   const writing = getArticles()
@@ -80,16 +88,28 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         />
         <div aria-hidden="true" className="hero-scrim absolute inset-0 z-[2]" />
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-36 pb-16 sm:px-10 md:pt-44 md:pb-20">
-          <nav aria-label="Breadcrumb" className="text-sm text-ivory-faint">
-            <a href="/" className="hover:text-ivory">
-              Home
-            </a>{" "}
-            /{" "}
-            <a href="/work" className="hover:text-ivory">
-              Work
-            </a>{" "}
-            / <span className="text-ivory">{c.name}</span>
-          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <nav aria-label="Breadcrumb" className="text-sm text-ivory-faint">
+              <a href="/" className="hover:text-ivory">
+                Home
+              </a>{" "}
+              /{" "}
+              <a href="/work" className="hover:text-ivory">
+                Work
+              </a>{" "}
+              / <span className="text-ivory">{c.name}</span>
+            </nav>
+            {italian && (
+              <a
+                href={italian}
+                hrefLang="it"
+                lang="it"
+                className="rounded-full px-3 py-1 text-sm text-ivory-dim ring-1 ring-ivory/25 transition-colors hover:text-ivory hover:ring-ember"
+              >
+                Leggi in italiano <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
           <p className="eyebrow mt-8">
             {c.category} · {c.status}
           </p>

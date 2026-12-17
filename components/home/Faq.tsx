@@ -10,6 +10,7 @@ export default function Faq({
   numeral,
   eyebrow = "FAQ",
   seeLabel = "See ",
+  proofHref = caseStudyPath,
 }: {
   items: FaqItem[];
   title?: string;
@@ -18,6 +19,8 @@ export default function Faq({
   eyebrow?: string;
   /** Words before the case-study links under an answer. */
   seeLabel?: string;
+  /** Where a cited case study links to, e.g. its translation on a page in another language. */
+  proofHref?: (slug: string) => string;
 }) {
   const dark = tone === "stage";
   return (
@@ -61,7 +64,7 @@ export default function Faq({
                       <span key={c.slug}>
                         {j > 0 && ", "}
                         <a
-                          href={caseStudyPath(c.slug)}
+                          href={proofHref(c.slug)}
                           className={`font-semibold underline underline-offset-4 ${dark ? "decoration-ivory/25 hover:decoration-ember" : "decoration-ink/25 hover:decoration-ink"}`}
                         >
                           {c.name}

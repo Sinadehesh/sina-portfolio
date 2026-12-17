@@ -16,10 +16,13 @@ export function VisionBody({
   study: c,
   tone,
   headingLevel = "h2",
+  eyebrow = "Why it matters",
 }: {
   study: CaseStudy;
   tone: keyof typeof tones;
   headingLevel?: "h2" | "h4";
+  /** The small label over the heading, for pages in another language. */
+  eyebrow?: string;
 }) {
   const v = c.vision;
   if (!v) return null;
@@ -31,7 +34,7 @@ export function VisionBody({
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
-          <p className={`font-mono text-[0.75rem] tracking-[0.2em] uppercase ${t.accent}`}>Why it matters</p>
+          <p className={`font-mono text-[0.75rem] tracking-[0.2em] uppercase ${t.accent}`}>{eyebrow}</p>
           <H className="display mt-5 text-[clamp(2.2rem,4.2vw,3.75rem)]">{v.title}</H>
           <div className={`mt-6 space-y-5 text-[1.0625rem] leading-relaxed ${t.dim}`}>
             {v.paragraphs.map((p) => (
@@ -68,13 +71,22 @@ export function VisionBody({
 }
 
 /** The vision as a section of its own, on a case page. */
-export default function VisionSection({ study: c }: { study: CaseStudy }) {
+export default function VisionSection({
+  study: c,
+  eyebrow,
+  label = `Why ${c.name} matters`,
+}: {
+  study: CaseStudy;
+  eyebrow?: string;
+  /** The section's accessible name. */
+  label?: string;
+}) {
   if (!c.vision) return null;
   return (
-    <section id="vision" className="stage relative overflow-clip" aria-label={`Why ${c.name} matters`}>
+    <section id="vision" className="stage relative overflow-clip" aria-label={label}>
       <div aria-hidden="true" className="light-canvas grain absolute inset-0 opacity-60" />
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-20 sm:px-10 md:py-28">
-        <VisionBody study={c} tone="stage" />
+        <VisionBody study={c} tone="stage" eyebrow={eyebrow} />
       </div>
     </section>
   );
