@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { articlePath, articlesIn, getArticles, topicPath, topics } from "@/lib/articles";
 import { publishedCaseStudies } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
-import { loZio } from "@/lib/lozio";
+import { loZioPaths } from "@/lib/lozio";
 import { playableGames, playPath } from "@/lib/play";
 import { absoluteUrl, caseStudyPath } from "@/lib/schema";
 
@@ -12,7 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
     { url: absoluteUrl("/"), lastModified, priority: 1 },
-    { url: absoluteUrl(loZio.path), lastModified, priority: 1 },
+    ...[loZioPaths.en, loZioPaths.it].map((path) => ({
+      url: absoluteUrl(path),
+      lastModified,
+      priority: 1,
+      alternates: { languages: { en: absoluteUrl(loZioPaths.en), it: absoluteUrl(loZioPaths.it) } },
+    })),
     { url: absoluteUrl("/consumer-psychology"), lastModified, priority: 1 },
     ...expertise.map((e) => ({ url: absoluteUrl(e.path), lastModified, priority: 0.9 })),
     { url: absoluteUrl("/work"), lastModified, priority: 0.9 },

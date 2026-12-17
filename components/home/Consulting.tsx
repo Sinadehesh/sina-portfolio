@@ -3,7 +3,7 @@ import Scrolly from "@/components/scrolly/Scrolly";
 import TourStage, { type TourShot } from "@/components/scrolly/TourStage";
 import { getCaseStudy, workExperience } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
-import { loZio } from "@/lib/lozio";
+import { loZio, loZioExample } from "@/lib/lozio";
 import { caseStudyPath } from "@/lib/schema";
 
 /** Camera stops over the real Optimolds homepage (boxes in 1600 × 1000 screenshot pixels). */
@@ -106,7 +106,7 @@ function SegmentMap() {
 /** Consulting: Optimolds told as a guided tour of the real site, then Musicity. */
 export default function Consulting() {
   const zio = workExperience.find((e) => e.company === loZio.name);
-  const zioStudy = getCaseStudy(loZio.example);
+  const zioStudy = getCaseStudy(loZioExample);
   const optimolds = workExperience.find((e) => e.company === "Optimolds");
   const musicity = workExperience.find((e) => e.company === "Musicity");
   const optiStudy = getCaseStudy("optimolds");

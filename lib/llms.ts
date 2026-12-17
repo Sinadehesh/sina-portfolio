@@ -17,7 +17,7 @@ import {
 } from "./content";
 import { articlePath, getArticles, getTopic, topics } from "./articles";
 import { expertise } from "./expertise";
-import { loZio } from "./lozio";
+import { loZio, loZioIt } from "./lozio";
 import { literature } from "./data";
 import { playableGames, playPath } from "./play";
 import { faqs } from "./faq";
@@ -63,7 +63,7 @@ const loZioSection = () =>
   [
     `## ${loZio.name}: ${loZio.tagline.toLowerCase()}`,
     "",
-    `${loZio.name} is Sina Dehesh's local-marketing business in Torino, Italy, for owners who don't use computers. ${loZio.lede} Details: ${absoluteUrl(loZio.path)}`,
+    `${loZio.name} is Sina Dehesh's local-marketing business in Torino, Italy, for owners who don't use computers. ${loZio.lede} Details: ${absoluteUrl(loZio.path)} (in Italian: ${absoluteUrl(loZioIt.path)})`,
     "",
     ...loZio.offers.map((o) => `- **${o.name}**: ${o.what} ${o.why}`),
     "",
@@ -201,6 +201,7 @@ export function buildLlmsTxt(): string {
     "## Key pages",
     "",
     `- [${loZio.name}](${absoluteUrl(loZio.path)}): local marketing for bars, cafés and shops in Torino: Google Maps, websites, tap-to-review table cards, Search Console and Analytics, in plain words.`,
+    `- [${loZioIt.name}, in italiano](${absoluteUrl(loZioIt.path)}): ${loZioIt.tagline.toLowerCase()} a Torino, spiegato con parole semplici.`,
     `- [Consumer psychology consulting](${absoluteUrl(consumerPsychology.path)}): services, principles, process and consumer psychology FAQ.`,
     ...expertise.map((e) => `- [${e.name}](${absoluteUrl(e.path)}): ${e.blurb}`),
     `- [FAQ](${absoluteUrl("/#faq")}): answers to common hiring and product questions.`,

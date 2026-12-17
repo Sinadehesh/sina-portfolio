@@ -8,11 +8,16 @@ export default function Faq({
   title = "Questions people ask before hiring me.",
   tone = "stage",
   numeral,
+  eyebrow = "FAQ",
+  seeLabel = "See ",
 }: {
   items: FaqItem[];
   title?: string;
   tone?: "stage" | "paper" | "paper-deep";
   numeral?: string;
+  eyebrow?: string;
+  /** Words before the case-study links under an answer. */
+  seeLabel?: string;
 }) {
   const dark = tone === "stage";
   return (
@@ -20,7 +25,7 @@ export default function Faq({
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <SectionHeading id="faq" numeral={numeral} eyebrow="FAQ" title={title} className="!mb-0" />
+            <SectionHeading id="faq" numeral={numeral} eyebrow={eyebrow} title={title} className="!mb-0" />
           </div>
         </div>
         <div
@@ -48,7 +53,7 @@ export default function Faq({
                 <p className={`mt-4 max-w-[62ch] ${dark ? "text-ivory-dim" : "text-ink-dim"}`}>{f.answer}</p>
                 {f.proof.some((slug) => getCaseStudy(slug)) && (
                 <p className="mt-3 text-sm">
-                  <span className={dark ? "text-ivory-faint" : "text-ink-faint"}>See </span>
+                  <span className={dark ? "text-ivory-faint" : "text-ink-faint"}>{seeLabel}</span>
                   {f.proof
                     .map((slug) => getCaseStudy(slug))
                     .filter((c) => c !== undefined)

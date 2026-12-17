@@ -1,18 +1,100 @@
 /**
  * Lo Zio del Marketing: Sina's local-marketing business for bars, cafés, restaurants and shops.
- * Source for /lo-zio-del-marketing, its JSON-LD, the homepage block, llms.txt and the sitemap.
+ * Source for /lo-zio-del-marketing (English) and /it/lo-zio-del-marketing (Italian), their JSON-LD,
+ * the homepage block, llms.txt and the sitemap.
  *
  * Written for owners who don't use computers: short sentences, no technical words without an
  * explanation, and no promises nobody can keep (first place on Google, review numbers).
+ * The Italian copy uses "tu", as a bar owner in Torino would expect from someone called "lo Zio".
  */
 
-export const loZio = {
+import type { FaqItem } from "./faq";
+
+export type LoZioLang = "en" | "it";
+
+export interface LoZioCopy {
+  lang: LoZioLang;
+  name: string;
+  path: string;
+  /** The same page in the other language. */
+  other: { lang: LoZioLang; path: string; label: string };
+  title: string;
+  description: string;
+  tagline: string;
+  subtitle: string;
+  lede: string;
+  cta: string;
+  ctaExample: string;
+  chips: string[];
+  heroAlt: string;
+  heroCaption: string;
+  offersEyebrow: string;
+  offersTitle: string;
+  offersLede: string;
+  youDoLabel: string;
+  whyLabel: string;
+  offers: { name: string; what: string; youDo: string; why: string }[];
+  /** Built and tested for Turkish Bar, not switched on yet. */
+  comingSoon: string;
+  example: {
+    eyebrow: string;
+    title: string;
+    lede: string;
+    siteAlt: string;
+    siteCaption: string;
+    phones: { src: string; alt: string; step: string; caption: string }[];
+    results: { value: string; label: string }[];
+    caseLink: string;
+    siteLink: string;
+  };
+  stepsEyebrow: string;
+  stepsTitle: string;
+  stepLabel: string;
+  steps: { step: string; detail: string }[];
+  promisesEyebrow: string;
+  promisesTitle: string;
+  promises: { title: string; body: string }[];
+  wordsEyebrow: string;
+  wordsTitle: string;
+  wordsLede: string;
+  glossary: { word: string; meaning: string }[];
+  faqTitle: string;
+  faqEyebrow: string;
+  faqSee: string;
+  contact: { title: string; button: string; label: string; band: string[]; note: string };
+}
+
+const REVIEW_SHOT = "/images/work/turkish-bar-review-page.webp";
+const MENU_SHOT = "/images/work/turkish-bar-menu-page.webp";
+
+/** The case study both pages show as the worked example. */
+export const loZioExample = "turkish-bar-torino";
+
+/** Both language versions, for hreflang links. The English page is the default. */
+export const loZioPaths = { en: "/lo-zio-del-marketing", it: "/it/lo-zio-del-marketing" } as const;
+
+export const loZio: LoZioCopy = {
+  lang: "en",
   name: "Lo Zio del Marketing",
-  path: "/lo-zio-del-marketing",
-  /** The case study that shows the work. */
-  example: "turkish-bar-torino",
+  path: loZioPaths.en,
+  other: { lang: "it", path: loZioPaths.it, label: "Leggi in italiano" },
+  title: "Lo Zio del Marketing: local marketing for bars, cafés and shops in Torino",
+  description:
+    "Lo Zio del Marketing, by Sina Dehesh, helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. Explained in plain words, no technical knowledge needed.",
   tagline: "Local marketing for bars, cafés, restaurants and shops",
+  subtitle: "More customers through your door. No technical talk.",
   lede: "I help bars, cafés, restaurants and shops get found on Google Maps, show their menu online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
+  cta: "Tell me about your place",
+  ctaExample: "See a real example",
+  chips: ["Google Maps", "Website", "Table review cards", "Google search", "Search Console & Analytics"],
+  heroAlt:
+    "The page a guest sees after tapping the table card at Turkish Bar: “Grazie della visita!”, a bright button to write a Google review and a second button for the menu and prices",
+  heroCaption: "What a guest at Turkish Bar sees after tapping the card on the table.",
+  offersEyebrow: "What I do",
+  offersTitle: "What I can do for your business",
+  offersLede: "Pick one, or all of them. Each one in plain words: what you get, what you do, and why it helps.",
+  youDoLabel: "What you do:",
+  whyLabel: "Why it helps:",
   offers: [
     {
       name: "Be found on Google Maps",
@@ -51,20 +133,60 @@ export const loZio = {
       why: "You see what works, instead of guessing.",
     },
   ],
-  /** Built and tested for Turkish Bar, not switched on yet. */
   comingSoon: "Coming soon: change a price or your opening hours by sending a WhatsApp message.",
+  example: {
+    eyebrow: "A real example",
+    title: "Turkish Bar, Torino",
+    lede: "A small kiosk bar in Parco Braccini. It was on Google Maps under the wrong name, with no website and no menu online. Here is what it has now.",
+    siteAlt:
+      "The Turkish Bar website on a computer: “il bar all'aperto sotto gli alberi di Torino”, the buttons “Guarda menu e prezzi” and “Come arrivare”, a live “Aperto ora” badge and a photo of the kiosk",
+    siteCaption:
+      "The website. The first screen answers what people want to know: what it is, where it is, whether it is open now, the menu and the way there. Each is one tap away.",
+    phones: [
+      {
+        src: REVIEW_SHOT,
+        alt: "The thank-you page that opens from the table card, with the button to write a Google review",
+        step: "1. The guest taps the card",
+        caption:
+          "A small card sits on each table. The guest holds a phone near it and this page opens: a thank-you, then the button to write a Google review. No app, and the same ask for every guest.",
+      },
+      {
+        src: MENU_SHOT,
+        alt: "The phone menu page of Turkish Bar: large text, sections as buttons, prices in clear pills and allergens in words",
+        step: "2. Or reads the menu",
+        caption:
+          "The second button opens the menu, made to read on a phone in the sun: large dark text, prices and allergens in plain words, and three text sizes.",
+      },
+    ],
+    results: [
+      { value: "300,000+", label: "times Google Maps showed the bar after its name was corrected (Google's count)" },
+      { value: "99 / 100", label: "Google's speed score for the website, on phones / computers" },
+      { value: "A", label: "grade from an independent SEO audit (The HOTH)" },
+      { value: "1 tap", label: "from the table card to a Google review or the menu" },
+    ],
+    caseLink: "How it was built: the full case study",
+    siteLink: "Visit turkishbartorino.it ↗",
+  },
+  stepsEyebrow: "How it works",
+  stepsTitle: "Four steps, and you only do two",
+  stepLabel: "Step",
   steps: [
     { step: "We talk", detail: "At your place or on the phone. You tell me about your business, and I tell you what would help most." },
     { step: "You send what you have", detail: "Your menu, prices, opening hours and a few photos, on WhatsApp." },
     { step: "I set it all up", detail: "Website, Google listing and table cards. You check everything on your phone before anyone else sees it." },
     { step: "It works for you", detail: "People find you, see your menu and leave reviews. When something changes, send me a message." },
   ],
+  promisesEyebrow: "Promises",
+  promisesTitle: "What you can count on",
   promises: [
     { title: "Plain words", body: "No technical talk. If I use a word you don't know, I explain it." },
     { title: "Everything stays yours", body: "Your web address and your Google listing are in your business's name. If we stop working together, you keep it all." },
     { title: "Real reviews only", body: "I never write or buy reviews. Fake reviews break Google's rules and EU law, and Google can remove your listing for them." },
     { title: "No empty promises", body: "Nobody honest can promise you first place on Google. I promise a correct, complete listing, a fast website and an easy way to get reviews: the things Google looks at." },
   ],
+  wordsEyebrow: "Plain language",
+  wordsTitle: "Words you may hear, explained",
+  wordsLede: "You don't need to learn these. They are here in case someone uses them with you.",
   glossary: [
     { word: "Website address (domain)", meaning: "Your name on the internet, like turkishbartorino.it." },
     { word: "Google Business Profile", meaning: "Your card on Google Maps: name, opening hours, photos, phone number and reviews." },
@@ -75,4 +197,190 @@ export const loZio = {
     { word: "Google Analytics", meaning: "A free Google tool that counts the visits to your website and what people look at." },
     { word: "Call to action", meaning: "A button that tells people what to do next, like “Get directions” or “Call us”." },
   ],
+  faqTitle: "Questions owners ask",
+  faqEyebrow: "FAQ",
+  faqSee: "See ",
+  contact: {
+    title: "Run a bar, café or shop? Tell me about it.",
+    button: "Email me",
+    label: "(Contact)",
+    band: ["Lo Zio del Marketing", "Bars · cafés · restaurants · shops", "Torino · Milano · Italy"],
+    note: "Torino, Milano and the rest of Italy · English, Italian, Persian, German",
+  },
 };
+
+export const loZioIt: LoZioCopy = {
+  lang: "it",
+  name: "Lo Zio del Marketing",
+  path: loZioPaths.it,
+  other: { lang: "en", path: loZioPaths.en, label: "Read in English" },
+  title: "Lo Zio del Marketing: marketing locale per bar, caffè e negozi a Torino",
+  description:
+    "Lo Zio del Marketing, di Sina Dehesh, aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. Tutto spiegato con parole semplici, senza bisogno di conoscenze tecniche.",
+  tagline: "Marketing locale per bar, caffè, ristoranti e negozi",
+  subtitle: "Più clienti nel tuo locale. Niente paroloni tecnici.",
+  lede: "Aiuto bar, caffè, ristoranti e negozi a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
+  cta: "Raccontami del tuo locale",
+  ctaExample: "Guarda un esempio vero",
+  chips: ["Google Maps", "Sito web", "Card per le recensioni", "Ricerca su Google", "Search Console e Analytics"],
+  heroAlt:
+    "La pagina che vede un cliente del Turkish Bar dopo aver toccato la card sul tavolo: “Grazie della visita!”, un pulsante luminoso per scrivere una recensione su Google e un secondo pulsante per il menu e i prezzi",
+  heroCaption: "Quello che vede un cliente del Turkish Bar dopo aver toccato la card sul tavolo.",
+  offersEyebrow: "Cosa faccio",
+  offersTitle: "Cosa posso fare per la tua attività",
+  offersLede: "Scegline uno, o tutti. Ognuno con parole semplici: cosa ottieni, cosa fai tu e perché ti aiuta.",
+  youDoLabel: "Cosa fai tu:",
+  whyLabel: "Perché ti aiuta:",
+  offers: [
+    {
+      name: "Ti trovano su Google Maps",
+      what: "Quando qualcuno qui vicino cerca “bar vicino a me”, Google mostra una mappa con pochi locali. Faccio in modo che ci sia anche il tuo, con il nome giusto, gli orari, il telefono, le foto e il link al tuo sito.",
+      youDo: "Mi aggiungi come gestore della tua scheda Google. Ti spiego io come fare: bastano pochi tocchi.",
+      why: "Quasi tutti scelgono un bar o un caffè dalla mappa, prima ancora di vedere un sito.",
+    },
+    {
+      name: "Un sito che porta clienti",
+      what: "Un sito veloce, in italiano e in inglese, con il tuo menu, i prezzi, gli orari, le foto e come arrivare. Pulsanti grandi e chiari: “Guarda il menu”, “Come arrivare”, “Chiama”, “WhatsApp”.",
+      youDo: "Mi mandi su WhatsApp il menu, i prezzi e qualche foto.",
+      why: "La gente guarda menu e prezzi prima di venire. Se non li trova, va da un'altra parte.",
+    },
+    {
+      name: "Recensioni con un tocco, dal tavolo",
+      what: "Piccole card da mettere sui tavoli. Il cliente avvicina il telefono alla card e si apre una pagina con due pulsanti: lasciarti una recensione su Google, oppure guardare il menu. Senza scaricare nessuna app.",
+      youDo: "Metti le card sui tavoli.",
+      why: "I clienti contenti scrivono di rado una recensione, perché servono troppi passaggi. Con un tocco diventa facile, e più recensioni ti aiutano a comparire sulla mappa.",
+    },
+    {
+      name: "Compari quando la gente cerca",
+      what: "Scrivo il tuo sito in modo che Google, e assistenti come ChatGPT, capiscano esattamente cosa sei, dove sei e quando sei aperto, in italiano e in inglese.",
+      youDo: "Niente.",
+      why: "La gente cerca “bar all'aperto Torino” o chiede a un assistente “un bel caffè qui vicino”. La risposta arriva da quello che Google e l'assistente riescono a leggere su di te.",
+    },
+    {
+      name: "Pulsanti e parole che portano clienti",
+      what: "Ogni pulsante dice esattamente cosa succede, come “Guarda menu e prezzi” o “Come arrivare”. Un solo pulsante principale per schermata, così nessuno si perde.",
+      youDo: "Mi racconti, con parole tue, cosa rende speciale il tuo locale.",
+      why: "Pulsanti chiari trasformano chi guarda il telefono in qualcuno che entra dalla tua porta.",
+    },
+    {
+      name: "Sai quante persone ti trovano",
+      what: "Collego gli strumenti gratuiti di Google, Search Console e Google Analytics. Ti dicono quante persone ti hanno visto su Google, cosa hanno scritto per trovarti e quante hanno aperto il tuo sito. Se preferisci non avere il banner dei cookie, al posto di Google Analytics uso un semplice contatore senza cookie.",
+      youDo: "Niente. Quando vuoi, ti spiego cosa vogliono dire i numeri, con parole semplici.",
+      why: "Vedi cosa funziona, invece di tirare a indovinare.",
+    },
+  ],
+  comingSoon: "In arrivo: cambiare un prezzo o gli orari mandando un messaggio su WhatsApp.",
+  example: {
+    eyebrow: "Un esempio vero",
+    title: "Turkish Bar, Torino",
+    lede: "Un piccolo bar a chiosco nel Parco Braccini. Su Google Maps aveva il nome sbagliato, e non aveva né un sito né il menu online. Ecco cosa ha adesso.",
+    siteAlt:
+      "Il sito del Turkish Bar su un computer: “il bar all'aperto sotto gli alberi di Torino”, i pulsanti “Guarda menu e prezzi” e “Come arrivare”, l'indicazione “Aperto ora” e una foto del chiosco",
+    siteCaption:
+      "Il sito. La prima schermata risponde a quello che la gente vuole sapere: cos'è, dov'è, se è aperto adesso, il menu e come arrivare. Ognuna di queste cose è a un tocco di distanza.",
+    phones: [
+      {
+        src: REVIEW_SHOT,
+        alt: "La pagina di ringraziamento che si apre dalla card sul tavolo, con il pulsante per scrivere una recensione su Google",
+        step: "1. Il cliente tocca la card",
+        caption:
+          "Su ogni tavolo c'è una piccola card. Il cliente avvicina il telefono e si apre questa pagina: un grazie, poi il pulsante per scrivere una recensione su Google. Nessuna app, e la stessa richiesta per tutti.",
+      },
+      {
+        src: MENU_SHOT,
+        alt: "Il menu del Turkish Bar sul telefono: testo grande, sezioni come pulsanti, prezzi ben visibili e allergeni scritti a parole",
+        step: "2. Oppure guarda il menu",
+        caption:
+          "Il secondo pulsante apre il menu, fatto per leggerlo sul telefono anche sotto il sole: testo grande e scuro, prezzi e allergeni a parole, e tre grandezze del testo.",
+      },
+    ],
+    results: [
+      { value: "300.000+", label: "volte che Google Maps ha mostrato il bar dopo la correzione del nome (dato di Google)" },
+      { value: "99 / 100", label: "il voto di Google alla velocità del sito, su telefono / computer" },
+      { value: "A", label: "il voto di un controllo SEO indipendente (The HOTH)" },
+      { value: "1 tocco", label: "dalla card sul tavolo a una recensione su Google o al menu" },
+    ],
+    caseLink: "Come è stato costruito: il caso completo (in inglese)",
+    siteLink: "Visita turkishbartorino.it ↗",
+  },
+  stepsEyebrow: "Come funziona",
+  stepsTitle: "Quattro passi, e tu ne fai solo due",
+  stepLabel: "Passo",
+  steps: [
+    { step: "Parliamo", detail: "Nel tuo locale o al telefono. Tu mi racconti la tua attività, io ti dico cosa ti aiuterebbe di più." },
+    { step: "Mi mandi quello che hai", detail: "Menu, prezzi, orari e qualche foto, su WhatsApp." },
+    { step: "Preparo tutto io", detail: "Sito, scheda Google e card per i tavoli. Controlli tutto sul tuo telefono prima che lo veda chiunque altro." },
+    { step: "Lavora per te", detail: "La gente ti trova, guarda il menu e lascia recensioni. Quando cambia qualcosa, mi mandi un messaggio." },
+  ],
+  promisesEyebrow: "Promesse",
+  promisesTitle: "Su cosa puoi contare",
+  promises: [
+    { title: "Parole semplici", body: "Niente discorsi tecnici. Se uso una parola che non conosci, te la spiego." },
+    { title: "Tutto resta tuo", body: "L'indirizzo del sito e la scheda Google sono intestati alla tua attività. Se un giorno smettiamo di lavorare insieme, tieni tutto." },
+    { title: "Solo recensioni vere", body: "Non scrivo e non compro mai recensioni. Quelle false violano le regole di Google e la legge europea, e Google può togliere la tua scheda per questo." },
+    { title: "Niente promesse vuote", body: "Nessuno onesto può prometterti il primo posto su Google. Io ti prometto una scheda corretta e completa, un sito veloce e un modo facile per ricevere recensioni: le cose che Google guarda." },
+  ],
+  wordsEyebrow: "Parole semplici",
+  wordsTitle: "Le parole che potresti sentire, spiegate",
+  wordsLede: "Non devi impararle. Sono qui nel caso qualcuno le usi con te.",
+  glossary: [
+    { word: "Indirizzo del sito (dominio)", meaning: "Il tuo nome su internet, come turkishbartorino.it." },
+    { word: "Scheda Google (Google Business Profile)", meaning: "Il tuo biglietto da visita su Google Maps: nome, orari, foto, numero di telefono e recensioni." },
+    { word: "NFC", meaning: "Il chip che ti fa pagare avvicinando il telefono al POS. Le nostre card per i tavoli usano lo stesso chip per aprire una pagina web." },
+    { word: "Codice QR", meaning: "Un quadrato di puntini bianchi e neri. La fotocamera del telefono lo legge e apre una pagina." },
+    { word: "SEO", meaning: "Rendere il tuo sito facile da capire per Google, così ti mostra alle persone giuste." },
+    { word: "Google Search Console", meaning: "Uno strumento gratuito di Google che ti dice quante persone hanno visto il tuo sito su Google e cosa hanno scritto per trovarlo." },
+    { word: "Google Analytics", meaning: "Uno strumento gratuito di Google che conta le visite al tuo sito e cosa guardano le persone." },
+    { word: "Call to action", meaning: "Un pulsante che dice alle persone cosa fare dopo, come “Come arrivare” o “Chiamaci”." },
+  ],
+  faqTitle: "Le domande dei titolari",
+  faqEyebrow: "Domande frequenti",
+  faqSee: "Vedi ",
+  contact: {
+    title: "Hai un bar, un caffè o un negozio? Raccontami.",
+    button: "Scrivimi",
+    label: "(Contatti)",
+    band: ["Lo Zio del Marketing", "Bar · caffè · ristoranti · negozi", "Torino · Milano · Italia"],
+    note: "Torino, Milano e il resto d'Italia · Italiano, inglese, persiano, tedesco",
+  },
+};
+
+/** The Italian page's questions. The English ones live in lib/faq.ts (topic "local-marketing"). */
+export const loZioFaqIt: FaqItem[] = [
+  {
+    question: "Devo sapere qualcosa di computer per lavorare con Lo Zio del Marketing?",
+    answer:
+      "No. Se sai mandare un messaggio su WhatsApp, puoi lavorare con Sina Dehesh di Lo Zio del Marketing. Tu mandi menu, prezzi e foto; Sina prepara il sito, la scheda su Google Maps e le card per i tavoli, e ti spiega il resto con parole semplici.",
+    proof: ["turkish-bar-torino"],
+  },
+  {
+    question: "Puoi portare il mio bar al primo posto su Google?",
+    answer:
+      "Nessuno onesto può prometterlo: decide Google. Lo Zio del Marketing cura quello che Google guarda per i locali vicini: una scheda su Google Maps corretta e completa, un sito veloce che dice chiaramente cosa offri, e più recensioni da clienti veri.",
+    proof: ["turkish-bar-torino"],
+  },
+  {
+    question: "Scrivi o compri recensioni per la mia attività?",
+    answer:
+      "No, mai. Le recensioni false o pagate violano le regole di Google e la legge europea sui consumatori, e Google può togliere una scheda per questo. Le card sui tavoli rendono facile lasciarne una ai tuoi clienti veri, e chiedono a tutti la stessa cosa, contenti o no.",
+    proof: ["turkish-bar-torino"],
+  },
+  {
+    question: "Come funziona la card per le recensioni?",
+    answer:
+      "Il cliente avvicina il telefono alla card sul tavolo. Si apre una pagina con due pulsanti: scrivere una recensione su Google, oppure guardare menu e prezzi. Non serve nessuna app, e chi ha un telefono senza NFC può inquadrare un codice QR.",
+    proof: ["turkish-bar-torino"],
+  },
+  {
+    question: "Cosa pago, oltre al lavoro?",
+    answer:
+      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. Le card per i tavoli sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
+    proof: [],
+  },
+  {
+    question: "Di chi sono il sito e la scheda Google?",
+    answer:
+      "Tuoi. L'indirizzo del sito e la scheda Google sono intestati alla tua attività, e Lo Zio del Marketing viene aggiunto come gestore. Se smettiamo di lavorare insieme, tieni tutto.",
+    proof: [],
+  },
+];

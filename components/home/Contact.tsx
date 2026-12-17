@@ -1,15 +1,25 @@
 import type { CSSProperties, ReactNode } from "react";
 import { personalInfo } from "@/lib/content";
 
-const band = ["Available for consulting", "Product & research roles", "Milan · Turin · Europe · Remote"];
+const defaultBand = ["Available for consulting", "Product & research roles", "Milan · Turin · Europe · Remote"];
 
 export default function Contact({
   title = <>Customers doing something you can&rsquo;t explain? Let&rsquo;s find out why.</>,
   subject = "Working together",
+  band = defaultBand,
+  label = "(Contact)",
+  button = "Email me",
+  note,
 }: {
   title?: ReactNode;
   /** Subject line of the emails this section starts. */
   subject?: string;
+  /** Words in the moving band above the section. */
+  band?: string[];
+  label?: string;
+  button?: string;
+  /** Replaces the "Based in …" line under the email address. */
+  note?: ReactNode;
 }) {
   const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}`;
   return (
@@ -30,14 +40,14 @@ export default function Contact({
       </div>
 
       <div className="relative mx-auto max-w-[1440px] px-5 py-24 sm:px-10 md:py-36">
-        <p className="font-mono text-[0.75rem] tracking-[0.2em] uppercase">(Contact)</p>
+        <p className="font-mono text-[0.75rem] tracking-[0.2em] uppercase">{label}</p>
         <div className="mt-8 grid items-end gap-12 lg:grid-cols-12">
           <h2 id="contact-heading" data-split className="display text-[clamp(2.6rem,6.8vw,6.75rem)] lg:col-span-9">
             {title}
           </h2>
           <div className="lg:col-span-3 lg:justify-self-end">
             <a href={mailto} data-magnetic="0.4" data-cursor="Email" className="contact-orb">
-              <span>Email me</span>
+              <span>{button}</span>
               <span aria-hidden="true" className="text-2xl">
                 →
               </span>
@@ -53,8 +63,12 @@ export default function Contact({
             {personalInfo.email}
           </a>
           <p className="max-w-[48ch] text-[0.9375rem] font-medium text-void/75">
-            Based in {personalInfo.location} · Available in Milan, Turin, across Europe and remotely · English, Italian,
-            Persian, German
+            {note ?? (
+              <>
+                Based in {personalInfo.location} · Available in Milan, Turin, across Europe and remotely · English, Italian,
+                Persian, German
+              </>
+            )}
             {personalInfo.linkedin && (
               <>
                 {" · "}
