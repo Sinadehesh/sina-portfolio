@@ -8,7 +8,7 @@ const appsOrder = ["costly", "app-lockers", "middlemost", "oopscupid", "debubble
 export const gamesOrder = ["gem-jar", "zombie-bomber", "the-loop", "merge-farmstead"];
 
 /** Shown in their own homepage sections (consulting, experience, games, books, about). */
-const elsewhereOnHome = ["optimolds", "musicity", "recallmate", "interview-simulation-study", "pukytoon"];
+const elsewhereOnHome = ["turkish-bar-torino", "optimolds", "musicity", "recallmate", "interview-simulation-study", "pukytoon"];
 
 export const pick = (slugs: string[]) =>
   slugs.map((slug) => publishedCaseStudies.find((c) => c.slug === slug)).filter((c): c is CaseStudy => c !== undefined);

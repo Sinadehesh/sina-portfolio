@@ -107,9 +107,19 @@ export default function Hero() {
               </a>
             </div>
 
+            <p className="rise mt-7 text-[0.9375rem] text-ivory-dim" style={delay(650)}>
+              <span className="font-mono text-[0.75rem] tracking-[0.16em] text-ember uppercase">Now</span>{" "}
+              <a
+                href="/lo-zio-del-marketing"
+                className="underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ember"
+              >
+                Lo Zio del Marketing: local marketing for bars, cafés and shops in Torino
+              </a>
+            </p>
+
             <nav
               aria-label="Roles"
-              className="rise mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem] text-ivory-dim"
+              className="rise mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem] text-ivory-dim"
               style={delay(680)}
             >
               <span className="font-mono text-[0.75rem] tracking-[0.16em] text-ivory-faint uppercase">Open to roles in</span>

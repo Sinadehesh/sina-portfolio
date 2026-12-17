@@ -3,6 +3,7 @@ import Scrolly from "@/components/scrolly/Scrolly";
 import TourStage, { type TourShot } from "@/components/scrolly/TourStage";
 import { getCaseStudy, workExperience } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
+import { loZio } from "@/lib/lozio";
 import { caseStudyPath } from "@/lib/schema";
 
 /** Camera stops over the real Optimolds homepage (boxes in 1600 × 1000 screenshot pixels). */
@@ -104,6 +105,8 @@ function SegmentMap() {
 
 /** Consulting: Optimolds told as a guided tour of the real site, then Musicity. */
 export default function Consulting() {
+  const zio = workExperience.find((e) => e.company === loZio.name);
+  const zioStudy = getCaseStudy(loZio.example);
   const optimolds = workExperience.find((e) => e.company === "Optimolds");
   const musicity = workExperience.find((e) => e.company === "Musicity");
   const optiStudy = getCaseStudy("optimolds");
@@ -120,9 +123,65 @@ export default function Consulting() {
             Consumer psychology <span className="text-ivory-faint">&amp; growth.</span>
           </>
         }
-        lede="I help businesses understand why customers hesitate, choose or leave, then change the website, offer or funnel around it. Here is one, lever by lever."
+        lede="I help businesses understand why customers hesitate, choose or leave, then change the website, offer or funnel around it. For local bars, cafés and shops I do it as Lo Zio del Marketing; for a B2B firm, here is Optimolds, lever by lever."
         className="!mb-8 md:!mb-12"
       />
+
+      {zio && zioStudy && (
+        <article className="reveal spotlight group mb-20 grid overflow-hidden rounded-[6px] md:mb-28 md:grid-cols-12">
+          <a
+            href={loZio.path}
+            data-cursor="View"
+            aria-label={`${loZio.name}: what I offer`}
+            className="relative block aspect-[16/10] overflow-hidden border-b border-ivory/10 md:col-span-6 md:aspect-auto md:min-h-[26rem] md:border-r md:border-b-0"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
+            <img
+              src={zioStudy.image}
+              alt="The Turkish Bar Torino website: “il bar all'aperto sotto gli alberi di Torino” with the menu and directions buttons"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-left transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          </a>
+          <div className="flex flex-col p-7 md:col-span-6 md:p-10">
+            <p className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.75rem] tracking-[0.16em] uppercase">
+              <span className="flex items-center gap-2.5 text-ember">
+                <span aria-hidden="true" className="live-dot !h-1.5 !w-1.5" />
+                {zio.period}
+              </span>
+              <span className="text-ivory-faint">My business · {zio.location}</span>
+            </p>
+            <h3 className="display mt-5 text-[clamp(2.4rem,4.2vw,3.9rem)]">{loZio.name}</h3>
+            <p className="mt-3 font-medium text-ivory-dim">
+              {zio.position} · {loZio.tagline}
+            </p>
+            <p className="mt-5 max-w-[48ch] text-[1.0625rem] leading-relaxed text-ivory-dim">
+              Google Maps, a website that brings people in, and table cards that turn a happy guest into a Google review in one
+              tap, explained in plain words to owners who don&rsquo;t use computers. First client: Turkish Bar in Torino.
+            </p>
+            <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-ivory/12 pt-5">
+              {[zioStudy.cover, ...zioStudy.metrics.slice(0, 2).map((m) => ({ metric: m.value, caption: m.label }))].map((m) => (
+                <div key={m.metric}>
+                  <dt className="sr-only">{m.caption}</dt>
+                  <dd>
+                    <span className="block font-serif text-[clamp(1.35rem,2.2vw,1.9rem)] font-bold text-ivory">{m.metric}</span>
+                    <span className="mt-1 block text-[0.8125rem] leading-snug text-ivory-faint">{m.caption}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-auto flex flex-wrap gap-3 pt-8">
+              <a href={loZio.path} data-magnetic="0.25" className="btn btn-ember !px-5 !py-3.5 text-sm">
+                What I offer <span aria-hidden="true">→</span>
+              </a>
+              <a href={caseStudyPath(zioStudy.slug)} data-magnetic="0.25" className="btn btn-ghost !px-5 !py-3.5 text-sm">
+                Turkish Bar case study
+              </a>
+            </div>
+          </div>
+        </article>
+      )}
 
       {optimolds && optiStudy && (
         <Scrolly

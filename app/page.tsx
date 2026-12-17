@@ -15,7 +15,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { faqs } from "@/lib/faq";
 import { allCaseStudyNodes, faqPageNode, profilePageNode } from "@/lib/schema";
 
-const homeFaqs = faqs.filter((f) => f.topic !== "consumer-psychology");
+const homeFaqs = faqs.filter((f) => !f.topic);
 
 export default function Page() {
   return (

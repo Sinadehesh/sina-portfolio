@@ -7,8 +7,11 @@ export interface FaqItem {
   /** Case-study slugs cited as proof; rendered as links. */
   proof: string[];
   featured?: boolean;
-  /** Questions tagged "consumer-psychology" also appear on /consumer-psychology/. */
-  topic?: "consumer-psychology";
+  /**
+   * Questions tagged "consumer-psychology" appear on /consumer-psychology/, and "local-marketing" ones on
+   * /lo-zio-del-marketing. Only untagged questions render on the homepage.
+   */
+  topic?: "consumer-psychology" | "local-marketing";
 }
 
 export const faqs: FaqItem[] = [
@@ -128,5 +131,47 @@ export const faqs: FaqItem[] = [
       "Sina Dehesh is a Milan-based behavioral scientist and consumer psychology consultant with an M.Sc. in Applied Experimental Psychological Sciences from the University of Milano-Bicocca, working in English, Italian, Persian and German across Milan, Turin, Europe and remotely. The portfolio includes live work such as Optimolds, OopsCupid, Daily Hustle and The Daily Sublime.",
     proof: ["optimolds", "oopscupid", "daily-hustle"],
     topic: "consumer-psychology",
+  },
+  {
+    question: "Do I need to know anything about computers to work with Lo Zio del Marketing?",
+    answer:
+      "No. If you can send a WhatsApp message, you can work with Sina Dehesh at Lo Zio del Marketing. You send your menu, prices and photos; Sina sets up the website, the Google Maps listing and the table cards, and explains the rest in plain words.",
+    proof: ["turkish-bar-torino"],
+    topic: "local-marketing",
+  },
+  {
+    question: "Can you get my bar to first place on Google?",
+    answer:
+      "Nobody honest can promise that: Google decides. What Lo Zio del Marketing does is what Google looks at for nearby places: a correct and complete Google Maps listing, a fast website that says clearly what you offer, and more reviews from real customers.",
+    proof: ["turkish-bar-torino"],
+    topic: "local-marketing",
+  },
+  {
+    question: "Will you write reviews for my business, or buy them?",
+    answer:
+      "No, never. Fake or paid reviews break Google's rules and EU consumer law, and Google can remove a listing for them. The tap-to-review table cards make it easy for your real customers to leave one, and everyone gets the same ask, happy or not.",
+    proof: ["turkish-bar-torino"],
+    topic: "local-marketing",
+  },
+  {
+    question: "How does a tap-to-review card work?",
+    answer:
+      "Your customer holds their phone near the card on the table. A page opens with two buttons: write a Google review, or see the menu and prices. There is no app to download, and phones without the chip can scan a QR code instead.",
+    proof: ["turkish-bar-torino"],
+    topic: "local-marketing",
+  },
+  {
+    question: "What do I pay for, besides the work?",
+    answer:
+      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. The table cards are a small one-off cost, and you hear the price before anything is ordered.",
+    proof: [],
+    topic: "local-marketing",
+  },
+  {
+    question: "Who owns the website and the Google listing?",
+    answer:
+      "You do. The website address and the Google listing are in your business's name, and Lo Zio del Marketing is added as a manager. If you stop working together, you keep everything.",
+    proof: [],
+    topic: "local-marketing",
   },
 ];

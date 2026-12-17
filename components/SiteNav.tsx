@@ -2,7 +2,8 @@ import { personalInfo } from "@/lib/content";
 
 /** `wide` links only show in the desktop bar from 1280px; all show in the phone menu. */
 const links = [
-  { href: "/#method", label: "Method" },
+  { href: "/lo-zio-del-marketing", label: "Lo Zio" },
+  { href: "/#method", label: "Method", wide: true },
   { href: "/#consulting", label: "Consulting" },
   { href: "/#experience", label: "Experience", wide: true },
   { href: "/#games", label: "Games" },

@@ -112,6 +112,18 @@ export const workExperience: {
 }[] = [
   {
     kind: "consulting",
+    company: "Lo Zio del Marketing",
+    location: "Torino, Italy",
+    position: "Founder",
+    period: "Dec 2026 – Present",
+    achievements: [
+      "Local marketing for bars, cafés, restaurants and shops: the website, the Google Maps listing, tap-to-review table cards, Google Search Console and calls to action, explained in plain words to owners who don't use computers.",
+      "First client: Turkish Bar in Torino's Parco Braccini. Corrected Google Maps listing (300,000+ views counted by Google), an Italian and English website graded A in an independent SEO audit, and NFC table cards that open a review-and-menu page.",
+    ],
+    caseStudy: "turkish-bar-torino",
+  },
+  {
+    kind: "consulting",
     company: "Optimolds",
     location: "Italy · Remote",
     position: "Consumer Psychology & Growth Consultant",
@@ -440,6 +452,155 @@ export interface Investment {
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "turkish-bar-torino",
+    image: "/images/work/turkish-bar-torino.webp",
+    cover: { metric: "300,000+", caption: "times Google Maps showed the bar after its name was corrected" },
+    featured: true,
+    name: "Turkish Bar Torino",
+    tagline: "A website, a Google Maps profile and tap-to-review table cards for a small bar in a park",
+    published: true,
+    category: "Growth consulting",
+    status: "Live",
+    schemaType: "CreativeWork",
+    url: "https://turkishbartorino.it/",
+    role: "Founder, Lo Zio del Marketing: strategy, website, Google Maps, local SEO and NFC review cards",
+    organization: "Lo Zio del Marketing, for Turkish Bar (Parco Braccini, Torino)",
+    summary:
+      "For Turkish Bar, an open-air kiosk bar in Torino's Parco Braccini, Lo Zio del Marketing corrected and linked its Google Maps listing, built a fast Italian and English website, and put NFC cards on the tables. One tap opens a page with two buttons: leave a Google review or see the menu.",
+    impact: {
+      problem:
+        "A small kiosk bar in a park: well loved, but listed under the wrong name on Google Maps, with no website, no menu online and ten Google reviews, while the bars on Torino's lists have hundreds. Guests who liked it had no quick way to say so.",
+      mechanism:
+        "Less effort at every step: one tap from the table to Google's review form. A thank-you and the owner's promise to reply before the ask (reciprocity), and the same ask for everyone, with no filter for unhappy guests. Buttons that say exactly what happens, one bright main action per screen, and the facts Google ranks local places on, written the same way everywhere.",
+      stack: [
+        "Website build (Italian and English)",
+        "Google Business Profile",
+        "Local SEO and structured data",
+        "NFC table cards",
+        "Google Search Console",
+        "Calls to action and copy",
+      ],
+      outcome:
+        "Live at turkishbartorino.it. An independent SEO audit (The HOTH) graded the site A, with A+ for on-page SEO, AI search, links and usability. Google PageSpeed scores it 99 on phones and 100 on computers. Search Console has counted the site's Google impressions since December 12, 2026.",
+    },
+    metrics: [
+      { value: "99 / 100", label: "Google PageSpeed score on phones / computers" },
+      { value: "A", label: "Independent SEO audit grade, A+ for on-page SEO and AI search" },
+      { value: "1 tap", label: "From the table card to a Google review or the menu" },
+    ],
+    tradeoffs: [
+      "No “were you happy?” question before the review button. Sending only happy guests to Google breaks Google's rules, so everyone gets the same ask, and the page says a critical review helps too.",
+      "Reviews shown on the site are copied word for word and never marked up as star ratings for Google, which does not allow a business to mark up reviews of itself.",
+      "A menu item appears only with a price and an allergen answer (the 14 EU allergens), so a guest never reads a guess.",
+      "Visitors are counted without cookies, so no cookie banner stands between a guest and the menu. Search Console shows what people searched to find the bar.",
+      "The review page is kept out of Google (noindex): it is for people sitting at the bar, not for search.",
+      "Every page is turned into plain HTML before it goes online, so Google reads every price and the page shows before any script loads.",
+    ],
+    decisionLog: [
+      {
+        challenge: "Google Maps decides where people nearby go for a drink, and it showed the bar under the wrong name.",
+        hypothesis: "A correct, complete Google listing is the biggest lever for a small local business, bigger than the website.",
+        method:
+          "Corrected the name on Google Maps, became a manager of the Business Profile, and linked the website, with the name, address and phone written the same way on the site, the listing and the structured data.",
+        outcome:
+          "Google counted more than 300,000 views of the listing under its corrected name. The SEO audit found the profile complete and linked to the site.",
+      },
+      {
+        challenge: "Guests enjoyed the bar but rarely left a review: on Google Maps the review form is several taps away.",
+        hypothesis: "Cutting the path to a single tap at the table, while the visit is still fresh, makes more guests leave one.",
+        method:
+          "NFC cards on the tables. A phone held near a card opens turkishbartorino.it/recensione/: a short thank-you, then “Scrivi una recensione su Google”, which opens Google's review form directly.",
+        outcome: "Both buttons fit on the first screen of every phone tested, down to an old iPhone SE, with no scrolling.",
+      },
+      {
+        challenge: "A card that only asks for something gives the guest no reason to tap it.",
+        hypothesis: "Pairing the ask with what the guest wants right now, the menu, makes the card worth tapping.",
+        method:
+          "A second, quieter button: “Guarda il menu e i prezzi”. It opens a menu page made for phones in the sun: large dark text on a light background, prices and allergens, and no JavaScript, so it opens at once on weak signal.",
+        outcome: "One card does two jobs: the menu while ordering, the review on the way out.",
+      },
+      {
+        challenge:
+          "People search in Italian and English for “bar all'aperto Torino” or “where to study in Turin”, and AI assistants answer from what they can read and trust.",
+        hypothesis: "A page that states every fact in plain text, in both languages, with structured data, gets matched to those searches.",
+        method:
+          "Italian and English pages linked with hreflang, structured data for the bar and its menu, questions answered the way people search, a fact sheet for AI assistants (llms.txt), a sitemap, Google Search Console, and a ping to Bing after each change.",
+        outcome: "SEO audit grade A: A+ for on-page SEO and A+ for AI search (GEO), 1,263 words of real content.",
+      },
+      {
+        challenge: "A visitor on a phone wants three things: the menu, the way there, and whether the bar is open now.",
+        hypothesis: "Buttons that name exactly what happens, with one bright main action per screen, turn a visit to the page into a visit to the bar.",
+        method:
+          "“Guarda menu e prezzi” and “Come arrivare” on the first screen, a live “Aperto ora · chiude alle 22:00” badge in Turin time, “Vieni a trovarci” in the top bar, and group requests written into a WhatsApp message for the guest.",
+        outcome: "The first screen answers what, where, open now, menu and directions, with each one tap away.",
+      },
+      {
+        challenge: "A small bar has nobody to look after a website, so most bar websites slowly go out of date or break.",
+        hypothesis: "A site that publishes itself and checks itself stays correct without the owner touching it.",
+        method:
+          "Designed and built with AI coding agents: React, TypeScript and Tailwind, turned into plain HTML before it goes online, hosted on Vercel, photos sent as small AVIF files and fonts served from the site itself. Automatic checks stop a publish if a page would hurt search or break a house rule, for example two main headings, a missing language link or a menu item without its allergens. A WhatsApp editor for prices and hours is built and tested.",
+        outcome: "Each change goes live by itself, and nothing that would hurt search or show a wrong price gets through.",
+      },
+    ],
+    featureList: [
+      "Italian and English website at turkishbartorino.it",
+      "Full menu with prices and the 14 EU allergens",
+      "A menu page made for phones, for the tables",
+      "NFC table cards that open a review-and-menu page",
+      "Live “open now” badge in Turin time",
+      "Directions, call and WhatsApp in one tap",
+      "Group requests written as a WhatsApp message",
+      "Google Business Profile corrected and linked to the site",
+      "Structured data for Google and a fact sheet for AI assistants",
+      "Google Search Console and Bing IndexNow",
+      "Visitor counting without cookies",
+      "Three text sizes, less motion and high contrast",
+    ],
+    keywords: [
+      "Local SEO",
+      "Google Business Profile",
+      "NFC Review Cards",
+      "Call to Action Design",
+      "Hospitality Marketing",
+      "Google Search Console",
+      "Generative Engine Optimization",
+      "Choice Architecture",
+    ],
+    vision: {
+      title: "How a tap on the table turns into a review",
+      paragraphs: [
+        "Most happy guests never write a review. Not because they don't want to, but because it takes too many steps: open Google Maps, find the bar, scroll, find the button, sign in. By then they have left.",
+        "So the ask comes to the table. Each table has a small NFC card, the same chip used for paying by phone. The guest holds the phone near it and a page opens. No app, nothing to install. Phones without NFC can scan a QR code instead.",
+      ],
+      points: [
+        {
+          title: "A thank-you first",
+          body: "The page opens with “Grazie della visita!” and the owner's promise: we read every review and reply to each one.",
+        },
+        {
+          title: "Two buttons, nothing else",
+          body: "The bright one opens Google's review form. The quiet one opens the menu and prices. Both are on the first screen of any phone.",
+        },
+        {
+          title: "The same ask for everyone",
+          body: "No stars to pick first, no filter for unhappy guests. Google forbids it, and honest reviews are the ones people trust.",
+        },
+        {
+          title: "Reviews feed the map",
+          body: "Google ranks nearby places partly on their reviews: how many, and how good. More honest reviews help the bar show up when someone nearby searches, and the owner's replies show new guests someone is listening.",
+        },
+        {
+          title: "Fast on bar Wi-Fi",
+          body: "The page has no JavaScript and weighs about 9 KB, so it opens at once even on a weak signal.",
+        },
+        {
+          title: "Out of search on purpose",
+          body: "The review page is for guests at the bar, so it is kept out of Google. The main site is what people find when they search.",
+        },
+      ],
+    },
+  },
   {
     slug: "optimolds",
     image: "/images/work/optimolds.webp",

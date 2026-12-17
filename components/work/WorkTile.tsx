@@ -36,6 +36,7 @@ const focus: Record<string, string> = {
   costly: "object-left",
   "app-lockers": "object-left",
   middlemost: "object-left",
+  "turkish-bar-torino": "object-left",
 };
 
 export function liveLabel(c: CaseStudy) {
