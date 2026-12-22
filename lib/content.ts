@@ -2248,11 +2248,12 @@ export const caseStudies: CaseStudy[] = [
     tagline: "A drop-and-merge jewel puzzle: make the Diamond before the jar fills",
     published: true,
     category: "Game",
-    status: "Pre-launch",
+    status: "Live",
     schemaType: "MobileApplication",
     applicationCategory: "GameApplication",
     operatingSystem: "Android, Web",
     url: "https://sinadehesh.github.io/Happy-Fruit-merge/gems/",
+    googlePlay: [{ label: "Gem Jar", url: "https://play.google.com/store/apps/details?id=com.sinadehesh.gemjar" }],
     play: { src: "https://sinadehesh.github.io/Happy-Fruit-merge/gems/", device: "phone" },
     role: "Game designer",
     organization: "Own product",
@@ -2263,7 +2264,7 @@ export const caseStudies: CaseStudy[] = [
       mechanism:
         "Reasons to come back on different time scales: Quests that refresh every 8 hours, a Daily Challenge, a Daily Gift that grows over seven days in a row, levels with XP and titles, and gem sets and jar colours to unlock. Combo praise (SWEET! JUICY! INCREDIBLE!) with sound and haptics makes each merge feel earned, and game feel comes from tuned gravity, heavier precious gems and new sound effects. Ads in the Android app are rewarded and optional: five more drops in the Gem Mine, 15 more seconds in Gem Rush, or double XP for 10 minutes.",
       stack: ["Game design", "Physics tuning: gravity and gem weight", "Retention loops: quests, daily gift, levels", "Rewarded, optional ads"],
-      outcome: "Android release bundle and a complete Google Play listing; the new version, with all five ways to play, plays in the browser.",
+      outcome: "Live on Google Play. The new version, with all five ways to play, also plays in the browser.",
     },
     metrics: [
       { value: "5", label: "Ways to play" },
