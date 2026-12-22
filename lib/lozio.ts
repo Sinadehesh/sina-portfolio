@@ -34,6 +34,20 @@ export interface LoZioCopy {
   youDoLabel: string;
   whyLabel: string;
   offers: { name: string; what: string; youDo: string; why: string }[];
+  pricing: {
+    eyebrow: string;
+    title: string;
+    lede: string;
+    /** Set-up first, then the monthly fee. The amounts for JSON-LD are in `loZioPrice`. */
+    plans: { price: string; unit: string; items: string[] }[];
+    extras: string;
+    demoTitle: string;
+    demoBody: string;
+  };
+  /** The email a "free demo" button starts. */
+  demoEmail: { subject: string; body: string };
+  /** Label of the WhatsApp button, shown once `loZioWhatsApp` is set. */
+  whatsappCta: string;
   /** Built and tested for Turkish Bar, not switched on yet. */
   comingSoon: string;
   example: {
@@ -80,6 +94,15 @@ export const loZioCasePaths = {
   it: `${loZioPaths.it}/${loZioExample}`,
 } as const;
 
+/** The package price in euros, for JSON-LD. Keep it in step with `pricing.plans` and the FAQs. */
+export const loZioPrice = { setup: 1000, monthly: 200 } as const;
+
+/**
+ * The business WhatsApp number, digits only with the country code (e.g. "393331234567").
+ * Empty until there is one: the pages then show only the email button.
+ */
+export const loZioWhatsApp: string = "";
+
 export const loZio: LoZioCopy = {
   lang: "en",
   name: "Lo Zio del Marketing",
@@ -87,11 +110,11 @@ export const loZio: LoZioCopy = {
   other: { lang: "it", path: loZioPaths.it, label: "Leggi in italiano" },
   title: "Lo Zio del Marketing: local marketing for bars, cafés and shops in Torino",
   description:
-    "Lo Zio del Marketing, by Sina Dehesh, helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. Explained in plain words, no technical knowledge needed.",
+    "Lo Zio del Marketing, by Sina Dehesh, helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. €1,000 to set up, then €200 a month. Free demo first.",
   tagline: "Local marketing for bars, cafés, restaurants and shops",
   subtitle: "More customers through your door. No technical talk.",
   lede: "I help bars, cafés, restaurants and shops get found on Google Maps, show their menu online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
-  cta: "Tell me about your place",
+  cta: "Get a free demo",
   ctaExample: "See a real example",
   chips: ["Google Maps", "Website", "Table review cards", "Google search", "Search Console & Analytics"],
   heroAlt:
@@ -99,7 +122,7 @@ export const loZio: LoZioCopy = {
   heroCaption: "What a guest at Turkish Bar sees after tapping the card on the table.",
   offersEyebrow: "What I do",
   offersTitle: "What I can do for your business",
-  offersLede: "Pick one, or all of them. Each one in plain words: what you get, what you do, and why it helps.",
+  offersLede: "It all comes in one package. Here is each part in plain words: what you get, what you do, and why it helps.",
   youDoLabel: "What you do:",
   whyLabel: "Why it helps:",
   offers: [
@@ -140,7 +163,42 @@ export const loZio: LoZioCopy = {
       why: "You see what works, instead of guessing.",
     },
   ],
-  comingSoon: "Coming soon: change a price or your opening hours by sending a WhatsApp message.",
+  pricing: {
+    eyebrow: "Price",
+    title: "One package, one clear price",
+    lede: "You talk to one person, and I run it all for you. No percentages, no surprises.",
+    plans: [
+      {
+        price: "€1,000",
+        unit: "once, to set everything up",
+        items: [
+          "Your Google Maps listing, corrected and complete",
+          "Your website in Italian and English, with menu, prices and allergens",
+          "Google's free tools connected, so you can see how many people find you",
+          "In Torino: one tap-to-review card, brought to you in person",
+        ],
+      },
+      {
+        price: "€200",
+        unit: "a month, and I look after it",
+        items: [
+          "New prices, dishes, opening hours or holidays: message me and I update your website and Google",
+          "Replies to your Google reviews: I write them, you approve them",
+          "Regular checks on your listing and your website",
+          "What the numbers mean, in plain words",
+        ],
+      },
+    ],
+    extras: "Not included: your website address (about €10 to €20 a year) and any extra table cards. You hear the price before I order anything.",
+    demoTitle: "See it before you pay",
+    demoBody: "Send me your menu and I prepare a free demo of your website. If you like it, we start. If not, you owe nothing.",
+  },
+  demoEmail: {
+    subject: "Free demo for my place",
+    body: "Hi Sina,\n\nI'd like a free demo.\n\nName of my place: \nCity: \nMy phone number: \n\n(You can attach a photo of your menu.)\n",
+  },
+  whatsappCta: "Message me on WhatsApp",
+  comingSoon: "Coming soon: an assistant that changes a price or your opening hours by itself, from a WhatsApp message.",
   example: {
     eyebrow: "A real example",
     title: "Turkish Bar, Torino",
@@ -210,7 +268,7 @@ export const loZio: LoZioCopy = {
   faqSee: "See ",
   contact: {
     title: "Run a bar, café or shop? Tell me about it.",
-    button: "Email me",
+    button: "Get a free demo",
     label: "(Contact)",
     band: ["Lo Zio del Marketing", "Bars · cafés · restaurants · shops", "Torino · Milano · Italy"],
     note: "Torino, Milano and the rest of Italy · English, Italian, Persian, German",
@@ -224,11 +282,11 @@ export const loZioIt: LoZioCopy = {
   other: { lang: "en", path: loZioPaths.en, label: "Read in English" },
   title: "Lo Zio del Marketing: marketing locale per bar, caffè e negozi a Torino",
   description:
-    "Lo Zio del Marketing, di Sina Dehesh, aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. Tutto spiegato con parole semplici, senza bisogno di conoscenze tecniche.",
+    "Lo Zio del Marketing, di Sina Dehesh, aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. €1.000 per iniziare, poi €200 al mese. Prima una demo gratuita.",
   tagline: "Marketing locale per bar, caffè, ristoranti e negozi",
   subtitle: "Più clienti nel tuo locale. Niente paroloni tecnici.",
   lede: "Aiuto bar, caffè, ristoranti e negozi a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
-  cta: "Raccontami del tuo locale",
+  cta: "Chiedi una demo gratuita",
   ctaExample: "Guarda un esempio vero",
   chips: ["Google Maps", "Sito web", "Card per le recensioni", "Ricerca su Google", "Search Console e Analytics"],
   heroAlt:
@@ -236,7 +294,7 @@ export const loZioIt: LoZioCopy = {
   heroCaption: "Quello che vede un cliente del Turkish Bar dopo aver toccato la card sul tavolo.",
   offersEyebrow: "Cosa faccio",
   offersTitle: "Cosa posso fare per la tua attività",
-  offersLede: "Scegline uno, o tutti. Ognuno con parole semplici: cosa ottieni, cosa fai tu e perché ti aiuta.",
+  offersLede: "È tutto in un solo pacchetto. Ecco ogni parte, con parole semplici: cosa ottieni, cosa fai tu e perché ti aiuta.",
   youDoLabel: "Cosa fai tu:",
   whyLabel: "Perché ti aiuta:",
   offers: [
@@ -277,7 +335,42 @@ export const loZioIt: LoZioCopy = {
       why: "Vedi cosa funziona, invece di tirare a indovinare.",
     },
   ],
-  comingSoon: "In arrivo: cambiare un prezzo o gli orari mandando un messaggio su WhatsApp.",
+  pricing: {
+    eyebrow: "Prezzo",
+    title: "Un solo pacchetto, un prezzo chiaro",
+    lede: "Parli con una persona sola, e gestisco tutto io. Niente percentuali, niente sorprese.",
+    plans: [
+      {
+        price: "€1.000",
+        unit: "una volta sola, per preparare tutto",
+        items: [
+          "La tua scheda Google Maps, corretta e completa",
+          "Il tuo sito in italiano e in inglese, con menu, prezzi e allergeni",
+          "Gli strumenti gratuiti di Google collegati, così vedi quante persone ti trovano",
+          "A Torino: una card per le recensioni, che ti porto di persona",
+        ],
+      },
+      {
+        price: "€200",
+        unit: "al mese, e ci penso io",
+        items: [
+          "Prezzi, piatti, orari o ferie che cambiano: mi scrivi e aggiorno il sito e Google",
+          "Risposte alle recensioni su Google: le scrivo io, le approvi tu",
+          "Controlli regolari sulla scheda e sul sito",
+          "Cosa vogliono dire i numeri, con parole semplici",
+        ],
+      },
+    ],
+    extras: "Non inclusi: l'indirizzo del sito (circa 10-20 euro all'anno) e altre card per i tavoli. Ti dico il prezzo prima di ordinare qualsiasi cosa.",
+    demoTitle: "Prima lo vedi, poi decidi",
+    demoBody: "Mandami il tuo menu e ti preparo una demo gratuita del tuo sito. Se ti piace, partiamo. Se no, non mi devi niente.",
+  },
+  demoEmail: {
+    subject: "Demo gratuita per il mio locale",
+    body: "Ciao Sina,\n\nvorrei una demo gratuita.\n\nNome del locale: \nCittà: \nIl mio telefono: \n\n(Puoi allegare una foto del menu.)\n",
+  },
+  whatsappCta: "Scrivimi su WhatsApp",
+  comingSoon: "In arrivo: un assistente che cambia da solo un prezzo o gli orari, con un messaggio su WhatsApp.",
   example: {
     eyebrow: "Un esempio vero",
     title: "Turkish Bar, Torino",
@@ -347,7 +440,7 @@ export const loZioIt: LoZioCopy = {
   faqSee: "Vedi ",
   contact: {
     title: "Hai un bar, un caffè o un negozio? Raccontami.",
-    button: "Scrivimi",
+    button: "Chiedi la demo",
     label: "(Contatti)",
     band: ["Lo Zio del Marketing", "Bar · caffè · ristoranti · negozi", "Torino · Milano · Italia"],
     note: "Torino, Milano e il resto d'Italia · Italiano, inglese, persiano, tedesco",
@@ -356,6 +449,12 @@ export const loZioIt: LoZioCopy = {
 
 /** The Italian page's questions. The English ones live in lib/faq.ts (topic "local-marketing"). */
 export const loZioFaqIt: FaqItem[] = [
+  {
+    question: "Quanto costa Lo Zio del Marketing?",
+    answer:
+      "1.000 euro una volta sola per preparare tutto (scheda Google Maps e sito con menu, prezzi e allergeni), poi 200 euro al mese per gestirlo: aggiornamenti di prezzi e orari, risposte alle recensioni che approvi tu, e controlli. Prima ricevi una demo gratuita con il tuo menu, e decidi dopo averla vista.",
+    proof: ["turkish-bar-torino"],
+  },
   {
     question: "Devo sapere qualcosa di computer per lavorare con Lo Zio del Marketing?",
     answer:
@@ -383,7 +482,7 @@ export const loZioFaqIt: FaqItem[] = [
   {
     question: "Cosa pago, oltre al lavoro?",
     answer:
-      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. Le card per i tavoli sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
+      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. A Torino la prima card per le recensioni è inclusa; altre card sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
     proof: [],
   },
   {

@@ -67,6 +67,8 @@ const loZioSection = () =>
     "",
     ...loZio.offers.map((o) => `- **${o.name}**: ${o.what} ${o.why}`),
     "",
+    `Price: ${loZio.pricing.plans.map((p) => `${p.price} ${p.unit}`).join("; ")}. A free demo comes first.`,
+    "",
     `First client: Turkish Bar in Torino's Parco Braccini (${absoluteUrl(loZio.example.casePath)}; in Italian: ${absoluteUrl(loZioIt.example.casePath)}).`,
   ].join("\n");
 

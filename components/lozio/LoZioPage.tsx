@@ -6,7 +6,7 @@ import { MediaSlot } from "@/components/ui/MediaSlot";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
-import { loZioExample, loZioPaths, type LoZioCopy } from "@/lib/lozio";
+import { loZioExample, loZioPaths, loZioPrice, loZioWhatsApp, type LoZioCopy } from "@/lib/lozio";
 import { absoluteUrl, breadcrumbNode, caseStudyPath, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 const IMAGE = "/images/work/turkish-bar-torino.webp";
@@ -37,7 +37,9 @@ export function loZioMetadata(copy: LoZioCopy): Metadata {
 export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqItem[] }) {
   const { path } = copy;
   const example = getCaseStudy(loZioExample);
-  const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(copy.name)}`;
+  const { subject, body } = copy.demoEmail;
+  const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const whatsapp = loZioWhatsApp ? `https://wa.me/${loZioWhatsApp}?text=${encodeURIComponent(subject)}` : undefined;
   const serviceId = absoluteUrl(`${path}#service`);
   const places = AREAS.map((name) => ({ "@type": "Place" as const, name }));
 
@@ -75,6 +77,26 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
             audience: {
               "@type": "BusinessAudience",
               audienceType: copy.lang === "it" ? "Bar, caffè, ristoranti e negozi" : "Bars, cafés, restaurants and shops",
+            },
+            offers: {
+              "@type": "Offer",
+              name: copy.pricing.title,
+              url: absoluteUrl(`${path}#price`),
+              priceSpecification: [
+                {
+                  "@type": "UnitPriceSpecification",
+                  name: copy.pricing.plans[0].unit,
+                  price: loZioPrice.setup,
+                  priceCurrency: "EUR",
+                },
+                {
+                  "@type": "UnitPriceSpecification",
+                  name: copy.pricing.plans[1].unit,
+                  price: loZioPrice.monthly,
+                  priceCurrency: "EUR",
+                  unitCode: "MON",
+                },
+              ],
             },
             hasOfferCatalog: {
               "@type": "OfferCatalog",
@@ -121,6 +143,11 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
               <a href={mailto} className="btn btn-ember">
                 {copy.cta} <span aria-hidden="true">→</span>
               </a>
+              {whatsapp && (
+                <a href={whatsapp} target="_blank" rel="noopener" className="btn btn-ghost">
+                  {copy.whatsappCta}
+                </a>
+              )}
               <a href="#example" className="btn btn-ghost">
                 {copy.ctaExample}
               </a>
@@ -174,6 +201,38 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
           <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
           {copy.comingSoon}
         </p>
+      </Section>
+
+      <Section id="price" tone="paper-deep">
+        <SectionHeading id="price" eyebrow={copy.pricing.eyebrow} title={copy.pricing.title} lede={copy.pricing.lede} />
+        <div className="grid gap-4 md:grid-cols-2">
+          {copy.pricing.plans.map((p) => (
+            <div key={p.price} className="rounded-2xl bg-paper p-8 ring-1 ring-ink/10">
+              <h3>
+                <span className="display block text-[clamp(2.8rem,5vw,4.25rem)]">{p.price}</span>
+                <span className="mt-2 block text-[1.0625rem] font-semibold">{p.unit}</span>
+              </h3>
+              <ul className="mt-6 space-y-3 border-t border-ink/12 pt-6 text-[1.0625rem] leading-relaxed text-ink-dim">
+                {p.items.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 max-w-[72ch] text-ink-dim">{copy.pricing.extras}</p>
+        <div className="mt-12 flex flex-col items-start gap-6 border-t border-ink/15 pt-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 className="font-serif text-[1.7rem] leading-tight font-semibold">{copy.pricing.demoTitle}</h3>
+            <p className="mt-2 max-w-[56ch] text-[1.0625rem] leading-relaxed text-ink-dim">{copy.pricing.demoBody}</p>
+          </div>
+          <a href={mailto} className="btn btn-ember shrink-0">
+            {copy.cta} <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </Section>
 
       {example && (
@@ -292,7 +351,8 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
       />
       <Contact
         title={copy.contact.title}
-        subject={copy.name}
+        subject={subject}
+        body={body}
         band={copy.contact.band}
         label={copy.contact.label}
         button={copy.contact.button}

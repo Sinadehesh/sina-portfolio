@@ -140,6 +140,13 @@ export const faqs: FaqItem[] = [
     topic: "local-marketing",
   },
   {
+    question: "How much does Lo Zio del Marketing cost?",
+    answer:
+      "1,000 euros once to set everything up (the Google Maps listing and a website with your menu, prices and allergens), then 200 euros a month to run it: price and opening-hours updates, replies to your reviews that you approve, and regular checks. You get a free demo with your own menu first, and decide after you have seen it.",
+    proof: ["turkish-bar-torino"],
+    topic: "local-marketing",
+  },
+  {
     question: "Can you get my bar to first place on Google?",
     answer:
       "Nobody honest can promise that: Google decides. What Lo Zio del Marketing does is what Google looks at for nearby places: a correct and complete Google Maps listing, a fast website that says clearly what you offer, and more reviews from real customers.",
@@ -163,7 +170,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What do I pay for, besides the work?",
     answer:
-      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. The table cards are a small one-off cost, and you hear the price before anything is ordered.",
+      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. In Torino the first review card is included; extra cards are a small one-off cost, and you hear the price before anything is ordered.",
     proof: [],
     topic: "local-marketing",
   },

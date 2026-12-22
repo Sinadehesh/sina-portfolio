@@ -6,6 +6,7 @@ const defaultBand = ["Available for consulting", "Product & research roles", "Mi
 export default function Contact({
   title = <>Customers doing something you can&rsquo;t explain? Let&rsquo;s find out why.</>,
   subject = "Working together",
+  body,
   band = defaultBand,
   label = "(Contact)",
   button = "Email me",
@@ -14,6 +15,8 @@ export default function Contact({
   title?: ReactNode;
   /** Subject line of the emails this section starts. */
   subject?: string;
+  /** Text the email starts with. */
+  body?: string;
   /** Words in the moving band above the section. */
   band?: string[];
   label?: string;
@@ -21,7 +24,7 @@ export default function Contact({
   /** Replaces the "Based in …" line under the email address. */
   note?: ReactNode;
 }) {
-  const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}`;
+  const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
   return (
     <section id="contact" aria-labelledby="contact-heading" className="ember-ground relative overflow-hidden">
       <div aria-hidden="true" className="marquee-wrap border-b border-void/20 py-4">
