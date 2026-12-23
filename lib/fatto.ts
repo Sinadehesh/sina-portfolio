@@ -1,59 +1,65 @@
 /**
- * Lo Zio del Marketing: Sina's local-marketing business for bars, cafés, restaurants and shops.
- * Source for /lo-zio-del-marketing (English) and /it/lo-zio-del-marketing (Italian), their JSON-LD,
+ * Fatto! is Sina's local-marketing business for bars, cafés, restaurants and shops.
+ * Source for /fatto (English) and /it/fatto (Italian), their JSON-LD,
  * the homepage block, llms.txt and the sitemap.
  *
  * Written for owners who don't use computers: short sentences, no technical words without an
  * explanation, and no promises nobody can keep (first place on Google, review numbers).
- * The Italian copy uses "tu", as a bar owner in Torino would expect from someone called "lo Zio".
+ * The Italian copy uses "tu", as a bar owner in Torino would expect from a neighbour.
+ * Called "Lo Zio del Marketing" until Dec 2026; the old addresses redirect here (public/_redirects).
  */
 
+import type { DemoFormCopy } from "@/components/fatto/DemoForm";
 import type { FaqItem } from "./faq";
 
-export type LoZioLang = "en" | "it";
+export type FattoLang = "en" | "it";
 
-export interface LoZioCopy {
-  lang: LoZioLang;
+export interface FattoCopy {
+  lang: FattoLang;
   name: string;
   path: string;
   /** The same page in the other language. */
-  other: { lang: LoZioLang; path: string; label: string };
+  other: { lang: FattoLang; path: string; label: string };
   title: string;
   description: string;
   tagline: string;
-  subtitle: string;
   lede: string;
+  /** The one button of the page, everywhere it appears. */
   cta: string;
-  ctaExample: string;
-  chips: string[];
-  heroAlt: string;
-  heroCaption: string;
-  offersEyebrow: string;
+  ctaShort: string;
+  ctaNote: string;
+  hero: { title: [string, string]; lede: string };
+  steps: { title: string; items: { step: string; detail: string }[] };
+  lists: { title: string; lede: string; you: string; youItems: string[]; me: string; meItems: string[] };
+  /** Built from `fattoLimits`, and hidden while that is null. */
+  limits: { title: string; places: string; demo: string; live: string; why: string };
+  about: { title: string; body: string; alt: string };
+  footer: { by: string; caseStudy: string };
   offersTitle: string;
-  offersLede: string;
-  youDoLabel: string;
   whyLabel: string;
-  offers: { name: string; what: string; youDo: string; why: string }[];
+  offers: { name: string; what: string; why: string }[];
   pricing: {
     eyebrow: string;
     title: string;
     lede: string;
-    /** Set-up first, then the monthly fee. The amounts for JSON-LD are in `loZioPrice`. */
+    /** Set-up first, then the monthly fee. The amounts for JSON-LD are in `fattoPrice`. */
     plans: { price: string; unit: string; items: string[] }[];
     extras: string;
     demoTitle: string;
     demoBody: string;
   };
-  /** The email a "free demo" button starts. */
-  demoEmail: { subject: string; body: string };
-  /** Label of the WhatsApp button, shown once `loZioWhatsApp` is set. */
-  whatsappCta: string;
+  /** The form that writes the visitor's email or WhatsApp message for them. */
+  form: { title: [string, string]; lede: string } & DemoFormCopy;
   /** Built and tested for Turkish Bar, not switched on yet. */
   comingSoon: string;
   example: {
     eyebrow: string;
     title: string;
     lede: string;
+    beforeLabel: string;
+    before: string[];
+    afterLabel: string;
+    after: string[];
     siteAlt: string;
     siteCaption: string;
     phones: { src: string; alt: string; step: string; caption: string }[];
@@ -62,17 +68,8 @@ export interface LoZioCopy {
     casePath: string;
     siteLink: string;
   };
-  stepsEyebrow: string;
-  stepsTitle: string;
-  stepLabel: string;
-  steps: { step: string; detail: string }[];
-  promisesEyebrow: string;
   promisesTitle: string;
   promises: { title: string; body: string }[];
-  wordsEyebrow: string;
-  wordsTitle: string;
-  wordsLede: string;
-  glossary: { word: string; meaning: string }[];
   faqTitle: string;
   faqEyebrow: string;
   faqSee: string;
@@ -83,83 +80,121 @@ const REVIEW_SHOT = "/images/work/turkish-bar-review-page.webp";
 const MENU_SHOT = "/images/work/turkish-bar-menu-page.webp";
 
 /** The case study both pages show as the worked example. */
-export const loZioExample = "turkish-bar-torino";
+export const fattoExample = "turkish-bar-torino";
 
 /** Both language versions, for hreflang links. The English page is the default. */
-export const loZioPaths = { en: "/lo-zio-del-marketing", it: "/it/lo-zio-del-marketing" } as const;
+export const fattoPaths = { en: "/fatto", it: "/it/fatto" } as const;
 
-/** The example case study in each language. The Italian one lives under the Italian Lo Zio page. */
-export const loZioCasePaths = {
-  en: `/work/${loZioExample}`,
-  it: `${loZioPaths.it}/${loZioExample}`,
+/** The example case study in each language. The Italian one lives under the Italian Fatto! page. */
+export const fattoCasePaths = {
+  en: `/work/${fattoExample}`,
+  it: `${fattoPaths.it}/${fattoExample}`,
 } as const;
 
 /** The package price in euros, for JSON-LD. Keep it in step with `pricing.plans` and the FAQs. */
-export const loZioPrice = { setup: 1000, monthly: 200 } as const;
+export const fattoPrice = { setup: 1000, monthly: 200 } as const;
 
 /**
  * The business WhatsApp number, digits only with the country code (e.g. "393331234567").
  * Empty until there is one: the pages then show only the email button.
  */
-export const loZioWhatsApp: string = "";
+export const fattoWhatsApp: string = "";
 
-export const loZio: LoZioCopy = {
+/**
+ * The limits Sina works to: new venues a month, hours to the demo, days to going live after the menu arrives.
+ * Only real numbers Sina has confirmed and keeps to. While null, the page mentions no limit and no deadline.
+ */
+export const fattoLimits: { places: number; demoHours: number; liveDays: number } | null = null;
+
+export const fatto: FattoCopy = {
   lang: "en",
-  name: "Lo Zio del Marketing",
-  path: loZioPaths.en,
-  other: { lang: "it", path: loZioPaths.it, label: "Leggi in italiano" },
-  title: "Lo Zio del Marketing: local marketing for bars, cafés and shops in Torino",
+  name: "Fatto!",
+  path: fattoPaths.en,
+  other: { lang: "it", path: fattoPaths.it, label: "Leggi in italiano" },
+  title: "Fatto! Local marketing for bars, cafés and shops in Torino",
   description:
-    "Lo Zio del Marketing, by Sina Dehesh, helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. €1,000 to set up, then €200 a month. Free demo first.",
+    "Fatto! by Sina Dehesh helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. €1,000 to set up, then €200 a month. Free demo first.",
   tagline: "Local marketing for bars, cafés, restaurants and shops",
-  subtitle: "More customers through your door. No technical talk.",
   lede: "I help bars, cafés, restaurants and shops get found on Google Maps, show their menu online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
-  cta: "Get a free demo",
-  ctaExample: "See a real example",
-  chips: ["Google Maps", "Website", "Table review cards", "Google search", "Search Console & Analytics"],
-  heroAlt:
-    "The page a guest sees after tapping the table card at Turkish Bar: “Grazie della visita!”, a bright button to write a Google review and a second button for the menu and prices",
-  heroCaption: "What a guest at Turkish Bar sees after tapping the card on the table.",
-  offersEyebrow: "What I do",
-  offersTitle: "What I can do for your business",
-  offersLede: "It all comes in one package. Here is each part in plain words: what you get, what you do, and why it helps.",
-  youDoLabel: "What you do:",
+  cta: "Yes, make my free demo",
+  ctaShort: "Free demo",
+  ctaNote: "Free. You decide after you've seen it.",
+  hero: {
+    title: ["You say yes.", "The rest is done."],
+    lede: "I get your place found on Google Maps, build your website with the menu, and make it easy for real customers to leave a review. For the free demo, a photo of your menu is enough.",
+  },
+  steps: {
+    title: "Yes. Photo. Done!",
+    items: [
+      { step: "Say yes", detail: "Leave me the name of your place. That's all I need to start." },
+      { step: "Send a photo", detail: "A photo of your menu, taken with your phone. No long forms, no computer." },
+      { step: "Fatto!", detail: "I show you your demo on your phone. If you like it, I set up everything else." },
+    ],
+  },
+  lists: {
+    title: "Your to-do list. And mine.",
+    lede: "You have a place to run. So your list is the short one.",
+    you: "You",
+    youItems: ["Say yes", "Send your menu, opening hours and a few photos", "Add me to your Google listing: a few taps, I show you how"],
+    me: "Me",
+    meItems: [
+      "Correct your name, hours and phone on Google Maps",
+      "Add photos and the link to your website",
+      "Build your website",
+      "Write it in Italian and English",
+      "Put your menu, prices and allergens online",
+      "Make your tap-to-review card (in Torino, I bring it to you)",
+      "Help Google and ChatGPT understand your place",
+      "Connect Google's free tools",
+      "Change prices, dishes and holidays when you message me",
+      "Write the replies to your reviews, for you to approve",
+      "Check that everything keeps working",
+    ],
+  },
+  limits: {
+    title: "{places} new places a month. No more.",
+    places: "{places} new places a month",
+    demo: "Your demo within {demoHours} hours",
+    live: "Live {liveDays} days after you send your menu",
+    why: "I do every one myself, so I only take as many as I can do well.",
+  },
+  about: {
+    title: "One person. Not a call centre.",
+    body: "I'm Sina. I do the work and I answer your messages. I speak English, Italian, Persian and German.",
+    alt: "Sina Dehesh, who runs Fatto!",
+  },
+  footer: { by: "Fatto! is by Sina Dehesh", caseStudy: "The Turkish Bar story" },
+  offersTitle: "All of this is included",
   whyLabel: "Why it helps:",
   offers: [
     {
       name: "Be found on Google Maps",
       what: "When someone nearby searches “bar near me”, Google shows a map with a few places. I make sure yours is there with the right name, opening hours, phone, photos and a link to your website.",
-      youDo: "Add me as a manager of your Google listing. I show you how: it takes a few taps.",
       why: "Most people pick a bar or café from the map, before they ever see a website.",
     },
     {
       name: "A website that brings people in",
       what: "A fast website in Italian and English with your menu, prices, opening hours, photos and the way to find you. Big, clear buttons: “See the menu”, “Get directions”, “Call”, “WhatsApp”.",
-      youDo: "Send me your menu, your prices and a few photos on WhatsApp.",
       why: "People check the menu and the prices before they come. If they can't find them, they go somewhere else.",
     },
     {
       name: "Tap-to-review cards for your tables",
       what: "Small cards for your tables. A customer holds their phone near the card and a page opens with two buttons: leave you a Google review, or see your menu. No app to download.",
-      youDo: "Put the cards on your tables.",
       why: "Happy customers rarely write a review because it takes too many steps. One tap makes it easy, and more reviews help you show up on the map.",
     },
     {
       name: "Show up when people search",
       what: "I write your website so Google, and assistants like ChatGPT, understand exactly what you are, where you are and when you are open, in Italian and English.",
-      youDo: "Nothing.",
       why: "People search “bar all'aperto Torino” or ask an assistant for “a nice café near me”. The answer comes from what Google and the assistant can read about you.",
     },
     {
       name: "Buttons and words that bring customers",
       what: "Every button says exactly what happens next, like “See menu and prices” or “Get directions”. One main button on each screen, so nobody gets lost.",
-      youDo: "Tell me what makes your place special, in your own words.",
       why: "Clear buttons turn someone looking at a phone into someone walking through your door.",
     },
     {
       name: "Know how many people find you",
       what: "I connect Google's free tools, Search Console and Google Analytics. They show how many people saw you on Google, what they typed, and how many opened your website. If you'd rather have no cookie banner, I use a simple counter without cookies instead of Google Analytics.",
-      youDo: "Nothing. When you want, I tell you what the numbers mean in plain words.",
       why: "You see what works, instead of guessing.",
     },
   ],
@@ -193,16 +228,30 @@ export const loZio: LoZioCopy = {
     demoTitle: "See it before you pay",
     demoBody: "Send me your menu and I prepare a free demo of your website. If you like it, we start. If not, you owe nothing.",
   },
-  demoEmail: {
-    subject: "Free demo for my place",
-    body: "Hi Sina,\n\nI'd like a free demo.\n\nName of my place: \nCity: \nMy phone number: \n\n(You can attach a photo of your menu.)\n",
+  form: {
+    title: ["Say yes.", "Fatto!"],
+    lede: "Two lines and one tap. I prepare a free demo of your website. If you like it, we start. If not, you owe nothing.",
+    subject: "Yes, make my free demo",
+    intro: "Hi Sina, yes, I'd like the free demo.",
+    venue: "Name of your place",
+    city: "City",
+    phone: "Your phone",
+    optional: "(if you like)",
+    button: "Yes, make my free demo",
+    note: "Your email opens with the message already written. Press send. Done!",
+    noteWhatsApp: "WhatsApp opens with the message already written. Press send. Done!",
+    photo: "(Attach a photo of your menu here, or send it later.)",
+    fallback: "Nothing opened? Write to me:",
   },
-  whatsappCta: "Message me on WhatsApp",
   comingSoon: "Coming soon: an assistant that changes a price or your opening hours by itself, from a WhatsApp message.",
   example: {
     eyebrow: "A real example",
     title: "Turkish Bar, Torino",
     lede: "A small kiosk bar in Parco Braccini. It was on Google Maps under the wrong name, with no website and no menu online. Here is what it has now.",
+    beforeLabel: "Before",
+    before: ["The wrong name on Google Maps", "No website", "No menu online"],
+    afterLabel: "Fatto!",
+    after: ["The right name on Google Maps", "A fast website in Italian and English", "The menu on every phone, and a review one tap away"],
     siteAlt:
       "The Turkish Bar website on a computer: “il bar all'aperto sotto gli alberi di Torino”, the buttons “Guarda menu e prezzi” and “Come arrivare”, a live “Aperto ora” badge and a photo of the kiosk",
     siteCaption:
@@ -230,38 +279,15 @@ export const loZio: LoZioCopy = {
       { value: "1 tap", label: "from the table card to a Google review or the menu" },
     ],
     caseLink: "How it was built: the full case study",
-    casePath: loZioCasePaths.en,
+    casePath: fattoCasePaths.en,
     siteLink: "Visit turkishbartorino.it ↗",
   },
-  stepsEyebrow: "How it works",
-  stepsTitle: "Four steps, and you only do two",
-  stepLabel: "Step",
-  steps: [
-    { step: "We talk", detail: "At your place or on the phone. You tell me about your business, and I tell you what would help most." },
-    { step: "You send what you have", detail: "Your menu, prices, opening hours and a few photos, on WhatsApp." },
-    { step: "I set it all up", detail: "Website, Google listing and table cards. You check everything on your phone before anyone else sees it." },
-    { step: "It works for you", detail: "People find you, see your menu and leave reviews. When something changes, send me a message." },
-  ],
-  promisesEyebrow: "Promises",
   promisesTitle: "What you can count on",
   promises: [
     { title: "Plain words", body: "No technical talk. If I use a word you don't know, I explain it." },
     { title: "Everything stays yours", body: "Your web address and your Google listing are in your business's name. If we stop working together, you keep it all." },
     { title: "Real reviews only", body: "I never write or buy reviews. Fake reviews break Google's rules and EU law, and Google can remove your listing for them." },
     { title: "No empty promises", body: "Nobody honest can promise you first place on Google. I promise a correct, complete listing, a fast website and an easy way to get reviews: the things Google looks at." },
-  ],
-  wordsEyebrow: "Plain language",
-  wordsTitle: "Words you may hear, explained",
-  wordsLede: "You don't need to learn these. They are here in case someone uses them with you.",
-  glossary: [
-    { word: "Website address (domain)", meaning: "Your name on the internet, like turkishbartorino.it." },
-    { word: "Google Business Profile", meaning: "Your card on Google Maps: name, opening hours, photos, phone number and reviews." },
-    { word: "NFC", meaning: "The chip that lets you pay by holding your phone near the card machine. Our table cards use the same chip to open a web page." },
-    { word: "QR code", meaning: "A square of black and white dots. A phone camera reads it and opens a page." },
-    { word: "SEO", meaning: "Making your website easy for Google to understand, so it shows you to the right people." },
-    { word: "Google Search Console", meaning: "A free Google tool that shows how many people saw your website on Google, and what they typed to find it." },
-    { word: "Google Analytics", meaning: "A free Google tool that counts the visits to your website and what people look at." },
-    { word: "Call to action", meaning: "A button that tells people what to do next, like “Get directions” or “Call us”." },
   ],
   faqTitle: "Questions owners ask",
   faqEyebrow: "FAQ",
@@ -270,68 +296,100 @@ export const loZio: LoZioCopy = {
     title: "Run a bar, café or shop? Tell me about it.",
     button: "Get a free demo",
     label: "(Contact)",
-    band: ["Lo Zio del Marketing", "Bars · cafés · restaurants · shops", "Torino · Milano · Italy"],
+    band: ["Fatto!", "Bars · cafés · restaurants · shops", "Torino · Milano · Italy"],
     note: "Torino, Milano and the rest of Italy · English, Italian, Persian, German",
   },
 };
 
-export const loZioIt: LoZioCopy = {
+export const fattoIt: FattoCopy = {
   lang: "it",
-  name: "Lo Zio del Marketing",
-  path: loZioPaths.it,
-  other: { lang: "en", path: loZioPaths.en, label: "Read in English" },
-  title: "Lo Zio del Marketing: marketing locale per bar, caffè e negozi a Torino",
+  name: "Fatto!",
+  path: fattoPaths.it,
+  other: { lang: "en", path: fattoPaths.en, label: "Read in English" },
+  title: "Fatto! Marketing locale per bar, caffè e negozi a Torino",
   description:
-    "Lo Zio del Marketing, di Sina Dehesh, aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. €1.000 per iniziare, poi €200 al mese. Prima una demo gratuita.",
+    "Fatto! di Sina Dehesh aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. €1.000 per iniziare, poi €200 al mese. Prima una demo gratuita.",
   tagline: "Marketing locale per bar, caffè, ristoranti e negozi",
-  subtitle: "Più clienti nel tuo locale. Niente paroloni tecnici.",
   lede: "Aiuto bar, caffè, ristoranti e negozi a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
-  cta: "Chiedi una demo gratuita",
-  ctaExample: "Guarda un esempio vero",
-  chips: ["Google Maps", "Sito web", "Card per le recensioni", "Ricerca su Google", "Search Console e Analytics"],
-  heroAlt:
-    "La pagina che vede un cliente del Turkish Bar dopo aver toccato la card sul tavolo: “Grazie della visita!”, un pulsante luminoso per scrivere una recensione su Google e un secondo pulsante per il menu e i prezzi",
-  heroCaption: "Quello che vede un cliente del Turkish Bar dopo aver toccato la card sul tavolo.",
-  offersEyebrow: "Cosa faccio",
-  offersTitle: "Cosa posso fare per la tua attività",
-  offersLede: "È tutto in un solo pacchetto. Ecco ogni parte, con parole semplici: cosa ottieni, cosa fai tu e perché ti aiuta.",
-  youDoLabel: "Cosa fai tu:",
+  cta: "Sì, voglio la demo gratis",
+  ctaShort: "Demo gratis",
+  ctaNote: "È gratis. Decidi dopo averla vista.",
+  hero: {
+    title: ["Tu dici sì.", "Il resto è fatto."],
+    lede: "Ti faccio trovare su Google Maps, preparo il tuo sito con il menu e rendo facile ai clienti veri lasciarti una recensione. Per la demo gratis basta una foto del menu.",
+  },
+  steps: {
+    title: "Sì. Foto. Fatto!",
+    items: [
+      { step: "Dici sì", detail: "Mi lasci il nome del locale. Per partire mi basta quello." },
+      { step: "Mandi una foto", detail: "Una foto del menu, fatta con il telefono. Niente moduli lunghi, niente computer." },
+      { step: "Fatto!", detail: "Ti mostro la demo sul tuo telefono. Se ti piace, preparo tutto il resto io." },
+    ],
+  },
+  lists: {
+    title: "La tua lista. E la mia.",
+    lede: "Tu hai un locale da mandare avanti. Per questo la lista corta è la tua.",
+    you: "Tu",
+    youItems: ["Dici sì", "Mi mandi menu, orari e qualche foto", "Mi aggiungi alla tua scheda Google: pochi tocchi, ti guido io"],
+    me: "Io",
+    meItems: [
+      "Correggo nome, orari e telefono su Google Maps",
+      "Aggiungo le foto e il link al tuo sito",
+      "Costruisco il tuo sito",
+      "Lo scrivo in italiano e in inglese",
+      "Metto online menu, prezzi e allergeni",
+      "Preparo la card per le recensioni (a Torino te la porto io)",
+      "Aiuto Google e ChatGPT a capire il tuo locale",
+      "Collego gli strumenti gratuiti di Google",
+      "Cambio prezzi, piatti e ferie quando mi scrivi",
+      "Scrivo le risposte alle recensioni, tu le approvi",
+      "Controllo che tutto continui a funzionare",
+    ],
+  },
+  limits: {
+    title: "{places} locali nuovi al mese. Non di più.",
+    places: "{places} locali nuovi al mese",
+    demo: "La tua demo entro {demoHours} ore",
+    live: "Online {liveDays} giorni dopo che mi mandi il menu",
+    why: "Li seguo tutti io, uno per uno. Ne prendo solo quanti riesco a farne bene.",
+  },
+  about: {
+    title: "Una persona. Non un call center.",
+    body: "Sono Sina. Il lavoro lo faccio io e ai tuoi messaggi rispondo io. Parlo italiano, inglese, persiano e tedesco.",
+    alt: "Sina Dehesh, che gestisce Fatto!",
+  },
+  footer: { by: "Fatto! è di Sina Dehesh", caseStudy: "La storia del Turkish Bar" },
+  offersTitle: "È tutto incluso",
   whyLabel: "Perché ti aiuta:",
   offers: [
     {
       name: "Ti trovano su Google Maps",
       what: "Quando qualcuno qui vicino cerca “bar vicino a me”, Google mostra una mappa con pochi locali. Faccio in modo che ci sia anche il tuo, con il nome giusto, gli orari, il telefono, le foto e il link al tuo sito.",
-      youDo: "Mi aggiungi come gestore della tua scheda Google. Ti spiego io come fare: bastano pochi tocchi.",
       why: "Quasi tutti scelgono un bar o un caffè dalla mappa, prima ancora di vedere un sito.",
     },
     {
       name: "Un sito che porta clienti",
       what: "Un sito veloce, in italiano e in inglese, con il tuo menu, i prezzi, gli orari, le foto e come arrivare. Pulsanti grandi e chiari: “Guarda il menu”, “Come arrivare”, “Chiama”, “WhatsApp”.",
-      youDo: "Mi mandi su WhatsApp il menu, i prezzi e qualche foto.",
       why: "La gente guarda menu e prezzi prima di venire. Se non li trova, va da un'altra parte.",
     },
     {
       name: "Recensioni con un tocco, dal tavolo",
       what: "Piccole card da mettere sui tavoli. Il cliente avvicina il telefono alla card e si apre una pagina con due pulsanti: lasciarti una recensione su Google, oppure guardare il menu. Senza scaricare nessuna app.",
-      youDo: "Metti le card sui tavoli.",
       why: "I clienti contenti scrivono di rado una recensione, perché servono troppi passaggi. Con un tocco diventa facile, e più recensioni ti aiutano a comparire sulla mappa.",
     },
     {
       name: "Compari quando la gente cerca",
       what: "Scrivo il tuo sito in modo che Google, e assistenti come ChatGPT, capiscano esattamente cosa sei, dove sei e quando sei aperto, in italiano e in inglese.",
-      youDo: "Niente.",
       why: "La gente cerca “bar all'aperto Torino” o chiede a un assistente “un bel caffè qui vicino”. La risposta arriva da quello che Google e l'assistente riescono a leggere su di te.",
     },
     {
       name: "Pulsanti e parole che portano clienti",
       what: "Ogni pulsante dice esattamente cosa succede, come “Guarda menu e prezzi” o “Come arrivare”. Un solo pulsante principale per schermata, così nessuno si perde.",
-      youDo: "Mi racconti, con parole tue, cosa rende speciale il tuo locale.",
       why: "Pulsanti chiari trasformano chi guarda il telefono in qualcuno che entra dalla tua porta.",
     },
     {
       name: "Sai quante persone ti trovano",
       what: "Collego gli strumenti gratuiti di Google, Search Console e Google Analytics. Ti dicono quante persone ti hanno visto su Google, cosa hanno scritto per trovarti e quante hanno aperto il tuo sito. Se preferisci non avere il banner dei cookie, al posto di Google Analytics uso un semplice contatore senza cookie.",
-      youDo: "Niente. Quando vuoi, ti spiego cosa vogliono dire i numeri, con parole semplici.",
       why: "Vedi cosa funziona, invece di tirare a indovinare.",
     },
   ],
@@ -365,16 +423,30 @@ export const loZioIt: LoZioCopy = {
     demoTitle: "Prima lo vedi, poi decidi",
     demoBody: "Mandami il tuo menu e ti preparo una demo gratuita del tuo sito. Se ti piace, partiamo. Se no, non mi devi niente.",
   },
-  demoEmail: {
-    subject: "Demo gratuita per il mio locale",
-    body: "Ciao Sina,\n\nvorrei una demo gratuita.\n\nNome del locale: \nCittà: \nIl mio telefono: \n\n(Puoi allegare una foto del menu.)\n",
+  form: {
+    title: ["Detto?", "Fatto!"],
+    lede: "Due righe e un tocco. Ti preparo una demo gratuita del tuo sito. Se ti piace, partiamo. Se no, non mi devi niente.",
+    subject: "Sì, voglio la demo gratis",
+    intro: "Ciao Sina, sì, voglio la demo gratuita.",
+    venue: "Nome del locale",
+    city: "Città",
+    phone: "Il tuo telefono",
+    optional: "(se vuoi)",
+    button: "Sì, voglio la demo gratis",
+    note: "Si apre la tua email con il messaggio già scritto. Premi Invia. Fatto!",
+    noteWhatsApp: "Si apre WhatsApp con il messaggio già scritto. Premi Invia. Fatto!",
+    photo: "(Allega qui una foto del menu, o mandala dopo.)",
+    fallback: "Non si è aperto niente? Scrivimi:",
   },
-  whatsappCta: "Scrivimi su WhatsApp",
   comingSoon: "In arrivo: un assistente che cambia da solo un prezzo o gli orari, con un messaggio su WhatsApp.",
   example: {
     eyebrow: "Un esempio vero",
     title: "Turkish Bar, Torino",
     lede: "Un piccolo bar a chiosco nel Parco Braccini. Su Google Maps aveva il nome sbagliato, e non aveva né un sito né il menu online. Ecco cosa ha adesso.",
+    beforeLabel: "Prima",
+    before: ["Il nome sbagliato su Google Maps", "Nessun sito", "Nessun menu online"],
+    afterLabel: "Fatto!",
+    after: ["Il nome giusto su Google Maps", "Un sito veloce, in italiano e in inglese", "Il menu su ogni telefono, e una recensione a un tocco"],
     siteAlt:
       "Il sito del Turkish Bar su un computer: “il bar all'aperto sotto gli alberi di Torino”, i pulsanti “Guarda menu e prezzi” e “Come arrivare”, l'indicazione “Aperto ora” e una foto del chiosco",
     siteCaption:
@@ -402,38 +474,15 @@ export const loZioIt: LoZioCopy = {
       { value: "1 tocco", label: "dalla card sul tavolo a una recensione su Google o al menu" },
     ],
     caseLink: "Come è stato costruito: il caso completo",
-    casePath: loZioCasePaths.it,
+    casePath: fattoCasePaths.it,
     siteLink: "Visita turkishbartorino.it ↗",
   },
-  stepsEyebrow: "Come funziona",
-  stepsTitle: "Quattro passi, e tu ne fai solo due",
-  stepLabel: "Passo",
-  steps: [
-    { step: "Parliamo", detail: "Nel tuo locale o al telefono. Tu mi racconti la tua attività, io ti dico cosa ti aiuterebbe di più." },
-    { step: "Mi mandi quello che hai", detail: "Menu, prezzi, orari e qualche foto, su WhatsApp." },
-    { step: "Preparo tutto io", detail: "Sito, scheda Google e card per i tavoli. Controlli tutto sul tuo telefono prima che lo veda chiunque altro." },
-    { step: "Lavora per te", detail: "La gente ti trova, guarda il menu e lascia recensioni. Quando cambia qualcosa, mi mandi un messaggio." },
-  ],
-  promisesEyebrow: "Promesse",
   promisesTitle: "Su cosa puoi contare",
   promises: [
     { title: "Parole semplici", body: "Niente discorsi tecnici. Se uso una parola che non conosci, te la spiego." },
     { title: "Tutto resta tuo", body: "L'indirizzo del sito e la scheda Google sono intestati alla tua attività. Se un giorno smettiamo di lavorare insieme, tieni tutto." },
     { title: "Solo recensioni vere", body: "Non scrivo e non compro mai recensioni. Quelle false violano le regole di Google e la legge europea, e Google può togliere la tua scheda per questo." },
     { title: "Niente promesse vuote", body: "Nessuno onesto può prometterti il primo posto su Google. Io ti prometto una scheda corretta e completa, un sito veloce e un modo facile per ricevere recensioni: le cose che Google guarda." },
-  ],
-  wordsEyebrow: "Parole semplici",
-  wordsTitle: "Le parole che potresti sentire, spiegate",
-  wordsLede: "Non devi impararle. Sono qui nel caso qualcuno le usi con te.",
-  glossary: [
-    { word: "Indirizzo del sito (dominio)", meaning: "Il tuo nome su internet, come turkishbartorino.it." },
-    { word: "Scheda Google (Google Business Profile)", meaning: "Il tuo biglietto da visita su Google Maps: nome, orari, foto, numero di telefono e recensioni." },
-    { word: "NFC", meaning: "Il chip che ti fa pagare avvicinando il telefono al POS. Le nostre card per i tavoli usano lo stesso chip per aprire una pagina web." },
-    { word: "Codice QR", meaning: "Un quadrato di puntini bianchi e neri. La fotocamera del telefono lo legge e apre una pagina." },
-    { word: "SEO", meaning: "Rendere il tuo sito facile da capire per Google, così ti mostra alle persone giuste." },
-    { word: "Google Search Console", meaning: "Uno strumento gratuito di Google che ti dice quante persone hanno visto il tuo sito su Google e cosa hanno scritto per trovarlo." },
-    { word: "Google Analytics", meaning: "Uno strumento gratuito di Google che conta le visite al tuo sito e cosa guardano le persone." },
-    { word: "Call to action", meaning: "Un pulsante che dice alle persone cosa fare dopo, come “Come arrivare” o “Chiamaci”." },
   ],
   faqTitle: "Le domande dei titolari",
   faqEyebrow: "Domande frequenti",
@@ -442,29 +491,29 @@ export const loZioIt: LoZioCopy = {
     title: "Hai un bar, un caffè o un negozio? Raccontami.",
     button: "Chiedi la demo",
     label: "(Contatti)",
-    band: ["Lo Zio del Marketing", "Bar · caffè · ristoranti · negozi", "Torino · Milano · Italia"],
+    band: ["Fatto!", "Bar · caffè · ristoranti · negozi", "Torino · Milano · Italia"],
     note: "Torino, Milano e il resto d'Italia · Italiano, inglese, persiano, tedesco",
   },
 };
 
 /** The Italian page's questions. The English ones live in lib/faq.ts (topic "local-marketing"). */
-export const loZioFaqIt: FaqItem[] = [
+export const fattoFaqIt: FaqItem[] = [
   {
-    question: "Quanto costa Lo Zio del Marketing?",
+    question: "Quanto costa il pacchetto Fatto! per un locale?",
     answer:
       "1.000 euro una volta sola per preparare tutto (scheda Google Maps e sito con menu, prezzi e allergeni), poi 200 euro al mese per gestirlo: aggiornamenti di prezzi e orari, risposte alle recensioni che approvi tu, e controlli. Prima ricevi una demo gratuita con il tuo menu, e decidi dopo averla vista.",
     proof: ["turkish-bar-torino"],
   },
   {
-    question: "Devo sapere qualcosa di computer per lavorare con Lo Zio del Marketing?",
+    question: "Devo sapere qualcosa di computer per lavorare con te e con Fatto! nel mio locale?",
     answer:
-      "No. Se sai mandare un messaggio su WhatsApp, puoi lavorare con Sina Dehesh di Lo Zio del Marketing. Tu mandi menu, prezzi e foto; Sina prepara il sito, la scheda su Google Maps e le card per i tavoli, e ti spiega il resto con parole semplici.",
+      "No. Se sai mandare un messaggio su WhatsApp, puoi lavorare con Fatto! e con Sina Dehesh, che lo gestisce. Tu mandi menu, prezzi e foto; Sina prepara il sito, la scheda su Google Maps e le card per i tavoli, e ti spiega il resto con parole semplici.",
     proof: ["turkish-bar-torino"],
   },
   {
     question: "Puoi portare il mio bar al primo posto su Google?",
     answer:
-      "Nessuno onesto può prometterlo: decide Google. Lo Zio del Marketing cura quello che Google guarda per i locali vicini: una scheda su Google Maps corretta e completa, un sito veloce che dice chiaramente cosa offri, e più recensioni da clienti veri.",
+      "Nessuno onesto può prometterlo: decide Google. Fatto! cura quello che Google guarda per i locali vicini: una scheda su Google Maps corretta e completa, un sito veloce che dice chiaramente cosa offri, e più recensioni da clienti veri.",
     proof: ["turkish-bar-torino"],
   },
   {
@@ -488,7 +537,7 @@ export const loZioFaqIt: FaqItem[] = [
   {
     question: "Di chi sono il sito e la scheda Google?",
     answer:
-      "Tuoi. L'indirizzo del sito e la scheda Google sono intestati alla tua attività, e Lo Zio del Marketing viene aggiunto come gestore. Se smettiamo di lavorare insieme, tieni tutto.",
+      "Tuoi. L'indirizzo del sito e la scheda Google sono intestati alla tua attività, e Fatto! viene aggiunto come gestore. Se smettiamo di lavorare insieme, tieni tutto.",
     proof: [],
   },
 ];

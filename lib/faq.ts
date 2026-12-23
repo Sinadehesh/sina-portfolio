@@ -9,7 +9,7 @@ export interface FaqItem {
   featured?: boolean;
   /**
    * Questions tagged "consumer-psychology" appear on /consumer-psychology/, and "local-marketing" ones on
-   * /lo-zio-del-marketing. Only untagged questions render on the homepage.
+   * /fatto. Only untagged questions render on the homepage.
    */
   topic?: "consumer-psychology" | "local-marketing";
 }
@@ -133,14 +133,14 @@ export const faqs: FaqItem[] = [
     topic: "consumer-psychology",
   },
   {
-    question: "Do I need to know anything about computers to work with Lo Zio del Marketing?",
+    question: "Do I need to know anything about computers to work with you at Fatto! Local Marketing?",
     answer:
-      "No. If you can send a WhatsApp message, you can work with Sina Dehesh at Lo Zio del Marketing. You send your menu, prices and photos; Sina sets up the website, the Google Maps listing and the table cards, and explains the rest in plain words.",
+      "No. If you can send a WhatsApp message, you can work with Fatto! and Sina Dehesh, who runs it. You send your menu, prices and photos; Sina sets up the website, the Google Maps listing and the table cards, and explains the rest in plain words.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
   {
-    question: "How much does Lo Zio del Marketing cost?",
+    question: "How much does Fatto! cost?",
     answer:
       "1,000 euros once to set everything up (the Google Maps listing and a website with your menu, prices and allergens), then 200 euros a month to run it: price and opening-hours updates, replies to your reviews that you approve, and regular checks. You get a free demo with your own menu first, and decide after you have seen it.",
     proof: ["turkish-bar-torino"],
@@ -149,7 +149,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Can you get my bar to first place on Google?",
     answer:
-      "Nobody honest can promise that: Google decides. What Lo Zio del Marketing does is what Google looks at for nearby places: a correct and complete Google Maps listing, a fast website that says clearly what you offer, and more reviews from real customers.",
+      "Nobody honest can promise that: Google decides. What Fatto! does is what Google looks at for nearby places: a correct and complete Google Maps listing, a fast website that says clearly what you offer, and more reviews from real customers.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
@@ -177,7 +177,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Who owns the website and the Google listing?",
     answer:
-      "You do. The website address and the Google listing are in your business's name, and Lo Zio del Marketing is added as a manager. If you stop working together, you keep everything.",
+      "You do. The website address and the Google listing are in your business's name, and Fatto! is added as a manager. If you stop working together, you keep everything.",
     proof: [],
     topic: "local-marketing",
   },

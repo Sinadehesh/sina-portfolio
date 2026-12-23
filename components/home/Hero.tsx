@@ -110,10 +110,10 @@ export default function Hero() {
             <p className="rise mt-7 text-[0.9375rem] text-ivory-dim" style={delay(650)}>
               <span className="font-mono text-[0.75rem] tracking-[0.16em] text-ember uppercase">Now</span>{" "}
               <a
-                href="/lo-zio-del-marketing"
+                href="/fatto"
                 className="underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ember"
               >
-                Lo Zio del Marketing: local marketing for bars, cafés and shops in Torino
+                Fatto! Local marketing for bars, cafés and shops in Torino
               </a>
             </p>
 

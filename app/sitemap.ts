@@ -3,7 +3,7 @@ import { articlePath, articlesIn, getArticles, topicPath, topics } from "@/lib/a
 import { publishedCaseStudies } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
 import { italianCaseStudyPaths } from "@/lib/case-studies-it";
-import { loZioPaths } from "@/lib/lozio";
+import { fattoPaths } from "@/lib/fatto";
 import { playableGames, playPath } from "@/lib/play";
 import { absoluteUrl, caseStudyPath } from "@/lib/schema";
 
@@ -13,11 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
     { url: absoluteUrl("/"), lastModified, priority: 1 },
-    ...[loZioPaths.en, loZioPaths.it].map((path) => ({
+    ...[fattoPaths.en, fattoPaths.it].map((path) => ({
       url: absoluteUrl(path),
       lastModified,
       priority: 1,
-      alternates: { languages: { en: absoluteUrl(loZioPaths.en), it: absoluteUrl(loZioPaths.it) } },
+      alternates: { languages: { en: absoluteUrl(fattoPaths.en), it: absoluteUrl(fattoPaths.it) } },
     })),
     { url: absoluteUrl("/consumer-psychology"), lastModified, priority: 1 },
     ...expertise.map((e) => ({ url: absoluteUrl(e.path), lastModified, priority: 0.9 })),

@@ -112,7 +112,7 @@ export const workExperience: {
 }[] = [
   {
     kind: "consulting",
-    company: "Lo Zio del Marketing",
+    company: "Fatto!",
     location: "Torino, Italy",
     position: "Founder",
     period: "Dec 2026 – Present",
@@ -464,10 +464,10 @@ export const caseStudies: CaseStudy[] = [
     status: "Live",
     schemaType: "CreativeWork",
     url: "https://turkishbartorino.it/",
-    role: "Founder, Lo Zio del Marketing: strategy, website, Google Maps, local SEO and NFC review cards",
-    organization: "Lo Zio del Marketing, for Turkish Bar (Parco Braccini, Torino)",
+    role: "Founder of Fatto! Strategy, website, Google Maps, local SEO and NFC review cards",
+    organization: "Fatto! for Turkish Bar (Parco Braccini, Torino)",
     summary:
-      "For Turkish Bar, an open-air kiosk bar in Torino's Parco Braccini, Lo Zio del Marketing corrected and linked its Google Maps listing, built a fast Italian and English website, and put NFC cards on the tables. One tap opens a page with two buttons: leave a Google review or see the menu.",
+      "For Turkish Bar, an open-air kiosk bar in Torino's Parco Braccini, Fatto! corrected and linked its Google Maps listing, built a fast Italian and English website, and put NFC cards on the tables. One tap opens a page with two buttons: leave a Google review or see the menu.",
     impact: {
       problem:
         "A small kiosk bar in a park: well loved, but listed under the wrong name on Google Maps, with no website, no menu online and ten Google reviews, while the bars on Torino's lists have hundreds. Guests who liked it had no quick way to say so.",

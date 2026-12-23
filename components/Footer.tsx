@@ -6,7 +6,7 @@ const columns = [
   {
     title: "Expertise",
     links: [
-      { href: "/lo-zio-del-marketing", label: "Lo Zio del Marketing (local marketing)" },
+      { href: "/fatto", label: "Fatto! (local marketing)" },
       { href: "/consumer-psychology", label: "Consumer psychology" },
       ...expertise.map((e) => ({ href: e.path, label: e.name })),
     ],

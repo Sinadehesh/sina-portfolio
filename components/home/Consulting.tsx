@@ -3,7 +3,7 @@ import Scrolly from "@/components/scrolly/Scrolly";
 import TourStage, { type TourShot } from "@/components/scrolly/TourStage";
 import { getCaseStudy, workExperience } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
-import { loZio, loZioExample, loZioIt } from "@/lib/lozio";
+import { fatto, fattoExample, fattoIt } from "@/lib/fatto";
 import { caseStudyPath } from "@/lib/schema";
 
 /** Camera stops over the real Optimolds homepage (boxes in 1600 × 1000 screenshot pixels). */
@@ -105,8 +105,8 @@ function SegmentMap() {
 
 /** Consulting: Optimolds told as a guided tour of the real site, then Musicity. */
 export default function Consulting() {
-  const zio = workExperience.find((e) => e.company === loZio.name);
-  const zioStudy = getCaseStudy(loZioExample);
+  const fattoJob = workExperience.find((e) => e.company === fatto.name);
+  const fattoStudy = getCaseStudy(fattoExample);
   const optimolds = workExperience.find((e) => e.company === "Optimolds");
   const musicity = workExperience.find((e) => e.company === "Musicity");
   const optiStudy = getCaseStudy("optimolds");
@@ -123,21 +123,21 @@ export default function Consulting() {
             Consumer psychology <span className="text-ivory-faint">&amp; growth.</span>
           </>
         }
-        lede="I help businesses understand why customers hesitate, choose or leave, then change the website, offer or funnel around it. For local bars, cafés and shops I do it as Lo Zio del Marketing; for a B2B firm, here is Optimolds, lever by lever."
+        lede="I help businesses understand why customers hesitate, choose or leave, then change the website, offer or funnel around it. For local bars, cafés and shops I run Fatto! For a B2B firm, here is Optimolds, lever by lever."
         className="!mb-8 md:!mb-12"
       />
 
-      {zio && zioStudy && (
+      {fattoJob && fattoStudy && (
         <article className="reveal spotlight group mb-20 grid overflow-hidden rounded-[6px] md:mb-28 md:grid-cols-12">
           <a
-            href={loZio.path}
+            href={fatto.path}
             data-cursor="View"
-            aria-label={`${loZio.name}: what I offer`}
+            aria-label={`${fatto.name}: what I offer`}
             className="relative block aspect-[16/10] overflow-hidden border-b border-ivory/10 md:col-span-6 md:aspect-auto md:min-h-[26rem] md:border-r md:border-b-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
             <img
-              src={zioStudy.image}
+              src={fattoStudy.image}
               alt="The Turkish Bar Torino website: “il bar all'aperto sotto gli alberi di Torino” with the menu and directions buttons"
               loading="lazy"
               decoding="async"
@@ -148,21 +148,21 @@ export default function Consulting() {
             <p className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.75rem] tracking-[0.16em] uppercase">
               <span className="flex items-center gap-2.5 text-ember">
                 <span aria-hidden="true" className="live-dot !h-1.5 !w-1.5" />
-                {zio.period}
+                {fattoJob.period}
               </span>
-              <span className="text-ivory-faint">My business · {zio.location}</span>
+              <span className="text-ivory-faint">My business · {fattoJob.location}</span>
             </p>
-            <h3 className="display mt-5 text-[clamp(2.4rem,4.2vw,3.9rem)]">{loZio.name}</h3>
+            <h3 className="display mt-5 text-[clamp(2.4rem,4.2vw,3.9rem)]">{fatto.name}</h3>
             <p className="mt-3 font-medium text-ivory-dim">
-              {zio.position} · {loZio.tagline}
+              {fattoJob.position} · {fatto.tagline}
             </p>
             <p className="mt-5 max-w-[48ch] text-[1.0625rem] leading-relaxed text-ivory-dim">
               Google Maps, a website that brings people in, and table cards that turn a happy guest into a Google review in one
               tap, explained in plain words to owners who don&rsquo;t use computers. First client: Turkish Bar in Torino.
             </p>
-            <p className="mt-4 font-medium text-ivory">{loZio.pricing.plans.map((p) => `${p.price} ${p.unit}`).join(" · ")}</p>
+            <p className="mt-4 font-medium text-ivory">{fatto.pricing.plans.map((p) => `${p.price} ${p.unit}`).join(" · ")}</p>
             <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-ivory/12 pt-5">
-              {[zioStudy.cover, ...zioStudy.metrics.slice(0, 2).map((m) => ({ metric: m.value, caption: m.label }))].map((m) => (
+              {[fattoStudy.cover, ...fattoStudy.metrics.slice(0, 2).map((m) => ({ metric: m.value, caption: m.label }))].map((m) => (
                 <div key={m.metric}>
                   <dt className="sr-only">{m.caption}</dt>
                   <dd>
@@ -173,13 +173,13 @@ export default function Consulting() {
               ))}
             </dl>
             <div className="mt-auto flex flex-wrap gap-3 pt-8">
-              <a href={loZio.path} data-magnetic="0.25" className="btn btn-ember !px-5 !py-3.5 text-sm">
+              <a href={fatto.path} data-magnetic="0.25" className="btn btn-ember !px-5 !py-3.5 text-sm">
                 What I offer <span aria-hidden="true">→</span>
               </a>
-              <a href={loZioIt.path} hrefLang="it" lang="it" className="btn btn-ghost !px-5 !py-3.5 text-sm">
+              <a href={fattoIt.path} hrefLang="it" lang="it" className="btn btn-ghost !px-5 !py-3.5 text-sm">
                 In italiano
               </a>
-              <a href={caseStudyPath(zioStudy.slug)} data-magnetic="0.25" className="btn btn-ghost !px-5 !py-3.5 text-sm">
+              <a href={caseStudyPath(fattoStudy.slug)} data-magnetic="0.25" className="btn btn-ghost !px-5 !py-3.5 text-sm">
                 Turkish Bar case study
               </a>
             </div>
