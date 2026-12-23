@@ -103,7 +103,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
             areaServed: places,
             audience: {
               "@type": "BusinessAudience",
-              audienceType: copy.lang === "it" ? "Bar, caffè, ristoranti e negozi" : "Bars, cafés, restaurants and shops",
+              audienceType: copy.lang === "it" ? "Bar, ristoranti, palestre, dentisti e negozi" : "Bars, restaurants, gyms, dentists and shops",
             },
             offers: copy.pricing.packages.map((p, i) => ({
               "@type": "Offer" as const,
@@ -116,12 +116,14 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
                   name: copy.pricing.setup,
                   price: fattoPackages[i].setup,
                   priceCurrency: "EUR",
+                  valueAddedTaxIncluded: false,
                 },
                 {
                   "@type": "UnitPriceSpecification" as const,
                   name: copy.pricing.monthly,
                   price: fattoPackages[i].monthly,
                   priceCurrency: "EUR",
+                  valueAddedTaxIncluded: false,
                   unitCode: "MON",
                 },
               ],
@@ -317,6 +319,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
           <ol className="mt-12 grid gap-6 lg:grid-cols-3">
             {copy.pricing.packages.map((p, i) => (
               <li key={p.name} className="fp-package">
+                {fattoPackages[i].recommended && <p className="fp-recommended">{copy.pricing.recommended}</p>}
                 <h3 className="fp-title text-[2rem]">{p.name}</h3>
                 <p className="mt-3 text-[1.05rem] leading-snug">{p.chooseIf}</p>
                 <p className="mt-6">
@@ -326,6 +329,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
                 <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-[1.05rem] font-semibold">
                   <span className="fp-title text-[1.9rem]">+ {fattoEuro(fattoPackages[i].monthly, copy.lang)}</span>
                   {copy.pricing.monthly}
+                  <span className="w-full font-normal">{p.term}</span>
                 </p>
                 <div className="fp-package-list">
                   {p.plus && <p className="mb-4 font-semibold">{p.plus}</p>}

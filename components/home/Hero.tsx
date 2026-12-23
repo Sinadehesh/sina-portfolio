@@ -113,7 +113,7 @@ export default function Hero() {
                 href="/fatto"
                 className="underline decoration-ivory/25 underline-offset-4 transition-colors hover:text-ivory hover:decoration-ember"
               >
-                Fatto! Local marketing for bars, cafés and shops in Torino
+                Fatto! Local marketing for bars, gyms, dentists and shops in Torino
               </a>
             </p>
 

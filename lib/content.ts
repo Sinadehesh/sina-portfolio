@@ -117,7 +117,7 @@ export const workExperience: {
     position: "Founder",
     period: "Dec 2026 – Present",
     achievements: [
-      "Local marketing for bars, cafés, restaurants and shops: the website, the Google Maps listing, tap-to-review table cards, Google Search Console and calls to action, explained in plain words to owners who don't use computers.",
+      "Local marketing for bars, restaurants, gyms, dentists and shops: the website, the Google Maps listing, tap-to-review cards, Google Search Console and calls to action, explained in plain words to owners who don't use computers.",
       "First client: Turkish Bar in Torino's Parco Braccini. Corrected Google Maps listing (300,000+ views counted by Google), an Italian and English website graded A in an independent SEO audit, and NFC table cards that open a review-and-menu page.",
     ],
     caseStudy: "turkish-bar-torino",
