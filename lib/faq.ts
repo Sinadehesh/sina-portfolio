@@ -170,7 +170,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What do I pay for, besides the work?",
     answer:
-      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. In Torino the first review card is included; extra cards are a small one-off cost, and you hear the price before anything is ordered.",
+      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. One review card is included in every package; extra cards are a small one-off cost, and you hear the price before anything is ordered.",
     proof: [],
     topic: "local-marketing",
   },
