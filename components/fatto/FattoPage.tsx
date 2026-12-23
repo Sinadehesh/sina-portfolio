@@ -62,6 +62,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
   /** Puts Sina's confirmed numbers into a sentence such as "{places} new places a month". */
   const withLimits = (text: string) =>
     text.replace(/\{(\w+)\}/g, (_, key: string) => String(fattoLimits?.[key as keyof typeof fattoLimits] ?? ""));
+  const limitLines = fattoLimits ? [copy.limits.demo, copy.limits.live, copy.limits.places].map(withLimits) : [];
   const cta = (
     <a href="#demo" className="fp-btn">
       {copy.cta}
@@ -160,10 +161,10 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
 
       <header>
         <div className="fp-counter">
-          <FattoOpening className="mx-auto max-w-[min(46rem,82svh)]" />
+          <FattoOpening className="mx-auto max-w-[min(46rem,68svh)]" />
         </div>
         <div className="fp-ink">
-          <div className="fp-wrap grid gap-6 pt-10 pb-14 md:pt-12 md:pb-20 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="fp-wrap grid gap-6 pt-10 pb-14 md:pt-12 md:pb-20 lg:grid-cols-12 lg:items-start lg:gap-12">
             <h1 className="fp-title text-[clamp(2.75rem,7vw,5.75rem)] lg:col-span-7">
               {copy.hero.title[0]} <span className="block text-[#ffd100]">{copy.hero.title[1]}</span>
             </h1>
@@ -173,6 +174,16 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
                 {cta}
                 <p className="text-[1rem] text-[#d6d6d6]">{copy.ctaNote}</p>
               </div>
+              {limitLines.length > 0 && (
+                <ul className="mt-6 grid gap-2.5 text-[1.05rem] leading-snug font-semibold">
+                  {limitLines.map((text) => (
+                    <li key={text} className="flex gap-3">
+                      <Check />
+                      {text}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         </div>
@@ -424,6 +435,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
               {copy.form.title[0]} <span className="block">{copy.form.title[1]}</span>
             </h2>
             <p className="mt-6 max-w-[42ch] text-[1.2rem] leading-relaxed">{copy.form.lede}</p>
+            {limitLines.length > 0 && <p className="mt-4 text-[1.2rem] font-semibold">{limitLines[2]}.</p>}
           </div>
           <div className="relative lg:col-span-6">
             <Hand art={TAP_HAND} viewBox="0 -160 220 490" className="fp-tap absolute -top-64 right-8 hidden h-72 w-auto lg:block" />
