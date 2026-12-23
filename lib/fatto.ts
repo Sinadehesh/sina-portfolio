@@ -576,7 +576,7 @@ export const fattoFaqIt: FaqItem[] = [
   {
     question: "Cosa pago, oltre al lavoro?",
     answer:
-      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. A Torino la prima card per le recensioni è inclusa; altre card sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
+      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. Una card per le recensioni è inclusa in ogni pacchetto; altre card sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
     proof: [],
   },
   {
