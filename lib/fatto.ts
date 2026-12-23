@@ -102,9 +102,13 @@ export const fattoWhatsApp: string = "";
 
 /**
  * The limits Sina works to: new venues a month, hours to the demo, days to going live after the menu arrives.
- * Only real numbers Sina has confirmed and keeps to. While null, the page mentions no limit and no deadline.
+ * Sina confirmed these on Dec 23, 2026. Only real numbers Sina keeps to; null hides every limit and deadline.
  */
-export const fattoLimits: { places: number; demoHours: number; liveDays: number } | null = null;
+export const fattoLimits: { places: number; demoHours: number; liveDays: number } | null = {
+  places: 5,
+  demoHours: 48,
+  liveDays: 7,
+};
 
 export const fatto: FattoCopy = {
   lang: "en",
