@@ -42,16 +42,19 @@ export interface FattoCopy {
     eyebrow: string;
     title: string;
     lede: string;
-    /** Set-up first, then the monthly fee. The amounts for JSON-LD are in `fattoPrice`. */
-    plans: { price: string; unit: string; items: string[] }[];
+    setup: string;
+    monthly: string;
+    /** In the order of `fattoPackages`. `plus` names the package this one adds to. */
+    packages: { name: string; chooseIf: string; plus?: string; items: { name: string; detail: string }[] }[];
+    choose: string;
+    help: string;
+    start: string;
     extras: string;
     demoTitle: string;
     demoBody: string;
   };
   /** The form that writes the visitor's email or WhatsApp message for them. */
   form: { title: [string, string]; lede: string } & DemoFormCopy;
-  /** Built and tested for Turkish Bar, not switched on yet. */
-  comingSoon: string;
   example: {
     eyebrow: string;
     title: string;
@@ -91,8 +94,16 @@ export const fattoCasePaths = {
   it: `${fattoPaths.it}/${fattoExample}`,
 } as const;
 
-/** The package price in euros, for JSON-LD. Keep it in step with `pricing.plans` and the FAQs. */
-export const fattoPrice = { setup: 1000, monthly: 200 } as const;
+/** What each package costs, in euros (set by Sina, Dec 23, 2026). The names and contents are in `pricing.packages`. */
+export const fattoPackages = [
+  { id: "found", setup: 300, monthly: 50 },
+  { id: "return", setup: 500, monthly: 89 },
+  { id: "everywhere", setup: 1000, monthly: 200 },
+] as const;
+
+/** An amount as each language writes it: €1,000 or €1.000. */
+export const fattoEuro = (amount: number, lang: FattoLang) =>
+  `€${String(amount).replace(/\B(?=(\d{3})+$)/g, lang === "it" ? "." : ",")}`;
 
 /**
  * The business WhatsApp number, digits only with the country code (e.g. "393331234567").
@@ -117,7 +128,7 @@ export const fatto: FattoCopy = {
   other: { lang: "it", path: fattoPaths.it, label: "Leggi in italiano" },
   title: "Fatto! Local marketing for bars, cafés and shops in Torino",
   description:
-    "Fatto! by Sina Dehesh helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. €1,000 to set up, then €200 a month. Free demo first.",
+    "Fatto! by Sina Dehesh helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. Three packages, from €300 to install and €50 a month. Free demo first.",
   tagline: "Local marketing for bars, cafés, restaurants and shops",
   lede: "I help bars, cafés, restaurants and shops get found on Google Maps, show their menu online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
   cta: "Yes, make my free demo",
@@ -159,7 +170,7 @@ export const fatto: FattoCopy = {
     title: "{places} new places a month. No more.",
     places: "{places} new places a month",
     demo: "Your demo within {demoHours} hours",
-    live: "Live {liveDays} days after you send your menu",
+    live: "Website live {liveDays} days after you send your menu",
     why: "I do every one myself, so I only take as many as I can do well.",
   },
   about: {
@@ -168,7 +179,7 @@ export const fatto: FattoCopy = {
     alt: "Sina Dehesh, who runs Fatto!",
   },
   footer: { by: "Fatto! is by Sina Dehesh", caseStudy: "The Turkish Bar story" },
-  offersTitle: "All of this is included",
+  offersTitle: "In every package",
   whyLabel: "Why it helps:",
   offers: [
     {
@@ -203,32 +214,46 @@ export const fatto: FattoCopy = {
     },
   ],
   pricing: {
-    eyebrow: "Price",
-    title: "One package, one clear price",
-    lede: "You talk to one person, and I run it all for you. No percentages, no surprises.",
-    plans: [
+    eyebrow: "Packages",
+    title: "Pick your Fatto!",
+    lede: "Three packages. Each one has everything in the one before, plus something more.",
+    setup: "once, to install it",
+    monthly: "a month",
+    packages: [
       {
-        price: "€1,000",
-        unit: "once, to set everything up",
+        name: "Get found",
+        chooseIf: "For you if people nearby don't find you, or can't see your menu.",
         items: [
-          "Your Google Maps listing, corrected and complete",
-          "Your website in Italian and English, with menu, prices and allergens",
-          "Google's free tools connected, so you can see how many people find you",
-          "In Torino: one tap-to-review card, brought to you in person",
+          { name: "Website", detail: "In Italian and English, with menu, prices and allergens" },
+          { name: "WhatsApp robot", detail: "Write “cappuccino 1.60” and the price changes on your website" },
+          { name: "Google Maps", detail: "Your listing corrected, complete and looked after" },
+          { name: "1 NFC card", detail: "Guests tap it to leave a review or open the menu" },
         ],
       },
       {
-        price: "€200",
-        unit: "a month, and I look after it",
+        name: "Bring them back",
+        chooseIf: "For you if people come once, and you want them to come back.",
+        plus: "Everything in “Get found”, plus:",
         items: [
-          "New prices, dishes, opening hours or holidays: message me and I update your website and Google",
-          "Replies to your Google reviews: I write them, you approve them",
-          "Regular checks on your listing and your website",
-          "What the numbers mean, in plain words",
+          { name: "Loyalty card", detail: "Your regulars collect points and rewards" },
+          { name: "On their phone", detail: "The card sits in Apple Wallet or Google Wallet, with no app to download" },
+          { name: "Bluetooth beacon", detail: "On iPhone, the card can pop up when a member is near. Apple decides when" },
+        ],
+      },
+      {
+        name: "Seen every day",
+        chooseIf: "For you if you want to be on social media and have no time to post.",
+        plus: "Everything in “Bring them back”, plus:",
+        items: [
+          { name: "A post every day", detail: "On Instagram, TikTok and Facebook" },
+          { name: "All automatic", detail: "The posts are made and published for you" },
         ],
       },
     ],
-    extras: "Not included: your website address (about €10 to €20 a year) and any extra table cards. You hear the price before I order anything.",
+    choose: "Choose this one",
+    help: "Not sure? Ask for the free demo and I'll tell you which one fits.",
+    start: "Your website goes live first. We agree the start date of the loyalty card and the daily posts together.",
+    extras: "Not included: your website address (about €10 to €20 a year), extra table cards and paid adverts. You hear the price before I order anything.",
     demoTitle: "See it before you pay",
     demoBody: "Send me your menu and I prepare a free demo of your website. If you like it, we start. If not, you owe nothing.",
   },
@@ -241,13 +266,14 @@ export const fatto: FattoCopy = {
     city: "City",
     phone: "Your phone",
     optional: "(if you like)",
+    package: "Package",
+    packageUnsure: "I don't know, you tell me",
     button: "Yes, make my free demo",
     note: "Your email opens with the message already written. Press send. Done!",
     noteWhatsApp: "WhatsApp opens with the message already written. Press send. Done!",
     photo: "(Attach a photo of your menu here, or send it later.)",
     fallback: "Nothing opened? Write to me:",
   },
-  comingSoon: "Coming soon: an assistant that changes a price or your opening hours by itself, from a WhatsApp message.",
   example: {
     eyebrow: "A real example",
     title: "Turkish Bar, Torino",
@@ -312,7 +338,7 @@ export const fattoIt: FattoCopy = {
   other: { lang: "en", path: fattoPaths.en, label: "Read in English" },
   title: "Fatto! Marketing locale per bar, caffè e negozi a Torino",
   description:
-    "Fatto! di Sina Dehesh aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. €1.000 per iniziare, poi €200 al mese. Prima una demo gratuita.",
+    "Fatto! di Sina Dehesh aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. Tre pacchetti, da €300 per iniziare e €50 al mese. Prima una demo gratuita.",
   tagline: "Marketing locale per bar, caffè, ristoranti e negozi",
   lede: "Aiuto bar, caffè, ristoranti e negozi a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
   cta: "Sì, voglio la demo gratis",
@@ -354,7 +380,7 @@ export const fattoIt: FattoCopy = {
     title: "{places} locali nuovi al mese. Non di più.",
     places: "{places} locali nuovi al mese",
     demo: "La tua demo entro {demoHours} ore",
-    live: "Online {liveDays} giorni dopo che mi mandi il menu",
+    live: "Sito online {liveDays} giorni dopo che mi mandi il menu",
     why: "Li seguo tutti io, uno per uno. Ne prendo solo quanti riesco a farne bene.",
   },
   about: {
@@ -363,7 +389,7 @@ export const fattoIt: FattoCopy = {
     alt: "Sina Dehesh, che gestisce Fatto!",
   },
   footer: { by: "Fatto! è di Sina Dehesh", caseStudy: "La storia del Turkish Bar" },
-  offersTitle: "È tutto incluso",
+  offersTitle: "In ogni pacchetto",
   whyLabel: "Perché ti aiuta:",
   offers: [
     {
@@ -398,32 +424,46 @@ export const fattoIt: FattoCopy = {
     },
   ],
   pricing: {
-    eyebrow: "Prezzo",
-    title: "Un solo pacchetto, un prezzo chiaro",
-    lede: "Parli con una persona sola, e gestisco tutto io. Niente percentuali, niente sorprese.",
-    plans: [
+    eyebrow: "Pacchetti",
+    title: "Scegli il tuo Fatto!",
+    lede: "Tre pacchetti. Ognuno ha tutto quello che c'è nel precedente, più qualcosa in più.",
+    setup: "una volta sola, per installarlo",
+    monthly: "al mese",
+    packages: [
       {
-        price: "€1.000",
-        unit: "una volta sola, per preparare tutto",
+        name: "Ti trovano",
+        chooseIf: "Per te se chi è in zona non ti trova, o non riesce a vedere il menu.",
         items: [
-          "La tua scheda Google Maps, corretta e completa",
-          "Il tuo sito in italiano e in inglese, con menu, prezzi e allergeni",
-          "Gli strumenti gratuiti di Google collegati, così vedi quante persone ti trovano",
-          "A Torino: una card per le recensioni, che ti porto di persona",
+          { name: "Sito web", detail: "In italiano e in inglese, con menu, prezzi e allergeni" },
+          { name: "Robot su WhatsApp", detail: "Scrivi “cappuccino 1,60” e il prezzo cambia sul sito" },
+          { name: "Google Maps", detail: "La tua scheda corretta, completa e seguita" },
+          { name: "1 card NFC", detail: "Il cliente la tocca con il telefono e lascia una recensione o apre il menu" },
         ],
       },
       {
-        price: "€200",
-        unit: "al mese, e ci penso io",
+        name: "Tornano",
+        chooseIf: "Per te se i clienti vengono una volta, e vuoi che tornino.",
+        plus: "Tutto quello che c'è in “Ti trovano”, più:",
         items: [
-          "Prezzi, piatti, orari o ferie che cambiano: mi scrivi e aggiorno il sito e Google",
-          "Risposte alle recensioni su Google: le scrivo io, le approvi tu",
-          "Controlli regolari sulla scheda e sul sito",
-          "Cosa vogliono dire i numeri, con parole semplici",
+          { name: "Tessera fedeltà", detail: "I clienti abituali raccolgono punti e premi" },
+          { name: "Sul loro telefono", detail: "La tessera sta in Apple Wallet o Google Wallet, senza scaricare app" },
+          { name: "Beacon Bluetooth", detail: "Su iPhone la tessera può comparire quando un iscritto è vicino. Decide Apple quando" },
+        ],
+      },
+      {
+        name: "Ti vedono ogni giorno",
+        chooseIf: "Per te se vuoi essere sui social e non hai tempo di pubblicare.",
+        plus: "Tutto quello che c'è in “Tornano”, più:",
+        items: [
+          { name: "Un post ogni giorno", detail: "Su Instagram, TikTok e Facebook" },
+          { name: "Tutto automatico", detail: "I post vengono creati e pubblicati per te" },
         ],
       },
     ],
-    extras: "Non inclusi: l'indirizzo del sito (circa 10-20 euro all'anno) e altre card per i tavoli. Ti dico il prezzo prima di ordinare qualsiasi cosa.",
+    choose: "Scelgo questo",
+    help: "Non sai quale? Chiedi la demo gratis e ti dico io qual è quello giusto.",
+    start: "Il sito va online per primo. La data di partenza della tessera e dei post la decidiamo insieme.",
+    extras: "Non inclusi: l'indirizzo del sito (circa 10-20 euro all'anno), altre card per i tavoli e la pubblicità a pagamento. Ti dico il prezzo prima di ordinare qualsiasi cosa.",
     demoTitle: "Prima lo vedi, poi decidi",
     demoBody: "Mandami il tuo menu e ti preparo una demo gratuita del tuo sito. Se ti piace, partiamo. Se no, non mi devi niente.",
   },
@@ -436,13 +476,14 @@ export const fattoIt: FattoCopy = {
     city: "Città",
     phone: "Il tuo telefono",
     optional: "(se vuoi)",
+    package: "Pacchetto",
+    packageUnsure: "Non lo so, consigliami tu",
     button: "Sì, voglio la demo gratis",
     note: "Si apre la tua email con il messaggio già scritto. Premi Invia. Fatto!",
     noteWhatsApp: "Si apre WhatsApp con il messaggio già scritto. Premi Invia. Fatto!",
     photo: "(Allega qui una foto del menu, o mandala dopo.)",
     fallback: "Non si è aperto niente? Scrivimi:",
   },
-  comingSoon: "In arrivo: un assistente che cambia da solo un prezzo o gli orari, con un messaggio su WhatsApp.",
   example: {
     eyebrow: "Un esempio vero",
     title: "Turkish Bar, Torino",
@@ -503,9 +544,9 @@ export const fattoIt: FattoCopy = {
 /** The Italian page's questions. The English ones live in lib/faq.ts (topic "local-marketing"). */
 export const fattoFaqIt: FaqItem[] = [
   {
-    question: "Quanto costa il pacchetto Fatto! per un locale?",
+    question: "Quanto costa Fatto! per un locale?",
     answer:
-      "1.000 euro una volta sola per preparare tutto (scheda Google Maps e sito con menu, prezzi e allergeni), poi 200 euro al mese per gestirlo: aggiornamenti di prezzi e orari, risposte alle recensioni che approvi tu, e controlli. Prima ricevi una demo gratuita con il tuo menu, e decidi dopo averla vista.",
+      "Ci sono tre pacchetti. Ti trovano: 300 euro una volta sola e 50 euro al mese, con sito, robot su WhatsApp, Google Maps e una card NFC. Tornano: 500 euro e 89 euro al mese, con in più la tessera fedeltà sul telefono dei clienti e un beacon. Ti vedono ogni giorno: 1.000 euro e 200 euro al mese, con in più un post al giorno su Instagram, TikTok e Facebook. Prima ricevi una demo gratuita con il tuo menu, e decidi dopo averla vista.",
     proof: ["turkish-bar-torino"],
   },
   {

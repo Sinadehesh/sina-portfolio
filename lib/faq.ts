@@ -142,7 +142,7 @@ export const faqs: FaqItem[] = [
   {
     question: "How much does Fatto! cost?",
     answer:
-      "1,000 euros once to set everything up (the Google Maps listing and a website with your menu, prices and allergens), then 200 euros a month to run it: price and opening-hours updates, replies to your reviews that you approve, and regular checks. You get a free demo with your own menu first, and decide after you have seen it.",
+      "There are three packages. Get found: 300 euros once and 50 euros a month, with a website, a WhatsApp robot, Google Maps and one NFC card. Bring them back: 500 euros and 89 euros a month, adding a loyalty card on your customers' phones and a beacon. Seen every day: 1,000 euros and 200 euros a month, adding a daily post on Instagram, TikTok and Facebook. You get a free demo with your own menu first, and decide after you have seen it.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },

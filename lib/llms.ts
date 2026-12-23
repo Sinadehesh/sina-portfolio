@@ -17,7 +17,7 @@ import {
 } from "./content";
 import { articlePath, getArticles, getTopic, topics } from "./articles";
 import { expertise } from "./expertise";
-import { fatto, fattoIt } from "./fatto";
+import { fatto, fattoEuro, fattoIt, fattoPackages } from "./fatto";
 import { literature } from "./data";
 import { playableGames, playPath } from "./play";
 import { faqs } from "./faq";
@@ -67,7 +67,12 @@ const fattoSection = () =>
     "",
     ...fatto.offers.map((o) => `- **${o.name}**: ${o.what} ${o.why}`),
     "",
-    `Price: ${fatto.pricing.plans.map((p) => `${p.price} ${p.unit}`).join("; ")}. A free demo comes first.`,
+    ...fatto.pricing.packages.map(
+      (p, i) =>
+        `- **Package “${p.name}”**: ${fattoEuro(fattoPackages[i].setup, "en")} once, then ${fattoEuro(fattoPackages[i].monthly, "en")} a month. ${p.plus ? `${p.plus} ` : ""}${p.items.map((item) => item.name).join(", ")}.`,
+    ),
+    "",
+    "A free demo comes first.",
     "",
     `First client: Turkish Bar in Torino's Parco Braccini (${absoluteUrl(fatto.example.casePath)}; in Italian: ${absoluteUrl(fattoIt.example.casePath)}).`,
   ].join("\n");

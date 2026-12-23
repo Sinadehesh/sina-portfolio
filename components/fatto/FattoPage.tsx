@@ -6,7 +6,7 @@ import DemoForm from "./DemoForm";
 import { FattoMark, FattoOpening, Hand } from "./Logo";
 import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
-import { fattoExample, fattoLimits, fattoPaths, fattoPrice, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
+import { fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
 import { absoluteUrl, breadcrumbNode, caseStudyPath, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 const fredoka = localFont({
@@ -105,26 +105,27 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
               "@type": "BusinessAudience",
               audienceType: copy.lang === "it" ? "Bar, caffè, ristoranti e negozi" : "Bars, cafés, restaurants and shops",
             },
-            offers: {
-              "@type": "Offer",
-              name: copy.pricing.title,
+            offers: copy.pricing.packages.map((p, i) => ({
+              "@type": "Offer" as const,
+              name: p.name,
+              description: [p.plus, p.items.map((item) => item.name).join(", ")].filter(Boolean).join(" "),
               url: absoluteUrl(`${path}#price`),
               priceSpecification: [
                 {
-                  "@type": "UnitPriceSpecification",
-                  name: copy.pricing.plans[0].unit,
-                  price: fattoPrice.setup,
+                  "@type": "UnitPriceSpecification" as const,
+                  name: copy.pricing.setup,
+                  price: fattoPackages[i].setup,
                   priceCurrency: "EUR",
                 },
                 {
-                  "@type": "UnitPriceSpecification",
-                  name: copy.pricing.plans[1].unit,
-                  price: fattoPrice.monthly,
+                  "@type": "UnitPriceSpecification" as const,
+                  name: copy.pricing.monthly,
+                  price: fattoPackages[i].monthly,
                   priceCurrency: "EUR",
                   unitCode: "MON",
                 },
               ],
-            },
+            })),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: copy.offersTitle,
@@ -313,9 +314,48 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
             {copy.pricing.title}
           </h2>
           <p className="mt-4 max-w-[46ch] text-[1.2rem] leading-relaxed">{copy.pricing.lede}</p>
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-12">
+          <ol className="mt-12 grid gap-6 lg:grid-cols-3">
+            {copy.pricing.packages.map((p, i) => (
+              <li key={p.name} className="fp-package">
+                <h3 className="fp-title text-[2rem]">{p.name}</h3>
+                <p className="mt-3 text-[1.05rem] leading-snug">{p.chooseIf}</p>
+                <p className="mt-6">
+                  <span className="fp-title block text-[3.4rem]">{fattoEuro(fattoPackages[i].setup, copy.lang)}</span>
+                  <span className="mt-1 block text-[1.05rem] font-semibold">{copy.pricing.setup}</span>
+                </p>
+                <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-[1.05rem] font-semibold">
+                  <span className="fp-title text-[1.9rem]">+ {fattoEuro(fattoPackages[i].monthly, copy.lang)}</span>
+                  {copy.pricing.monthly}
+                </p>
+                <div className="fp-package-list">
+                  {p.plus && <p className="mb-4 font-semibold">{p.plus}</p>}
+                  <ul className="space-y-4">
+                    {p.items.map((item) => (
+                      <li key={item.name} className="flex gap-3">
+                        <Check />
+                        <span className="leading-snug">
+                          <strong className="block text-[1.1rem] font-semibold">{item.name}</strong>
+                          {item.detail}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a href="#demo" data-package={p.name} aria-label={`${copy.pricing.choose}: ${p.name}`} className="fp-btn fp-btn-ink w-full">
+                  {copy.pricing.choose}
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p className="fp-title mt-10 max-w-[30ch] text-[1.7rem] leading-tight text-[#ffd100]">
+            <a href="#demo" className="underline decoration-2 underline-offset-[0.2em]">
+              {copy.pricing.help}
+            </a>
+          </p>
+
+          <div className="mt-16 grid items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h3 className="fp-title text-[1.8rem] text-[#ffd100]">{copy.offersTitle}</h3>
+              <h3 className="fp-title text-[1.8rem]">{copy.offersTitle}</h3>
               <div className="mt-4 divide-y divide-white/20 border-y border-white/20">
                 {copy.offers.map((o) => (
                   <details key={o.name} className="fp-details">
@@ -335,31 +375,12 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
                   </details>
                 ))}
               </div>
-              <p className="mt-6 max-w-[60ch] text-[1rem] leading-relaxed text-[#d6d6d6]">{copy.comingSoon}</p>
             </div>
-
-            <div className="fp-card fp-card-light bg-[#ffd100] p-7 text-[#202020] sm:p-9 lg:sticky lg:top-24 lg:col-span-5">
-              {copy.pricing.plans.map((p, i) => (
-                <div key={p.price} className={i ? "mt-7 border-t-[3px] border-[#202020] pt-6" : ""}>
-                  <h3>
-                    <span className="fp-title text-[clamp(3rem,6vw,4.25rem)]">{p.price}</span>{" "}
-                    <span className="block text-[1.15rem] font-semibold">{p.unit}</span>
-                  </h3>
-                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[1rem] leading-snug">
-                    {p.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <div className="mt-7 rounded-[1.25rem] bg-white p-5">
-                <h3 className="fp-title text-[1.5rem]">{copy.pricing.demoTitle}</h3>
-                <p className="mt-1.5 text-[1.05rem] leading-relaxed">{copy.pricing.demoBody}</p>
-              </div>
-              <a href="#demo" className="fp-btn fp-btn-ink mt-6 w-full">
-                {copy.cta}
-              </a>
-              <p className="mt-5 text-[0.95rem] leading-relaxed">{copy.pricing.extras}</p>
+            <div className="lg:col-span-5">
+              <h3 className="fp-title text-[1.8rem]">{copy.pricing.demoTitle}</h3>
+              <p className="mt-3 text-[1.1rem] leading-relaxed">{copy.pricing.demoBody}</p>
+              <p className="mt-5 text-[1rem] leading-relaxed text-[#d6d6d6]">{copy.pricing.start}</p>
+              <p className="mt-3 text-[1rem] leading-relaxed text-[#d6d6d6]">{copy.pricing.extras}</p>
             </div>
           </div>
         </div>
@@ -439,7 +460,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
           </div>
           <div className="relative lg:col-span-6">
             <Hand art={TAP_HAND} viewBox="0 -160 220 490" className="fp-tap absolute -top-64 right-8 hidden h-72 w-auto lg:block" />
-            <DemoForm copy={copy.form} email={personalInfo.email} whatsapp={fattoWhatsApp} />
+            <DemoForm copy={copy.form} packages={copy.pricing.packages.map((p) => p.name)} email={personalInfo.email} whatsapp={fattoWhatsApp} />
           </div>
         </div>
       </section>
