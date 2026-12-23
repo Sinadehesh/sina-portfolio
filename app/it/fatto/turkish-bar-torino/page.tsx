@@ -5,7 +5,6 @@ import { MediaSlot } from "@/components/ui/MediaSlot";
 import VisionSection from "@/components/work/Vision";
 import { turkishBarIt as c, turkishBarItEyebrow } from "@/lib/case-studies-it";
 import { fattoCasePaths, fattoIt, fattoPaths } from "@/lib/fatto";
-import { hueFor } from "@/lib/media";
 import { absoluteUrl, breadcrumbNode, PERSON_ID } from "@/lib/schema";
 
 /**
@@ -85,7 +84,7 @@ export default function TurkishBarItPage() {
       />
 
       <header className="stage relative overflow-hidden">
-        <MediaSlot hue={hueFor(c.slug)} priority className="vignette absolute inset-0" />
+        <MediaSlot hue="#333533" priority className="vignette absolute inset-0" />
         <div aria-hidden="true" className="hero-scrim absolute inset-0 z-[2]" />
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-36 pb-16 sm:px-10 md:pt-44 md:pb-20">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

@@ -133,22 +133,96 @@ body::after {
   /* Fatto! pages: the same components in the business's own orange and purple.
      Orange is for fills and for text on purple; small text on light ground uses purple. */
   .fatto {
-    --color-void: #16002b;
-    --color-charcoal-900: #240046;
-    --color-charcoal-800: #2f0659;
-    --color-charcoal-700: #3c096c;
-    --color-ivory: #fbf7ff;
-    --color-ivory-dim: #d3c3e6;
-    --color-ivory-faint: #ab96c4;
-    --color-paper: #f9f5fd;
-    --color-paper-deep: #ece2f7;
-    --color-ink: #1c0633;
-    --color-ink-dim: #4b3a5f;
-    --color-ink-faint: #6d5c80;
-    --color-ember: #ff7900;
-    --color-ember-bright: #ff9e00;
-    --color-ember-deep: #7b2cbf;
-    --color-ember-ink: #5a189a;
+    --color-void: #202020;
+    --color-charcoal-900: #202020;
+    --color-charcoal-800: #2a2b2a;
+    --color-charcoal-700: #333533;
+    --color-ivory: #ffffff;
+    --color-ivory-dim: #d6d6d6;
+    --color-ivory-faint: #a8a8a8;
+    --color-paper: #ffffff;
+    --color-paper-deep: #f3f3f3;
+    --color-ink: #202020;
+    --color-ink-dim: #454745;
+    --color-ink-faint: #666866;
+    --color-ember: #ffd100;
+    --color-ember-bright: #ffee32;
+    --color-ember-deep: #202020;
+    --color-ember-ink: #6e5700;
+  }
+
+  /* The Fatto! offer page (components/fatto/FattoPage.tsx): its own bar and footer, one thing to do. */
+  body:has(.fp) .site-nav,
+  body:has(.fp) main + footer { display: none; }
+  .fp { background: #ffd100; color: #202020; }
+  .fp :focus-visible { outline: 4px solid #202020; outline-offset: 3px; }
+  .fp .fp-ink :focus-visible { outline-color: #ffee32; }
+  .fp-wrap { margin-inline: auto; width: 100%; max-width: 76rem; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+  .fp-pad { padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .fp-ink { background: #202020; color: #fff; }
+  .fp-title {
+    font-family: var(--font-fredoka), var(--font-sans);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .fp-h2 { font-size: clamp(2.4rem, 5.5vw, 4.25rem); }
+  .fp-bar { position: sticky; top: 0; z-index: 30; background: #ffd100; }
+  .fp-card { border: 5px solid #202020; border-radius: 1.75rem; }
+  .fp-step { overflow: hidden; }
+  .fp-card-light { border-color: #ffd100; }
+  .fp-phone { border: 5px solid #202020; border-radius: 1.5rem; }
+  .fp-link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .fp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.75rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: 999px;
+    background: #ffd100;
+    color: #202020;
+    font-family: var(--font-fredoka), var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 200ms, transform 200ms var(--ease-cinema);
+  }
+  .fp-btn:hover { background: #ffee32; }
+  .fp-btn:active { transform: scale(0.96); }
+  .fp-btn-ink, form .fp-btn { background: #202020; color: #fff; }
+  .fp-btn-ink:hover, form .fp-btn:hover { background: #333533; }
+  .fp-field { display: grid; gap: 0.4rem; font-weight: 600; }
+  .fp-field em { font-weight: 400; font-style: normal; }
+  .fp-field input {
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.7rem 1rem;
+    border: 3px solid #202020;
+    border-radius: 0.9rem;
+    background: #fff;
+    color: #202020;
+    color-scheme: light;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .fp-details summary { cursor: pointer; list-style: none; }
+  .fp-details summary::-webkit-details-marker { display: none; }
+  .fp-plus { font-size: 1.8rem; line-height: 1; transition: transform 250ms var(--ease-cinema); }
+  .fp-details[open] .fp-plus { transform: rotate(45deg); }
+
+  /* The yellow the opening logo plays on; the black block below hides the arm. */
+  .fp-counter { overflow: hidden; background: #ffd100; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fp-tap { animation: fp-tap 3.2s ease-in-out infinite; }
+  }
+  @keyframes fp-tap {
+    0%, 70%, 100% { transform: translateY(0); }
+    80% { transform: translateY(22px); }
+    88% { transform: translateY(-6px); }
   }
 
   .grain::after {
@@ -712,7 +786,7 @@ body::after {
     gap: 1.25rem;
     padding: 0 0 5rem 2.5rem;
   }
-  .beam-node:last-child { padding-bottom: 0; }
+  .beam-node:last-child { }
   @media (min-width: 48rem) {
     .beam-node {
       grid-template-columns: var(--beam-col) minmax(0, 1fr);
