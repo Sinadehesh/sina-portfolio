@@ -4,7 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { MediaSlot } from "@/components/ui/MediaSlot";
 import VisionSection from "@/components/work/Vision";
 import { turkishBarIt as c, turkishBarItEyebrow } from "@/lib/case-studies-it";
-import { loZioCasePaths, loZioIt, loZioPaths } from "@/lib/lozio";
+import { fattoCasePaths, fattoIt, fattoPaths } from "@/lib/fatto";
 import { hueFor } from "@/lib/media";
 import { absoluteUrl, breadcrumbNode, PERSON_ID } from "@/lib/schema";
 
@@ -12,15 +12,15 @@ import { absoluteUrl, breadcrumbNode, PERSON_ID } from "@/lib/schema";
  * The Turkish Bar case study in Italian. It follows the layout of app/work/[slug]/page.tsx for the sections
  * this case study has (no demo, automation, chart or comparison table), with Italian labels.
  */
-const path = loZioCasePaths.it;
-const title = `${c.name}: il caso studio di Lo Zio del Marketing`;
+const path = fattoCasePaths.it;
+const title = `${c.name}: il caso studio di Fatto!`;
 
 export const metadata: Metadata = {
   title,
   description: c.summary,
   alternates: {
     canonical: path,
-    languages: { en: loZioCasePaths.en, it: path, "x-default": loZioCasePaths.en },
+    languages: { en: fattoCasePaths.en, it: path, "x-default": fattoCasePaths.en },
   },
   openGraph: {
     type: "article",
@@ -46,7 +46,7 @@ export default function TurkishBarItPage() {
   ];
 
   return (
-    <article lang="it">
+    <article lang="it" className="fatto">
       <JsonLd
         nodes={[
           {
@@ -73,12 +73,12 @@ export default function TurkishBarItPage() {
             creator: { "@id": PERSON_ID },
             author: { "@id": PERSON_ID },
             creativeWorkStatus: c.status,
-            translationOfWork: { "@id": absoluteUrl(`${loZioCasePaths.en}#work`) },
+            translationOfWork: { "@id": absoluteUrl(`${fattoCasePaths.en}#work`) },
             about: c.keywords.map((name) => ({ "@type": "Thing", name })),
           },
           breadcrumbNode([
             { name: "Home", path: "/" },
-            { name: loZioIt.name, path: loZioPaths.it },
+            { name: fattoIt.name, path: fattoPaths.it },
             { name: c.name, path },
           ]),
         ]}
@@ -94,13 +94,13 @@ export default function TurkishBarItPage() {
                 Home
               </a>{" "}
               /{" "}
-              <a href={loZioPaths.it} className="hover:text-ivory">
-                {loZioIt.name}
+              <a href={fattoPaths.it} className="hover:text-ivory">
+                {fattoIt.name}
               </a>{" "}
               / <span className="text-ivory">{c.name}</span>
             </nav>
             <a
-              href={loZioCasePaths.en}
+              href={fattoCasePaths.en}
               hrefLang="en"
               lang="en"
               className="rounded-full px-3 py-1 text-sm text-ivory-dim ring-1 ring-ivory/25 transition-colors hover:text-ivory hover:ring-ember"
@@ -133,7 +133,7 @@ export default function TurkishBarItPage() {
             <a href={c.url} target="_blank" rel="noopener" className="btn btn-ember">
               Visita turkishbartorino.it ↗
             </a>
-            <a href={loZioPaths.it} className="btn btn-ghost">
+            <a href={fattoPaths.it} className="btn btn-ghost">
               Cosa posso fare per il tuo locale
             </a>
           </div>
@@ -254,9 +254,9 @@ export default function TurkishBarItPage() {
             </div>
           </div>
 
-          <a href={loZioPaths.it} className="group flex items-center justify-between gap-6 border-t border-ink/15 pt-10">
+          <a href={fattoPaths.it} className="group flex items-center justify-between gap-6 border-t border-ink/15 pt-10">
             <span>
-              <span className="eyebrow block">{loZioIt.name}</span>
+              <span className="eyebrow block">{fattoIt.name}</span>
               <span className="mt-2 block font-serif text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold">
                 Vuoi lo stesso per il tuo locale? Ecco cosa posso fare.
               </span>
@@ -270,11 +270,11 @@ export default function TurkishBarItPage() {
 
       <Contact
         title="Hai un bar, un caffè o un negozio? Raccontami."
-        subject={`${loZioIt.name}: ${c.name}`}
-        band={loZioIt.contact.band}
-        label={loZioIt.contact.label}
-        button={loZioIt.contact.button}
-        note={loZioIt.contact.note}
+        subject={`${fattoIt.name}: ${c.name}`}
+        band={fattoIt.contact.band}
+        label={fattoIt.contact.label}
+        button={fattoIt.contact.button}
+        note={fattoIt.contact.note}
       />
     </article>
   );

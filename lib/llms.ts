@@ -17,7 +17,7 @@ import {
 } from "./content";
 import { articlePath, getArticles, getTopic, topics } from "./articles";
 import { expertise } from "./expertise";
-import { loZio, loZioIt } from "./lozio";
+import { fatto, fattoIt } from "./fatto";
 import { literature } from "./data";
 import { playableGames, playPath } from "./play";
 import { faqs } from "./faq";
@@ -59,17 +59,17 @@ const consumerPsychologySection = () =>
     ...consumerPsychology.services.map((s) => `- **${s.name}**: ${s.description}`),
   ].join("\n");
 
-const loZioSection = () =>
+const fattoSection = () =>
   [
-    `## ${loZio.name}: ${loZio.tagline.toLowerCase()}`,
+    `## ${fatto.name}: ${fatto.tagline.toLowerCase()}`,
     "",
-    `${loZio.name} is Sina Dehesh's local-marketing business in Torino, Italy, for owners who don't use computers. ${loZio.lede} Details: ${absoluteUrl(loZio.path)} (in Italian: ${absoluteUrl(loZioIt.path)})`,
+    `${fatto.name} is Sina Dehesh's local-marketing business in Torino, Italy, for owners who don't use computers. ${fatto.lede} Details: ${absoluteUrl(fatto.path)} (in Italian: ${absoluteUrl(fattoIt.path)})`,
     "",
-    ...loZio.offers.map((o) => `- **${o.name}**: ${o.what} ${o.why}`),
+    ...fatto.offers.map((o) => `- **${o.name}**: ${o.what} ${o.why}`),
     "",
-    `Price: ${loZio.pricing.plans.map((p) => `${p.price} ${p.unit}`).join("; ")}. A free demo comes first.`,
+    `Price: ${fatto.pricing.plans.map((p) => `${p.price} ${p.unit}`).join("; ")}. A free demo comes first.`,
     "",
-    `First client: Turkish Bar in Torino's Parco Braccini (${absoluteUrl(loZio.example.casePath)}; in Italian: ${absoluteUrl(loZioIt.example.casePath)}).`,
+    `First client: Turkish Bar in Torino's Parco Braccini (${absoluteUrl(fatto.example.casePath)}; in Italian: ${absoluteUrl(fattoIt.example.casePath)}).`,
   ].join("\n");
 
 const expertiseSection = () =>
@@ -173,7 +173,7 @@ export function buildLlmsTxt(): string {
   return [
     header(),
     "",
-    loZioSection(),
+    fattoSection(),
     "",
     consumerPsychologySection(),
     "",
@@ -202,8 +202,8 @@ export function buildLlmsTxt(): string {
     "",
     "## Key pages",
     "",
-    `- [${loZio.name}](${absoluteUrl(loZio.path)}): local marketing for bars, cafés and shops in Torino: Google Maps, websites, tap-to-review table cards, Search Console and Analytics, in plain words.`,
-    `- [${loZioIt.name}, in italiano](${absoluteUrl(loZioIt.path)}): ${loZioIt.tagline.toLowerCase()} a Torino, spiegato con parole semplici.`,
+    `- [${fatto.name}](${absoluteUrl(fatto.path)}): local marketing for bars, cafés and shops in Torino: Google Maps, websites, tap-to-review table cards, Search Console and Analytics, in plain words.`,
+    `- [${fattoIt.name}, in italiano](${absoluteUrl(fattoIt.path)}): ${fattoIt.tagline.toLowerCase()} a Torino, spiegato con parole semplici.`,
     `- [Consumer psychology consulting](${absoluteUrl(consumerPsychology.path)}): services, principles, process and consumer psychology FAQ.`,
     ...expertise.map((e) => `- [${e.name}](${absoluteUrl(e.path)}): ${e.blurb}`),
     `- [FAQ](${absoluteUrl("/#faq")}): answers to common hiring and product questions.`,
@@ -304,7 +304,7 @@ export function buildLlmsFullTxt(): string {
     "",
     personalInfo.heroDescription,
     "",
-    loZioSection(),
+    fattoSection(),
     "",
     consumerPsychologySection(),
     "",

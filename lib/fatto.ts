@@ -1,23 +1,24 @@
 /**
- * Lo Zio del Marketing: Sina's local-marketing business for bars, cafés, restaurants and shops.
- * Source for /lo-zio-del-marketing (English) and /it/lo-zio-del-marketing (Italian), their JSON-LD,
+ * Fatto! is Sina's local-marketing business for bars, cafés, restaurants and shops.
+ * Source for /fatto (English) and /it/fatto (Italian), their JSON-LD,
  * the homepage block, llms.txt and the sitemap.
  *
  * Written for owners who don't use computers: short sentences, no technical words without an
  * explanation, and no promises nobody can keep (first place on Google, review numbers).
- * The Italian copy uses "tu", as a bar owner in Torino would expect from someone called "lo Zio".
+ * The Italian copy uses "tu", as a bar owner in Torino would expect from a neighbour. Called "Lo Zio del Marketing" until Dec 2026;
+ * the old addresses redirect here (public/_redirects).
  */
 
 import type { FaqItem } from "./faq";
 
-export type LoZioLang = "en" | "it";
+export type FattoLang = "en" | "it";
 
-export interface LoZioCopy {
-  lang: LoZioLang;
+export interface FattoCopy {
+  lang: FattoLang;
   name: string;
   path: string;
   /** The same page in the other language. */
-  other: { lang: LoZioLang; path: string; label: string };
+  other: { lang: FattoLang; path: string; label: string };
   title: string;
   description: string;
   tagline: string;
@@ -38,7 +39,7 @@ export interface LoZioCopy {
     eyebrow: string;
     title: string;
     lede: string;
-    /** Set-up first, then the monthly fee. The amounts for JSON-LD are in `loZioPrice`. */
+    /** Set-up first, then the monthly fee. The amounts for JSON-LD are in `fattoPrice`. */
     plans: { price: string; unit: string; items: string[] }[];
     extras: string;
     demoTitle: string;
@@ -46,7 +47,7 @@ export interface LoZioCopy {
   };
   /** The email a "free demo" button starts. */
   demoEmail: { subject: string; body: string };
-  /** Label of the WhatsApp button, shown once `loZioWhatsApp` is set. */
+  /** Label of the WhatsApp button, shown once `fattoWhatsApp` is set. */
   whatsappCta: string;
   /** Built and tested for Turkish Bar, not switched on yet. */
   comingSoon: string;
@@ -83,34 +84,34 @@ const REVIEW_SHOT = "/images/work/turkish-bar-review-page.webp";
 const MENU_SHOT = "/images/work/turkish-bar-menu-page.webp";
 
 /** The case study both pages show as the worked example. */
-export const loZioExample = "turkish-bar-torino";
+export const fattoExample = "turkish-bar-torino";
 
 /** Both language versions, for hreflang links. The English page is the default. */
-export const loZioPaths = { en: "/lo-zio-del-marketing", it: "/it/lo-zio-del-marketing" } as const;
+export const fattoPaths = { en: "/fatto", it: "/it/fatto" } as const;
 
-/** The example case study in each language. The Italian one lives under the Italian Lo Zio page. */
-export const loZioCasePaths = {
-  en: `/work/${loZioExample}`,
-  it: `${loZioPaths.it}/${loZioExample}`,
+/** The example case study in each language. The Italian one lives under the Italian Fatto! page. */
+export const fattoCasePaths = {
+  en: `/work/${fattoExample}`,
+  it: `${fattoPaths.it}/${fattoExample}`,
 } as const;
 
 /** The package price in euros, for JSON-LD. Keep it in step with `pricing.plans` and the FAQs. */
-export const loZioPrice = { setup: 1000, monthly: 200 } as const;
+export const fattoPrice = { setup: 1000, monthly: 200 } as const;
 
 /**
  * The business WhatsApp number, digits only with the country code (e.g. "393331234567").
  * Empty until there is one: the pages then show only the email button.
  */
-export const loZioWhatsApp: string = "";
+export const fattoWhatsApp: string = "";
 
-export const loZio: LoZioCopy = {
+export const fatto: FattoCopy = {
   lang: "en",
-  name: "Lo Zio del Marketing",
-  path: loZioPaths.en,
-  other: { lang: "it", path: loZioPaths.it, label: "Leggi in italiano" },
-  title: "Lo Zio del Marketing: local marketing for bars, cafés and shops in Torino",
+  name: "Fatto!",
+  path: fattoPaths.en,
+  other: { lang: "it", path: fattoPaths.it, label: "Leggi in italiano" },
+  title: "Fatto! Local marketing for bars, cafés and shops in Torino",
   description:
-    "Lo Zio del Marketing, by Sina Dehesh, helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. €1,000 to set up, then €200 a month. Free demo first.",
+    "Fatto! by Sina Dehesh helps bars, cafés, restaurants and shops in Torino get found on Google Maps, show their menu online and get more real reviews with tap-to-review table cards. €1,000 to set up, then €200 a month. Free demo first.",
   tagline: "Local marketing for bars, cafés, restaurants and shops",
   subtitle: "More customers through your door. No technical talk.",
   lede: "I help bars, cafés, restaurants and shops get found on Google Maps, show their menu online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
@@ -230,7 +231,7 @@ export const loZio: LoZioCopy = {
       { value: "1 tap", label: "from the table card to a Google review or the menu" },
     ],
     caseLink: "How it was built: the full case study",
-    casePath: loZioCasePaths.en,
+    casePath: fattoCasePaths.en,
     siteLink: "Visit turkishbartorino.it ↗",
   },
   stepsEyebrow: "How it works",
@@ -270,19 +271,19 @@ export const loZio: LoZioCopy = {
     title: "Run a bar, café or shop? Tell me about it.",
     button: "Get a free demo",
     label: "(Contact)",
-    band: ["Lo Zio del Marketing", "Bars · cafés · restaurants · shops", "Torino · Milano · Italy"],
+    band: ["Fatto!", "Bars · cafés · restaurants · shops", "Torino · Milano · Italy"],
     note: "Torino, Milano and the rest of Italy · English, Italian, Persian, German",
   },
 };
 
-export const loZioIt: LoZioCopy = {
+export const fattoIt: FattoCopy = {
   lang: "it",
-  name: "Lo Zio del Marketing",
-  path: loZioPaths.it,
-  other: { lang: "en", path: loZioPaths.en, label: "Read in English" },
-  title: "Lo Zio del Marketing: marketing locale per bar, caffè e negozi a Torino",
+  name: "Fatto!",
+  path: fattoPaths.it,
+  other: { lang: "en", path: fattoPaths.en, label: "Read in English" },
+  title: "Fatto! Marketing locale per bar, caffè e negozi a Torino",
   description:
-    "Lo Zio del Marketing, di Sina Dehesh, aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. €1.000 per iniziare, poi €200 al mese. Prima una demo gratuita.",
+    "Fatto! di Sina Dehesh aiuta bar, caffè, ristoranti e negozi di Torino a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni vere con le card sui tavoli. €1.000 per iniziare, poi €200 al mese. Prima una demo gratuita.",
   tagline: "Marketing locale per bar, caffè, ristoranti e negozi",
   subtitle: "Più clienti nel tuo locale. Niente paroloni tecnici.",
   lede: "Aiuto bar, caffè, ristoranti e negozi a farsi trovare su Google Maps, a mostrare il menu online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
@@ -402,7 +403,7 @@ export const loZioIt: LoZioCopy = {
       { value: "1 tocco", label: "dalla card sul tavolo a una recensione su Google o al menu" },
     ],
     caseLink: "Come è stato costruito: il caso completo",
-    casePath: loZioCasePaths.it,
+    casePath: fattoCasePaths.it,
     siteLink: "Visita turkishbartorino.it ↗",
   },
   stepsEyebrow: "Come funziona",
@@ -442,29 +443,29 @@ export const loZioIt: LoZioCopy = {
     title: "Hai un bar, un caffè o un negozio? Raccontami.",
     button: "Chiedi la demo",
     label: "(Contatti)",
-    band: ["Lo Zio del Marketing", "Bar · caffè · ristoranti · negozi", "Torino · Milano · Italia"],
+    band: ["Fatto!", "Bar · caffè · ristoranti · negozi", "Torino · Milano · Italia"],
     note: "Torino, Milano e il resto d'Italia · Italiano, inglese, persiano, tedesco",
   },
 };
 
 /** The Italian page's questions. The English ones live in lib/faq.ts (topic "local-marketing"). */
-export const loZioFaqIt: FaqItem[] = [
+export const fattoFaqIt: FaqItem[] = [
   {
-    question: "Quanto costa Lo Zio del Marketing?",
+    question: "Quanto costa il pacchetto Fatto! per un locale?",
     answer:
       "1.000 euro una volta sola per preparare tutto (scheda Google Maps e sito con menu, prezzi e allergeni), poi 200 euro al mese per gestirlo: aggiornamenti di prezzi e orari, risposte alle recensioni che approvi tu, e controlli. Prima ricevi una demo gratuita con il tuo menu, e decidi dopo averla vista.",
     proof: ["turkish-bar-torino"],
   },
   {
-    question: "Devo sapere qualcosa di computer per lavorare con Lo Zio del Marketing?",
+    question: "Devo sapere qualcosa di computer per lavorare con te e con Fatto! nel mio locale?",
     answer:
-      "No. Se sai mandare un messaggio su WhatsApp, puoi lavorare con Sina Dehesh di Lo Zio del Marketing. Tu mandi menu, prezzi e foto; Sina prepara il sito, la scheda su Google Maps e le card per i tavoli, e ti spiega il resto con parole semplici.",
+      "No. Se sai mandare un messaggio su WhatsApp, puoi lavorare con Fatto! e con Sina Dehesh, che lo gestisce. Tu mandi menu, prezzi e foto; Sina prepara il sito, la scheda su Google Maps e le card per i tavoli, e ti spiega il resto con parole semplici.",
     proof: ["turkish-bar-torino"],
   },
   {
     question: "Puoi portare il mio bar al primo posto su Google?",
     answer:
-      "Nessuno onesto può prometterlo: decide Google. Lo Zio del Marketing cura quello che Google guarda per i locali vicini: una scheda su Google Maps corretta e completa, un sito veloce che dice chiaramente cosa offri, e più recensioni da clienti veri.",
+      "Nessuno onesto può prometterlo: decide Google. Fatto! cura quello che Google guarda per i locali vicini: una scheda su Google Maps corretta e completa, un sito veloce che dice chiaramente cosa offri, e più recensioni da clienti veri.",
     proof: ["turkish-bar-torino"],
   },
   {
@@ -488,7 +489,7 @@ export const loZioFaqIt: FaqItem[] = [
   {
     question: "Di chi sono il sito e la scheda Google?",
     answer:
-      "Tuoi. L'indirizzo del sito e la scheda Google sono intestati alla tua attività, e Lo Zio del Marketing viene aggiunto come gestore. Se smettiamo di lavorare insieme, tieni tutto.",
+      "Tuoi. L'indirizzo del sito e la scheda Google sono intestati alla tua attività, e Fatto! viene aggiunto come gestore. Se smettiamo di lavorare insieme, tieni tutto.",
     proof: [],
   },
 ];

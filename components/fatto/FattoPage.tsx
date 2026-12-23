@@ -6,22 +6,22 @@ import { MediaSlot } from "@/components/ui/MediaSlot";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
-import { loZioExample, loZioPaths, loZioPrice, loZioWhatsApp, type LoZioCopy } from "@/lib/lozio";
+import { fattoExample, fattoPaths, fattoPrice, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
 import { absoluteUrl, breadcrumbNode, caseStudyPath, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 const IMAGE = "/images/work/turkish-bar-torino.webp";
 const AREAS = ["Torino", "Milano", "Italy"];
 /** One organization for both languages, defined at the English URL. */
-const ORG_ID = absoluteUrl(`${loZioPaths.en}#organization`);
+const ORG_ID = absoluteUrl(`${fattoPaths.en}#organization`);
 
 /** Metadata for one language version, with hreflang links to both. */
-export function loZioMetadata(copy: LoZioCopy): Metadata {
+export function fattoMetadata(copy: FattoCopy): Metadata {
   return {
     title: copy.title,
     description: copy.description,
     alternates: {
       canonical: copy.path,
-      languages: { en: loZioPaths.en, it: loZioPaths.it, "x-default": loZioPaths.en },
+      languages: { en: fattoPaths.en, it: fattoPaths.it, "x-default": fattoPaths.en },
     },
     openGraph: {
       title: copy.title,
@@ -34,17 +34,17 @@ export function loZioMetadata(copy: LoZioCopy): Metadata {
   };
 }
 
-export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqItem[] }) {
+export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqItem[] }) {
   const { path } = copy;
-  const example = getCaseStudy(loZioExample);
+  const example = getCaseStudy(fattoExample);
   const { subject, body } = copy.demoEmail;
   const mailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const whatsapp = loZioWhatsApp ? `https://wa.me/${loZioWhatsApp}?text=${encodeURIComponent(subject)}` : undefined;
+  const whatsapp = fattoWhatsApp ? `https://wa.me/${fattoWhatsApp}?text=${encodeURIComponent(subject)}` : undefined;
   const serviceId = absoluteUrl(`${path}#service`);
   const places = AREAS.map((name) => ({ "@type": "Place" as const, name }));
 
   return (
-    <div lang={copy.lang}>
+    <div lang={copy.lang} className="fatto">
       <JsonLd
         nodes={[
           {
@@ -61,7 +61,8 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
             "@type": "Organization",
             "@id": ORG_ID,
             name: copy.name,
-            url: absoluteUrl(loZioPaths.en),
+            alternateName: "Lo Zio del Marketing",
+            url: absoluteUrl(fattoPaths.en),
             founder: { "@id": PERSON_ID },
             areaServed: places,
             ...(copy.lang === "en" ? { description: copy.lede } : {}),
@@ -86,13 +87,13 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
                 {
                   "@type": "UnitPriceSpecification",
                   name: copy.pricing.plans[0].unit,
-                  price: loZioPrice.setup,
+                  price: fattoPrice.setup,
                   priceCurrency: "EUR",
                 },
                 {
                   "@type": "UnitPriceSpecification",
                   name: copy.pricing.plans[1].unit,
-                  price: loZioPrice.monthly,
+                  price: fattoPrice.monthly,
                   priceCurrency: "EUR",
                   unitCode: "MON",
                 },
@@ -117,7 +118,7 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
       />
 
       <header className="stage relative overflow-hidden">
-        <MediaSlot hue="#e8a33d" priority className="vignette absolute inset-0" />
+        <MediaSlot hue="#7b2cbf" priority className="vignette absolute inset-0" />
         <div aria-hidden="true" className="hero-scrim absolute inset-0 z-[2]" />
         <div className="relative z-10 mx-auto grid max-w-[1440px] gap-12 px-5 pt-36 pb-20 sm:px-10 md:pt-44 md:pb-28 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
@@ -346,7 +347,7 @@ export default function LoZioPage({ copy, faqs }: { copy: LoZioCopy; faqs: FaqIt
         title={copy.faqTitle}
         eyebrow={copy.faqEyebrow}
         seeLabel={copy.faqSee}
-        proofHref={(slug) => (slug === loZioExample ? copy.example.casePath : caseStudyPath(slug))}
+        proofHref={(slug) => (slug === fattoExample ? copy.example.casePath : caseStudyPath(slug))}
         tone="paper"
       />
       <Contact

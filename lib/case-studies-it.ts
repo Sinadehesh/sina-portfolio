@@ -1,14 +1,14 @@
 /**
- * Italian versions of case studies, for owners in Torino who read Lo Zio del Marketing in Italian.
+ * Italian versions of case studies, for owners in Torino who read Fatto! in Italian.
  * Each one says the same as its English original in lib/content.ts, with no new claims: when the English
- * text changes, change the Italian one too. The page is app/it/lo-zio-del-marketing/turkish-bar-torino.
+ * text changes, change the Italian one too. The page is app/it/fatto/turkish-bar-torino.
  */
 import type { CaseStudy } from "./content";
-import { loZioCasePaths } from "./lozio";
+import { fattoCasePaths } from "./fatto";
 
 /** English slug → path of its Italian version, for hreflang links and the language switch. */
 export const italianCaseStudyPaths: Record<string, string> = {
-  "turkish-bar-torino": loZioCasePaths.it,
+  "turkish-bar-torino": fattoCasePaths.it,
 };
 
 /** Labels the Italian case page shows in place of `category · status`. */
@@ -25,10 +25,10 @@ export const turkishBarIt: CaseStudy = {
   status: "Live",
   schemaType: "CreativeWork",
   url: "https://turkishbartorino.it/",
-  role: "Titolare di Lo Zio del Marketing: strategia, sito web, Google Maps, SEO locale e card NFC per le recensioni",
-  organization: "Lo Zio del Marketing, per Turkish Bar (Parco Braccini, Torino)",
+  role: "Titolare di Fatto! Strategia, sito web, Google Maps, SEO locale e card NFC per le recensioni",
+  organization: "Fatto! per Turkish Bar (Parco Braccini, Torino)",
   summary:
-    "Per Turkish Bar, un bar a chiosco all'aperto nel Parco Braccini di Torino, Lo Zio del Marketing ha corretto e collegato la scheda su Google Maps, ha costruito un sito veloce in italiano e in inglese e ha messo card NFC sui tavoli. Un tocco apre una pagina con due pulsanti: lasciare una recensione su Google o guardare il menu.",
+    "Per Turkish Bar, un bar a chiosco all'aperto nel Parco Braccini di Torino, Fatto! ha corretto e collegato la scheda su Google Maps, ha costruito un sito veloce in italiano e in inglese e ha messo card NFC sui tavoli. Un tocco apre una pagina con due pulsanti: lasciare una recensione su Google o guardare il menu.",
   impact: {
     problem:
       "Un piccolo bar a chiosco in un parco: molto amato, ma su Google Maps con il nome sbagliato, senza sito, senza menu online e con dieci recensioni su Google, mentre i bar nelle liste di Torino ne hanno centinaia. Chi si trovava bene non aveva un modo rapido per dirlo.",

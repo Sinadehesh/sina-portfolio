@@ -130,6 +130,27 @@ body::after {
     color: var(--color-void);
   }
 
+  /* Fatto! pages: the same components in the business's own orange and purple.
+     Orange is for fills and for text on purple; small text on light ground uses purple. */
+  .fatto {
+    --color-void: #16002b;
+    --color-charcoal-900: #240046;
+    --color-charcoal-800: #2f0659;
+    --color-charcoal-700: #3c096c;
+    --color-ivory: #fbf7ff;
+    --color-ivory-dim: #d3c3e6;
+    --color-ivory-faint: #ab96c4;
+    --color-paper: #f9f5fd;
+    --color-paper-deep: #ece2f7;
+    --color-ink: #1c0633;
+    --color-ink-dim: #4b3a5f;
+    --color-ink-faint: #6d5c80;
+    --color-ember: #ff7900;
+    --color-ember-bright: #ff9e00;
+    --color-ember-deep: #7b2cbf;
+    --color-ember-ink: #5a189a;
+  }
+
   .grain::after {
     content: "";
     position: absolute;
