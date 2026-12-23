@@ -3,7 +3,7 @@ import Scrolly from "@/components/scrolly/Scrolly";
 import TourStage, { type TourShot } from "@/components/scrolly/TourStage";
 import { getCaseStudy, workExperience } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
-import { loZio, loZioExample } from "@/lib/lozio";
+import { loZio, loZioExample, loZioIt } from "@/lib/lozio";
 import { caseStudyPath } from "@/lib/schema";
 
 /** Camera stops over the real Optimolds homepage (boxes in 1600 × 1000 screenshot pixels). */
@@ -160,6 +160,7 @@ export default function Consulting() {
               Google Maps, a website that brings people in, and table cards that turn a happy guest into a Google review in one
               tap, explained in plain words to owners who don&rsquo;t use computers. First client: Turkish Bar in Torino.
             </p>
+            <p className="mt-4 font-medium text-ivory">{loZio.pricing.plans.map((p) => `${p.price} ${p.unit}`).join(" · ")}</p>
             <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-ivory/12 pt-5">
               {[zioStudy.cover, ...zioStudy.metrics.slice(0, 2).map((m) => ({ metric: m.value, caption: m.label }))].map((m) => (
                 <div key={m.metric}>
@@ -174,6 +175,9 @@ export default function Consulting() {
             <div className="mt-auto flex flex-wrap gap-3 pt-8">
               <a href={loZio.path} data-magnetic="0.25" className="btn btn-ember !px-5 !py-3.5 text-sm">
                 What I offer <span aria-hidden="true">→</span>
+              </a>
+              <a href={loZioIt.path} hrefLang="it" lang="it" className="btn btn-ghost !px-5 !py-3.5 text-sm">
+                In italiano
               </a>
               <a href={caseStudyPath(zioStudy.slug)} data-magnetic="0.25" className="btn btn-ghost !px-5 !py-3.5 text-sm">
                 Turkish Bar case study
