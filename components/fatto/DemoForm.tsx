@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 export interface DemoFormCopy {
   subject: string;
@@ -9,6 +9,8 @@ export interface DemoFormCopy {
   city: string;
   phone: string;
   optional: string;
+  package: string;
+  packageUnsure: string;
   button: string;
   note: string;
   noteWhatsApp: string;
@@ -20,7 +22,29 @@ export interface DemoFormCopy {
  * The page's one ask. Nothing is stored or sent by the site: the button opens the visitor's own email
  * (or WhatsApp, once there is a business number) with the message already written.
  */
-export default function DemoForm({ copy, email, whatsapp }: { copy: DemoFormCopy; email: string; whatsapp: string }) {
+export default function DemoForm({
+  copy,
+  packages,
+  email,
+  whatsapp,
+}: {
+  copy: DemoFormCopy;
+  /** Package names. A link with `data-package="<name>"` anywhere on the page picks one here. */
+  packages: string[];
+  email: string;
+  whatsapp: string;
+}) {
+  const [chosen, setChosen] = useState("");
+
+  useEffect(() => {
+    const pick = (e: MouseEvent) => {
+      const name = (e.target as Element | null)?.closest<HTMLElement>("[data-package]")?.dataset.package;
+      if (name) setChosen(name);
+    };
+    document.addEventListener("click", pick);
+    return () => document.removeEventListener("click", pick);
+  }, []);
+
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -28,7 +52,7 @@ export default function DemoForm({ copy, email, whatsapp }: { copy: DemoFormCopy
       const value = String(data.get(key) ?? "").trim();
       return value ? `${label}: ${value}` : "";
     };
-    const details = [line(copy.venue, "venue"), line(copy.city, "city"), line(copy.phone, "phone")].filter(Boolean);
+    const details = [line(copy.venue, "venue"), line(copy.city, "city"), line(copy.phone, "phone"), line(copy.package, "package")].filter(Boolean);
     const text = [copy.intro, details.join("\n"), copy.photo].join("\n\n");
     window.location.href = whatsapp
       ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`
@@ -51,6 +75,14 @@ export default function DemoForm({ copy, email, whatsapp }: { copy: DemoFormCopy
             {copy.phone} <em>{copy.optional}</em>
           </span>
           <input name="phone" type="tel" maxLength={30} autoComplete="tel" />
+        </label>
+        <label className="fp-field">
+          <span>{copy.package}</span>
+          <select name="package" value={chosen || copy.packageUnsure} onChange={(e) => setChosen(e.target.value)}>
+            {[copy.packageUnsure, ...packages].map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
         </label>
         <button type="submit" className="fp-btn mt-2 w-full">
           {copy.button}

@@ -171,7 +171,13 @@ body::after {
   .fp-bar { position: sticky; top: 0; z-index: 30; background: #ffd100; }
   .fp-card { border: 5px solid #202020; border-radius: 1.75rem; }
   .fp-step { overflow: hidden; }
-  .fp-card-light { border-color: #ffd100; }
+  /* One row per part (name, need, price, list, button), so the three packages line up side by side. */
+  .fp-package { display: flex; flex-direction: column; border-radius: 1.75rem; background: #ffd100; padding: 1.75rem; color: #202020; }
+  .fp-package-list { flex: 1; margin-block: 1.5rem; border-radius: 1.25rem; background: #fff; padding: 1.25rem; }
+  .fp-package :focus-visible { outline-color: #202020; }
+  @media (width >= 64rem) {
+    .fp-package { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  }
   .fp-phone { border: 5px solid #202020; border-radius: 1.5rem; }
   .fp-link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
   .fp-btn {
@@ -197,7 +203,8 @@ body::after {
   .fp-btn-ink:hover, form .fp-btn:hover { background: #333533; }
   .fp-field { display: grid; gap: 0.4rem; font-weight: 600; }
   .fp-field em { font-weight: 400; font-style: normal; }
-  .fp-field input {
+  .fp-field input,
+  .fp-field select {
     width: 100%;
     min-height: 3.5rem;
     padding: 0.7rem 1rem;
