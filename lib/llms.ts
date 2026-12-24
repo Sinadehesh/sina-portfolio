@@ -69,7 +69,7 @@ const fattoSection = () =>
     "",
     ...fatto.pricing.packages.map(
       (p, i) =>
-        `- **Package “${p.name}”**: ${fattoEuro(fattoPackages[i].setup, "en")} once, then ${fattoEuro(fattoPackages[i].monthly, "en")} a month. ${p.plus ? `${p.plus} ` : ""}${p.items.map((item) => item.name).join(", ")}.`,
+        `- **Package “${p.name}”**: ${fattoEuro(fattoPackages[i].setup, "en")} once, then ${fattoEuro(fattoPackages[i].monthly, "en")} a month, plus IVA (${p.term.toLowerCase()}). ${p.plus ? `${p.plus} ` : ""}${p.items.map((item) => item.name).join(", ")}.`,
     ),
     "",
     "A free demo comes first.",
@@ -207,7 +207,7 @@ export function buildLlmsTxt(): string {
     "",
     "## Key pages",
     "",
-    `- [${fatto.name}](${absoluteUrl(fatto.path)}): local marketing for bars, cafés and shops in Torino: Google Maps, websites, tap-to-review table cards, Search Console and Analytics, in plain words.`,
+    `- [${fatto.name}](${absoluteUrl(fatto.path)}): local marketing for bars, restaurants, gyms, dentists and shops in Torino: Google Maps, websites, tap-to-review cards, Search Console and Analytics, in plain words.`,
     `- [${fattoIt.name}, in italiano](${absoluteUrl(fattoIt.path)}): ${fattoIt.tagline.toLowerCase()} a Torino, spiegato con parole semplici.`,
     `- [Consumer psychology consulting](${absoluteUrl(consumerPsychology.path)}): services, principles, process and consumer psychology FAQ.`,
     ...expertise.map((e) => `- [${e.name}](${absoluteUrl(e.path)}): ${e.blurb}`),

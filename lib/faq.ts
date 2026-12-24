@@ -135,19 +135,26 @@ export const faqs: FaqItem[] = [
   {
     question: "Do I need to know anything about computers to work with you at Fatto! Local Marketing?",
     answer:
-      "No. If you can send a WhatsApp message, you can work with Fatto! and Sina Dehesh, who runs it. You send your menu, prices and photos; Sina sets up the website, the Google Maps listing and the table cards, and explains the rest in plain words.",
+      "No. If you can send a WhatsApp message, you can work with Fatto! and Sina Dehesh, who runs it. You send your menu or price list and photos; Sina sets up the website, the Google Maps listing and the review cards, and explains the rest in plain words.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
   {
     question: "How much does Fatto! cost?",
     answer:
-      "There are three packages. Get found: 300 euros once and 50 euros a month, with a website, a WhatsApp robot, Google Maps and one NFC card. Bring them back: 500 euros and 89 euros a month, adding a loyalty card on your customers' phones and a beacon. Seen every day: 1,000 euros and 200 euros a month, adding a daily post on Instagram, TikTok and Facebook. You get a free demo with your own menu first, and decide after you have seen it.",
+      "There are three packages, plus IVA. Starter: 590 euros once and 149 euros a month, with a website, a WhatsApp robot, Google Maps and 3 NFC cards, for at least 3 months. Growth: 1,490 euros and 490 euros a month, adding 15 videos a month and a loyalty card on your customers' phones, for at least 6 months. Scale: 2,900 euros and 990 euros a month, for up to 3 locations, with 30 videos a month and an assistant on your website, for at least 6 months. You get a free demo first, and decide after you have seen it.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
   {
-    question: "Can you get my bar to first place on Google?",
+    question: "Does Fatto! work for gyms and dentists too?",
+    answer:
+      "Yes. For a gym, the website shows classes, times and prices, and with Growth your members carry your card on their phone. For dentists and clinics, Sina sets up the website and the Google Maps listing with services, opening hours and how to book, and the medical director approves every text. Italy bans promotional health advertising, so clinics get no discounts, offers, loyalty card or promises about treatment, and the package is adapted together. For now, the real example to show is a bar.",
+    proof: ["turkish-bar-torino"],
+    topic: "local-marketing",
+  },
+  {
+    question: "Can you get my business to first place on Google?",
     answer:
       "Nobody honest can promise that: Google decides. What Fatto! does is what Google looks at for nearby places: a correct and complete Google Maps listing, a fast website that says clearly what you offer, and more reviews from real customers.",
     proof: ["turkish-bar-torino"],
@@ -156,21 +163,21 @@ export const faqs: FaqItem[] = [
   {
     question: "Will you write reviews for my business, or buy them?",
     answer:
-      "No, never. Fake or paid reviews break Google's rules and EU consumer law, and Google can remove a listing for them. The tap-to-review table cards make it easy for your real customers to leave one, and everyone gets the same ask, happy or not.",
+      "No, never. Fake or paid reviews break Google's rules and EU consumer law, and Google can remove a listing for them. The tap-to-review cards make it easy for your real customers to leave one, and everyone gets the same ask, happy or not.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
   {
     question: "How does a tap-to-review card work?",
     answer:
-      "Your customer holds their phone near the card on the table. A page opens with two buttons: write a Google review, or see the menu and prices. There is no app to download, and phones without the chip can scan a QR code instead.",
+      "Your customer holds their phone near the card, on the table or at the counter. A page opens with two buttons: write a Google review, or see the menu or price list. There is no app to download, and phones without the chip can scan a QR code instead.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
   {
     question: "What do I pay for, besides the work?",
     answer:
-      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. One review card is included in every package; extra cards are a small one-off cost, and you hear the price before anything is ordered.",
+      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. Starter includes 3 NFC cards, Growth 10 and Scale 30; extra cards, the beacon, WhatsApp messages to your customers and paid adverts are separate, and you hear the price before anything is ordered.",
     proof: [],
     topic: "local-marketing",
   },
