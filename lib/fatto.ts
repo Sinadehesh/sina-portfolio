@@ -45,9 +45,7 @@ export interface FattoCopy {
     setup: string;
     monthly: string;
     /** In the order of `fattoPackages`. `plus` names the package this one adds to. */
-    packages: { name: string; chooseIf: string; term: string; plus?: string; items: { name: string; detail: string }[] }[];
-    /** The label on the package that `fattoPackages` marks as recommended. */
-    recommended: string;
+    packages: { name: string; chooseIf: string; plus?: string; items: { name: string; detail: string }[] }[];
     choose: string;
     help: string;
     start: string;
@@ -96,15 +94,12 @@ export const fattoCasePaths = {
   it: `${fattoPaths.it}/${fattoExample}`,
 } as const;
 
-/** What each package costs, in euros without IVA, high to low (set by Sina, Dec 23, 2026). The names and contents are in `pricing.packages`. */
+/** What each package costs, in euros (set by Sina, Dec 23, 2026). The names and contents are in `pricing.packages`. */
 export const fattoPackages = [
-  { id: "scale", setup: 2900, monthly: 990, recommended: false },
-  { id: "growth", setup: 1490, monthly: 490, recommended: true },
-  { id: "starter", setup: 590, monthly: 149, recommended: false },
+  { id: "found", setup: 300, monthly: 50 },
+  { id: "return", setup: 500, monthly: 89 },
+  { id: "everywhere", setup: 1000, monthly: 200 },
 ] as const;
-
-/** The lowest price, for "from" lines. */
-export const fattoFrom = fattoPackages[2];
 
 /** An amount as each language writes it: €1,000 or €1.000. */
 export const fattoEuro = (amount: number, lang: FattoLang) =>
@@ -133,7 +128,7 @@ export const fatto: FattoCopy = {
   other: { lang: "it", path: fattoPaths.it, label: "Leggi in italiano" },
   title: "Fatto! Local marketing for bars, gyms, dentists and shops in Torino",
   description:
-    "Fatto! by Sina Dehesh helps bars, restaurants, gyms, dentists and shops in Torino get found on Google Maps, show their menu or services online and get more real reviews. Three packages, from €590 to install and €149 a month, plus IVA. Free demo first.",
+    "Fatto! by Sina Dehesh helps bars, restaurants, gyms, dentists and shops in Torino get found on Google Maps, show their menu or services online and get more real reviews. Three packages, from €300 to install and €50 a month. Free demo first.",
   tagline: "Local marketing for bars, restaurants, gyms, dentists and shops",
   lede: "I help bars, restaurants, gyms, dentists and shops get found on Google Maps, show their menu or services online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
   cta: "Yes, make my free demo",
@@ -221,56 +216,44 @@ export const fatto: FattoCopy = {
   pricing: {
     eyebrow: "Packages",
     title: "Pick your Fatto!",
-    lede: "Three packages. Growth has everything in Starter, and Scale has everything in Growth. Prices are plus IVA.",
+    lede: "Three packages. Each one has everything in the one before, plus something more.",
     setup: "once, to install it",
     monthly: "a month",
     packages: [
       {
-        name: "Scale",
-        chooseIf: "For you if you have 2 or 3 locations, or one busy one with nobody to do the marketing.",
-        term: "Minimum 6 months",
-        plus: "Everything in “Growth”, plus:",
+        name: "Get found",
+        chooseIf: "For you if people nearby don't find you, or can't see your menu.",
         items: [
-          { name: "Up to 3 locations", detail: "A page and a Google Maps listing for each one" },
-          { name: "16 videos a month", detail: "Also on YouTube Shorts, plus 20 picture posts" },
-          { name: "An assistant on your website", detail: "It answers customers' questions, only with facts you approved" },
-          { name: "Loyalty card for up to 5,000 members", detail: "With up to 4 offers a month on their phones" },
-          { name: "30 NFC cards", detail: "And up to 120 changes a month by WhatsApp" },
-          { name: "A 30-minute call every month", detail: "We look at the numbers together" },
+          { name: "Website", detail: "In Italian and English, with menu, prices and allergens" },
+          { name: "WhatsApp robot", detail: "Write “cappuccino 1.60” and the price changes on your website" },
+          { name: "Google Maps", detail: "Your listing corrected, complete and looked after" },
+          { name: "1 NFC card", detail: "Guests tap it to leave a review or open the menu" },
         ],
       },
       {
-        name: "Growth",
-        chooseIf: "For you if you have one location and want customers to come back and see you on social media.",
-        term: "Minimum 6 months",
-        plus: "Everything in “Starter”, plus:",
+        name: "Bring them back",
+        chooseIf: "For you if people come once, and you want them to come back.",
+        plus: "Everything in “Get found”, plus:",
         items: [
-          { name: "8 videos a month", detail: "On Instagram, TikTok and Facebook, plus 12 picture posts" },
-          { name: "Loyalty card for up to 1,000 members", detail: "In Apple Wallet or Google Wallet, with no app to download" },
-          { name: "Up to 2 offers a month", detail: "Your members get them on their card" },
-          { name: "Bluetooth beacon, if you want it", detail: "You pay what the device costs. On iPhone, the card can pop up when a member is near. Apple decides when" },
-          { name: "10 NFC cards", detail: "And up to 40 changes a month by WhatsApp" },
-          { name: "A report every month", detail: "In plain words" },
+          { name: "Loyalty card", detail: "Your regulars collect points and rewards" },
+          { name: "On their phone", detail: "The card sits in Apple Wallet or Google Wallet, with no app to download" },
+          { name: "Bluetooth beacon", detail: "On iPhone, the card can pop up when a member is near. Apple decides when" },
         ],
       },
       {
-        name: "Starter",
-        chooseIf: "For you if people nearby don't find you, or can't see what you offer.",
-        term: "Minimum 3 months",
+        name: "Seen every day",
+        chooseIf: "For you if you want to be on social media and have no time to post.",
+        plus: "Everything in “Bring them back”, plus:",
         items: [
-          { name: "Website", detail: "In Italian and English, with your menu or services, prices and opening hours" },
-          { name: "WhatsApp robot", detail: "Write “cappuccino 1.60” and the price changes on your website. Up to 15 changes a month" },
-          { name: "Google Maps", detail: "Your listing corrected, complete and checked every month" },
-          { name: "3 NFC cards", detail: "People tap them to leave a review or open your menu or price list" },
-          { name: "Replies to your reviews", detail: "I write up to 10 a month, you approve them" },
+          { name: "A post every day", detail: "On Instagram, TikTok and Facebook" },
+          { name: "All automatic", detail: "The posts are made and published for you" },
         ],
       },
     ],
-    recommended: "Recommended",
     choose: "Choose this one",
     help: "Not sure? Ask for the free demo and I'll tell you which one fits.",
-    start: "Your website goes live first. We agree the start date of the loyalty card, the videos and the website assistant together.",
-    extras: "Not included: your website address (about €10 to €20 a year), the beacon, extra NFC cards, WhatsApp messages to your customers and paid adverts. You hear the price before I order anything.",
+    start: "Your website goes live first. We agree the start date of the loyalty card and the daily posts together.",
+    extras: "Not included: your website address (about €10 to €20 a year), extra NFC cards and paid adverts. You hear the price before I order anything.",
     demoTitle: "See it before you pay",
     demoBody: "Send me your menu or price list and I prepare a free demo of your website. If you like it, we start. If not, you owe nothing.",
   },
@@ -355,7 +338,7 @@ export const fattoIt: FattoCopy = {
   other: { lang: "en", path: fattoPaths.en, label: "Read in English" },
   title: "Fatto! Marketing locale per bar, palestre, dentisti e negozi a Torino",
   description:
-    "Fatto! di Sina Dehesh aiuta bar, ristoranti, palestre, dentisti e negozi di Torino a farsi trovare su Google Maps, a mostrare menu o servizi online e a ricevere più recensioni vere. Tre pacchetti, da €590 per iniziare e €149 al mese, più IVA. Prima una demo gratuita.",
+    "Fatto! di Sina Dehesh aiuta bar, ristoranti, palestre, dentisti e negozi di Torino a farsi trovare su Google Maps, a mostrare menu o servizi online e a ricevere più recensioni vere. Tre pacchetti, da €300 per iniziare e €50 al mese. Prima una demo gratuita.",
   tagline: "Marketing locale per bar, ristoranti, palestre, dentisti e negozi",
   lede: "Aiuto bar, ristoranti, palestre, dentisti e negozi a farsi trovare su Google Maps, a mostrare menu o servizi online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
   cta: "Sì, voglio la demo gratis",
@@ -443,56 +426,44 @@ export const fattoIt: FattoCopy = {
   pricing: {
     eyebrow: "Pacchetti",
     title: "Scegli il tuo Fatto!",
-    lede: "Tre pacchetti. Growth ha tutto quello che c'è in Starter, e Scale tutto quello che c'è in Growth. Prezzi più IVA.",
+    lede: "Tre pacchetti. Ognuno ha tutto quello che c'è nel precedente, più qualcosa in più.",
     setup: "una volta sola, per installarlo",
     monthly: "al mese",
     packages: [
       {
-        name: "Scale",
-        chooseIf: "Per te se hai 2 o 3 sedi, o una sola molto piena e nessuno che segue il marketing.",
-        term: "Minimo 6 mesi",
-        plus: "Tutto quello che c'è in “Growth”, più:",
+        name: "Ti trovano",
+        chooseIf: "Per te se chi è in zona non ti trova, o non riesce a vedere il menu.",
         items: [
-          { name: "Fino a 3 sedi", detail: "Una pagina e una scheda Google Maps per ognuna" },
-          { name: "16 video al mese", detail: "Anche su YouTube Shorts, più 20 post con foto o grafica" },
-          { name: "Un assistente sul tuo sito", detail: "Risponde alle domande dei clienti, solo con informazioni approvate da te" },
-          { name: "Tessera fedeltà fino a 5.000 iscritti", detail: "Con un massimo di 4 offerte al mese sul loro telefono" },
-          { name: "30 card NFC", detail: "E fino a 120 modifiche al mese su WhatsApp" },
-          { name: "Una chiamata di 30 minuti ogni mese", detail: "Guardiamo i numeri insieme" },
+          { name: "Sito web", detail: "In italiano e in inglese, con menu, prezzi e allergeni" },
+          { name: "Robot su WhatsApp", detail: "Scrivi “cappuccino 1,60” e il prezzo cambia sul sito" },
+          { name: "Google Maps", detail: "La tua scheda corretta, completa e seguita" },
+          { name: "1 card NFC", detail: "Il cliente la tocca con il telefono e lascia una recensione o apre il menu" },
         ],
       },
       {
-        name: "Growth",
-        chooseIf: "Per te se hai una sede e vuoi che i clienti tornino e ti vedano sui social.",
-        term: "Minimo 6 mesi",
-        plus: "Tutto quello che c'è in “Starter”, più:",
+        name: "Tornano",
+        chooseIf: "Per te se i clienti vengono una volta, e vuoi che tornino.",
+        plus: "Tutto quello che c'è in “Ti trovano”, più:",
         items: [
-          { name: "8 video al mese", detail: "Su Instagram, TikTok e Facebook, più 12 post con foto o grafica" },
-          { name: "Tessera fedeltà fino a 1.000 iscritti", detail: "In Apple Wallet o Google Wallet, senza scaricare app" },
-          { name: "Fino a 2 offerte al mese", detail: "I tuoi iscritti le ricevono sulla tessera" },
-          { name: "Beacon Bluetooth, se lo vuoi", detail: "Paghi solo il costo del dispositivo. Su iPhone la tessera può comparire quando un iscritto è vicino. Decide Apple quando" },
-          { name: "10 card NFC", detail: "E fino a 40 modifiche al mese su WhatsApp" },
-          { name: "Un resoconto ogni mese", detail: "Con parole semplici" },
+          { name: "Tessera fedeltà", detail: "I clienti abituali raccolgono punti e premi" },
+          { name: "Sul loro telefono", detail: "La tessera sta in Apple Wallet o Google Wallet, senza scaricare app" },
+          { name: "Beacon Bluetooth", detail: "Su iPhone la tessera può comparire quando un iscritto è vicino. Decide Apple quando" },
         ],
       },
       {
-        name: "Starter",
-        chooseIf: "Per te se chi è in zona non ti trova, o non riesce a vedere cosa offri.",
-        term: "Minimo 3 mesi",
+        name: "Ti vedono ogni giorno",
+        chooseIf: "Per te se vuoi essere sui social e non hai tempo di pubblicare.",
+        plus: "Tutto quello che c'è in “Tornano”, più:",
         items: [
-          { name: "Sito web", detail: "In italiano e in inglese, con menu o servizi, prezzi e orari" },
-          { name: "Robot su WhatsApp", detail: "Scrivi “cappuccino 1,60” e il prezzo cambia sul sito. Fino a 15 modifiche al mese" },
-          { name: "Google Maps", detail: "La tua scheda corretta, completa e controllata ogni mese" },
-          { name: "3 card NFC", detail: "Il cliente le tocca con il telefono e lascia una recensione o apre menu o listino" },
-          { name: "Risposte alle recensioni", detail: "Ne scrivo fino a 10 al mese, tu le approvi" },
+          { name: "Un post ogni giorno", detail: "Su Instagram, TikTok e Facebook" },
+          { name: "Tutto automatico", detail: "I post vengono creati e pubblicati per te" },
         ],
       },
     ],
-    recommended: "Consigliato",
     choose: "Scelgo questo",
     help: "Non sai quale? Chiedi la demo gratis e ti dico io qual è quello giusto.",
-    start: "Il sito va online per primo. La data di partenza della tessera, dei video e dell'assistente sul sito la decidiamo insieme.",
-    extras: "Non inclusi: l'indirizzo del sito (circa 10-20 euro all'anno), il beacon, altre card NFC, i messaggi WhatsApp ai tuoi clienti e la pubblicità a pagamento. Ti dico il prezzo prima di ordinare qualsiasi cosa.",
+    start: "Il sito va online per primo. La data di partenza della tessera e dei post la decidiamo insieme.",
+    extras: "Non inclusi: l'indirizzo del sito (circa 10-20 euro all'anno), altre card NFC e la pubblicità a pagamento. Ti dico il prezzo prima di ordinare qualsiasi cosa.",
     demoTitle: "Prima lo vedi, poi decidi",
     demoBody: "Mandami il menu o il listino e ti preparo una demo gratuita del tuo sito. Se ti piace, partiamo. Se no, non mi devi niente.",
   },
@@ -575,13 +546,13 @@ export const fattoFaqIt: FaqItem[] = [
   {
     question: "Quanto costa Fatto!?",
     answer:
-      "Ci sono tre pacchetti, più IVA. Starter: 590 euro una volta sola e 149 euro al mese, con sito, robot su WhatsApp, Google Maps e 3 card NFC, minimo 3 mesi. Growth: 1.490 euro e 490 euro al mese, con in più 8 video al mese e la tessera fedeltà sul telefono dei clienti, minimo 6 mesi. Scale: 2.900 euro e 990 euro al mese, fino a 3 sedi, con 16 video al mese e un assistente sul sito, minimo 6 mesi. Prima ricevi una demo gratuita, e decidi dopo averla vista.",
+      "Ci sono tre pacchetti. Ti trovano: 300 euro una volta sola e 50 euro al mese, con sito, robot su WhatsApp, Google Maps e una card NFC. Tornano: 500 euro e 89 euro al mese, con in più la tessera fedeltà sul telefono dei clienti e un beacon. Ti vedono ogni giorno: 1.000 euro e 200 euro al mese, con in più un post al giorno su Instagram, TikTok e Facebook. Prima ricevi una demo gratuita, e decidi dopo averla vista.",
     proof: ["turkish-bar-torino"],
   },
   {
     question: "Non ho un bar. Funziona anche per palestre e dentisti?",
     answer:
-      "Sì. Per una palestra il sito mostra corsi, orari e prezzi, e con Growth gli iscritti hanno la tessera sul telefono. Per dentisti e studi medici preparo il sito e la scheda Google Maps con servizi, orari e come prenotare, e ogni testo lo approva il direttore sanitario. In Italia la pubblicità sanitaria promozionale è vietata: per gli studi medici niente sconti, offerte, tessera fedeltà o promesse sulle cure, e il pacchetto lo adattiamo insieme. Per ora l'esempio vero che posso mostrarti è un bar.",
+      "Sì. Per una palestra il sito mostra corsi, orari e prezzi, e con “Tornano” gli iscritti hanno la tessera sul telefono. Per dentisti e studi medici preparo il sito e la scheda Google Maps con servizi, orari e come prenotare, e ogni testo lo approva il direttore sanitario. In Italia la pubblicità sanitaria promozionale è vietata: per gli studi medici niente sconti, offerte, tessera fedeltà o promesse sulle cure, e il pacchetto lo adattiamo insieme. Per ora l'esempio vero che posso mostrarti è un bar.",
     proof: ["turkish-bar-torino"],
   },
   {
@@ -611,7 +582,7 @@ export const fattoFaqIt: FaqItem[] = [
   {
     question: "Cosa pago, oltre al lavoro?",
     answer:
-      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. Starter include 3 card NFC, Growth 10 e Scale 30; altre card, il beacon, i messaggi WhatsApp ai tuoi clienti e la pubblicità a pagamento sono a parte, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
+      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. Una card per le recensioni è inclusa in ogni pacchetto; altre card sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
     proof: [],
   },
   {

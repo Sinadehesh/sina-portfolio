@@ -69,7 +69,7 @@ const fattoSection = () =>
     "",
     ...fatto.pricing.packages.map(
       (p, i) =>
-        `- **Package “${p.name}”**: ${fattoEuro(fattoPackages[i].setup, "en")} once, then ${fattoEuro(fattoPackages[i].monthly, "en")} a month, plus IVA (${p.term.toLowerCase()}). ${p.plus ? `${p.plus} ` : ""}${p.items.map((item) => item.name).join(", ")}.`,
+        `- **Package “${p.name}”**: ${fattoEuro(fattoPackages[i].setup, "en")} once, then ${fattoEuro(fattoPackages[i].monthly, "en")} a month. ${p.plus ? `${p.plus} ` : ""}${p.items.map((item) => item.name).join(", ")}.`,
     ),
     "",
     "A free demo comes first.",
