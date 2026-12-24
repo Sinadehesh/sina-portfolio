@@ -3,7 +3,7 @@ import Scrolly from "@/components/scrolly/Scrolly";
 import TourStage, { type TourShot } from "@/components/scrolly/TourStage";
 import { getCaseStudy, workExperience } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
-import { fatto, fattoEuro, fattoExample, fattoFrom, fattoIt } from "@/lib/fatto";
+import { fatto, fattoEuro, fattoExample, fattoIt, fattoPackages } from "@/lib/fatto";
 import { caseStudyPath } from "@/lib/schema";
 
 /** Camera stops over the real Optimolds homepage (boxes in 1600 × 1000 screenshot pixels). */
@@ -160,7 +160,7 @@ export default function Consulting() {
               Google Maps, a website that brings people in, and table cards that turn a happy guest into a Google review in one
               tap, explained in plain words to owners who don&rsquo;t use computers. First client: Turkish Bar in Torino.
             </p>
-            <p className="mt-4 font-medium text-ivory">Three packages, from {fattoEuro(fattoFrom.setup, "en")} once and {fattoEuro(fattoFrom.monthly, "en")} a month, plus IVA</p>
+            <p className="mt-4 font-medium text-ivory">Three packages, from {fattoEuro(fattoPackages[0].setup, "en")} once and {fattoEuro(fattoPackages[0].monthly, "en")} a month</p>
             <dl className="mt-7 grid grid-cols-3 gap-4 border-t border-ivory/12 pt-5">
               {[fattoStudy.cover, ...fattoStudy.metrics.slice(0, 2).map((m) => ({ metric: m.value, caption: m.label }))].map((m) => (
                 <div key={m.metric}>

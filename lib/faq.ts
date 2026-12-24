@@ -142,14 +142,14 @@ export const faqs: FaqItem[] = [
   {
     question: "How much does Fatto! cost?",
     answer:
-      "There are three packages, plus IVA. Starter: 590 euros once and 149 euros a month, with a website, a WhatsApp robot, Google Maps and 3 NFC cards, for at least 3 months. Growth: 1,490 euros and 490 euros a month, adding 8 videos a month and a loyalty card on your customers' phones, for at least 6 months. Scale: 2,900 euros and 990 euros a month, for up to 3 locations, with 16 videos a month and an assistant on your website, for at least 6 months. You get a free demo first, and decide after you have seen it.",
+      "There are three packages. Get found: 300 euros once and 50 euros a month, with a website, a WhatsApp robot, Google Maps and one NFC card. Bring them back: 500 euros and 89 euros a month, adding a loyalty card on your customers' phones and a beacon. Seen every day: 1,000 euros and 200 euros a month, adding a daily post on Instagram, TikTok and Facebook. You get a free demo first, and decide after you have seen it.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
   {
     question: "Does Fatto! work for gyms and dentists too?",
     answer:
-      "Yes. For a gym, the website shows classes, times and prices, and with Growth your members carry your card on their phone. For dentists and clinics, Sina sets up the website and the Google Maps listing with services, opening hours and how to book, and the medical director approves every text. Italy bans promotional health advertising, so clinics get no discounts, offers, loyalty card or promises about treatment, and the package is adapted together. For now, the real example to show is a bar.",
+      "Yes. For a gym, the website shows classes, times and prices, and with “Bring them back” your members carry your card on their phone. For dentists and clinics, Sina sets up the website and the Google Maps listing with services, opening hours and how to book, and the medical director approves every text. Italy bans promotional health advertising, so clinics get no discounts, offers, loyalty card or promises about treatment, and the package is adapted together. For now, the real example to show is a bar.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
@@ -177,7 +177,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What do I pay for, besides the work?",
     answer:
-      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. Starter includes 3 NFC cards, Growth 10 and Scale 30; extra cards, the beacon, WhatsApp messages to your customers and paid adverts are separate, and you hear the price before anything is ordered.",
+      "Your website address: a .it address costs about 10 to 20 euros a year. A small business website can run on a free hosting plan in your own account, and Google Maps, Search Console and Analytics are free. One review card is included in every package; extra cards are a small one-off cost, and you hear the price before anything is ordered.",
     proof: [],
     topic: "local-marketing",
   },
