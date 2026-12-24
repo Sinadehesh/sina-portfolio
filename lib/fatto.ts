@@ -232,7 +232,7 @@ export const fatto: FattoCopy = {
         plus: "Everything in “Growth”, plus:",
         items: [
           { name: "Up to 3 locations", detail: "A page and a Google Maps listing for each one" },
-          { name: "30 videos a month", detail: "Also on YouTube Shorts, plus 20 picture posts" },
+          { name: "16 videos a month", detail: "Also on YouTube Shorts, plus 20 picture posts" },
           { name: "An assistant on your website", detail: "It answers customers' questions, only with facts you approved" },
           { name: "Loyalty card for up to 5,000 members", detail: "With up to 4 offers a month on their phones" },
           { name: "30 NFC cards", detail: "And up to 120 changes a month by WhatsApp" },
@@ -245,7 +245,7 @@ export const fatto: FattoCopy = {
         term: "Minimum 6 months",
         plus: "Everything in “Starter”, plus:",
         items: [
-          { name: "15 videos a month", detail: "On Instagram, TikTok and Facebook, plus 12 picture posts" },
+          { name: "8 videos a month", detail: "On Instagram, TikTok and Facebook, plus 12 picture posts" },
           { name: "Loyalty card for up to 1,000 members", detail: "In Apple Wallet or Google Wallet, with no app to download" },
           { name: "Up to 2 offers a month", detail: "Your members get them on their card" },
           { name: "Bluetooth beacon, if you want it", detail: "You pay what the device costs. On iPhone, the card can pop up when a member is near. Apple decides when" },
@@ -454,7 +454,7 @@ export const fattoIt: FattoCopy = {
         plus: "Tutto quello che c'è in “Growth”, più:",
         items: [
           { name: "Fino a 3 sedi", detail: "Una pagina e una scheda Google Maps per ognuna" },
-          { name: "30 video al mese", detail: "Anche su YouTube Shorts, più 20 post con foto o grafica" },
+          { name: "16 video al mese", detail: "Anche su YouTube Shorts, più 20 post con foto o grafica" },
           { name: "Un assistente sul tuo sito", detail: "Risponde alle domande dei clienti, solo con informazioni approvate da te" },
           { name: "Tessera fedeltà fino a 5.000 iscritti", detail: "Con un massimo di 4 offerte al mese sul loro telefono" },
           { name: "30 card NFC", detail: "E fino a 120 modifiche al mese su WhatsApp" },
@@ -467,7 +467,7 @@ export const fattoIt: FattoCopy = {
         term: "Minimo 6 mesi",
         plus: "Tutto quello che c'è in “Starter”, più:",
         items: [
-          { name: "15 video al mese", detail: "Su Instagram, TikTok e Facebook, più 12 post con foto o grafica" },
+          { name: "8 video al mese", detail: "Su Instagram, TikTok e Facebook, più 12 post con foto o grafica" },
           { name: "Tessera fedeltà fino a 1.000 iscritti", detail: "In Apple Wallet o Google Wallet, senza scaricare app" },
           { name: "Fino a 2 offerte al mese", detail: "I tuoi iscritti le ricevono sulla tessera" },
           { name: "Beacon Bluetooth, se lo vuoi", detail: "Paghi solo il costo del dispositivo. Su iPhone la tessera può comparire quando un iscritto è vicino. Decide Apple quando" },
@@ -575,7 +575,7 @@ export const fattoFaqIt: FaqItem[] = [
   {
     question: "Quanto costa Fatto!?",
     answer:
-      "Ci sono tre pacchetti, più IVA. Starter: 590 euro una volta sola e 149 euro al mese, con sito, robot su WhatsApp, Google Maps e 3 card NFC, minimo 3 mesi. Growth: 1.490 euro e 490 euro al mese, con in più 15 video al mese e la tessera fedeltà sul telefono dei clienti, minimo 6 mesi. Scale: 2.900 euro e 990 euro al mese, fino a 3 sedi, con 30 video al mese e un assistente sul sito, minimo 6 mesi. Prima ricevi una demo gratuita, e decidi dopo averla vista.",
+      "Ci sono tre pacchetti, più IVA. Starter: 590 euro una volta sola e 149 euro al mese, con sito, robot su WhatsApp, Google Maps e 3 card NFC, minimo 3 mesi. Growth: 1.490 euro e 490 euro al mese, con in più 8 video al mese e la tessera fedeltà sul telefono dei clienti, minimo 6 mesi. Scale: 2.900 euro e 990 euro al mese, fino a 3 sedi, con 16 video al mese e un assistente sul sito, minimo 6 mesi. Prima ricevi una demo gratuita, e decidi dopo averla vista.",
     proof: ["turkish-bar-torino"],
   },
   {
