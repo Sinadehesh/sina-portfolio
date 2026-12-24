@@ -172,8 +172,8 @@ export const fatto: FattoCopy = {
     ],
   },
   limits: {
-    title: "{places} new clients a month. No more.",
-    places: "{places} new clients a month",
+    title: "I take {places} new clients a month. No more.",
+    places: "I take {places} new clients a month",
     demo: "Your demo within {demoHours} hours",
     live: "Website live {liveDays} days after you send your menu or price list",
     why: "I do every one myself, so I only take as many as I can do well.",
@@ -394,8 +394,8 @@ export const fattoIt: FattoCopy = {
     ],
   },
   limits: {
-    title: "{places} clienti nuovi al mese. Non di più.",
-    places: "{places} clienti nuovi al mese",
+    title: "Prendo {places} clienti nuovi al mese. Non di più.",
+    places: "Prendo {places} clienti nuovi al mese",
     demo: "La tua demo entro {demoHours} ore",
     live: "Sito online {liveDays} giorni dopo che mi mandi menu o listino",
     why: "Li seguo tutti io, uno per uno. Ne prendo solo quanti riesco a farne bene.",
