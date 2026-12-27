@@ -133,7 +133,7 @@ export const faqs: FaqItem[] = [
     topic: "consumer-psychology",
   },
   {
-    question: "Do I need to know anything about computers to work with you at Fatto! Local Marketing?",
+    question: "Do I need a computer?",
     answer:
       "No. If you can send a WhatsApp message, you can work with Fatto! and Sina Dehesh, who runs it. You send your menu or price list and photos; Sina sets up the website, the Google Maps listing and the review cards, and explains the rest in plain words.",
     proof: ["turkish-bar-torino"],
@@ -142,14 +142,14 @@ export const faqs: FaqItem[] = [
   {
     question: "How much does Fatto! cost?",
     answer:
-      "There are three packages. Get found: 300 euros once and 50 euros a month, with a website, a WhatsApp robot, Google Maps and one NFC card. Bring them back: 500 euros and 89 euros a month, adding a loyalty card on your customers' phones and a beacon. Seen every day: 1,000 euros and 200 euros a month, adding a daily post on Instagram, TikTok and Facebook. You get a free demo first, and decide after you have seen it.",
+      "There are three packages. Get found: 300 euros once and 50 euros a month, with a website, WhatsApp updates, Google Maps and one NFC card. Bring them back: 500 euros and 89 euros a month, adding a loyalty card on your customers' phones and a beacon. Seen every day: 1,000 euros and 200 euros a month, adding a daily post on Instagram, TikTok and Facebook. You get a free demo first, and decide after you have seen it.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
   {
     question: "Does Fatto! work for gyms and dentists too?",
     answer:
-      "Yes. For a gym, the website shows classes, times and prices, and with “Bring them back” your members carry your card on their phone. For dentists and clinics, Sina sets up the website and the Google Maps listing with services, opening hours and how to book, and the medical director approves every text. Italy bans promotional health advertising, so clinics get no discounts, offers, loyalty card or promises about treatment, and the package is adapted together. For now, the real example to show is a bar.",
+      "Yes. For a gym, the website shows classes, times and prices, and with “Bring them back” your members carry your card on their phone. For dentists and clinics, Sina sets up the website and the Google Maps listing with services, opening hours and how to book, and the medical director approves every text. Clinics get no discounts, offers, loyalty card or promises about treatment, and the package is adapted together. For now, the real example to show is a bar.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },
@@ -163,7 +163,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Will you write reviews for my business, or buy them?",
     answer:
-      "No, never. Fake or paid reviews break Google's rules and EU consumer law, and Google can remove a listing for them. The tap-to-review cards make it easy for your real customers to leave one, and everyone gets the same ask, happy or not.",
+      "No, never. The tap-to-review cards make it easy for your real customers to leave one, and everyone gets the same ask, happy or not.",
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },

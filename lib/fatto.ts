@@ -27,16 +27,11 @@ export interface FattoCopy {
   /** The one button of the page, everywhere it appears. */
   cta: string;
   ctaShort: string;
-  ctaNote: string;
-  hero: { title: [string, string]; lede: string };
+  hero: { title: [string, string]; mapsTitle: [string, string]; lede: string };
   steps: { title: string; items: { step: string; detail: string }[] };
-  lists: { title: string; lede: string; you: string; youItems: string[]; me: string; meItems: string[] };
-  /** Built from `fattoLimits`, and hidden while that is null. */
-  limits: { title: string; places: string; demo: string; live: string; why: string };
   about: { title: string; body: string; alt: string };
   footer: { by: string; caseStudy: string };
   offersTitle: string;
-  whyLabel: string;
   offers: { name: string; what: string; why: string }[];
   pricing: {
     eyebrow: string;
@@ -50,32 +45,21 @@ export interface FattoCopy {
     help: string;
     start: string;
     extras: string;
-    demoTitle: string;
-    demoBody: string;
+    care: string;
   };
-  /** The form that writes the visitor's email or WhatsApp message for them. */
+  /** Contact options on the static site. */
   form: { title: [string, string]; lede: string } & DemoFormCopy;
   example: {
     eyebrow: string;
     title: string;
     lede: string;
-    beforeLabel: string;
-    before: string[];
-    afterLabel: string;
-    after: string[];
     siteAlt: string;
-    siteCaption: string;
-    phones: { src: string; alt: string; step: string; caption: string }[];
-    results: { value: string; label: string }[];
+    phones: { src: string; alt: string }[];
     caseLink: string;
     casePath: string;
     siteLink: string;
   };
-  promisesTitle: string;
-  promises: { title: string; body: string }[];
   faqTitle: string;
-  faqEyebrow: string;
-  faqSee: string;
   contact: { title: string; button: string; label: string; band: string[]; note: string };
 }
 
@@ -107,9 +91,9 @@ export const fattoEuro = (amount: number, lang: FattoLang) =>
 
 /**
  * The business WhatsApp number, digits only with the country code (e.g. "393331234567").
- * Empty until there is one: the pages then show only the email button.
+ * Empty switches off WhatsApp and keeps email available.
  */
-export const fattoWhatsApp: string = "";
+export const fattoWhatsApp: string = "393515884832";
 
 /**
  * The limits Sina works to: new venues a month, hours to the demo, days to going live after the menu arrives.
@@ -131,60 +115,32 @@ export const fatto: FattoCopy = {
     "Fatto! by Sina Dehesh helps bars, restaurants, gyms, dentists and shops in Torino get found on Google Maps, show their menu or services online and get more real reviews. Three packages, from €300 to install and €50 a month. Free demo first.",
   tagline: "Local marketing for bars, restaurants, gyms, dentists and shops",
   lede: "I help bars, restaurants, gyms, dentists and shops get found on Google Maps, show their menu or services online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
-  cta: "Yes, make my free demo",
+  cta: "Demo on WhatsApp",
   ctaShort: "Free demo",
-  ctaNote: "Free. You decide after you've seen it.",
   hero: {
-    title: ["You say yes.", "The rest is done."],
-    lede: "I get bars, restaurants, gyms, dentists and shops found on Google Maps, build the website, and make it easy for real customers to leave a review. For the free demo, a photo of your menu or price list is enough.",
+    title: ["Your website,", "from one photo."],
+    mapsTitle: ["They found you on Google.", "What’s next?"],
+    lede: "Send me a photo of your menu, price list or timetable. {preview} Once you approve, people who find you on Google Maps can see prices, hours and directions.",
   },
   steps: {
-    title: "Yes. Photo. Done!",
+    title: "From your phone to theirs.",
     items: [
-      { step: "Say yes", detail: "Leave me the name of your place. That's all I need to start." },
-      { step: "Send a photo", detail: "A photo of your menu, price list or timetable, taken with your phone. No long forms, no computer." },
-      { step: "Fatto!", detail: "I show you your demo on your phone. If you like it, I set up everything else." },
+      { step: "Send a photo", detail: "Tell me your business name and town. A phone photo of your menu, services or opening hours is enough. You can send it later." },
+      { step: "Try the free demo", detail: "Open the preview on your phone. Check the prices and see how a customer can call or get directions. You decide whether to go ahead." },
+      { step: "I take it live", detail: "Once you approve, I publish in Italian and English, update Google Maps and set up your review card. You keep the website and listing." },
     ],
-  },
-  lists: {
-    title: "Your to-do list. And mine.",
-    lede: "You have a business to run. So your list is the short one.",
-    you: "You",
-    youItems: ["Say yes", "Send your menu or price list, opening hours and a few photos", "Add me to your Google listing: a few taps, I show you how"],
-    me: "Me",
-    meItems: [
-      "Correct your name, hours and phone on Google Maps",
-      "Add photos and the link to your website",
-      "Build your website",
-      "Write it in Italian and English",
-      "Put your menu or services online, with prices and allergens",
-      "Make your tap-to-review cards (in Torino, I bring them to you)",
-      "Help Google and ChatGPT understand your place",
-      "Connect Google's free tools",
-      "Change prices, items and holidays when you message me",
-      "Write the replies to your reviews, for you to approve",
-      "Check that everything keeps working",
-    ],
-  },
-  limits: {
-    title: "I take {places} new clients a month. No more.",
-    places: "I take {places} new clients a month",
-    demo: "Your demo within {demoHours} hours",
-    live: "Website live {liveDays} days after you send your menu or price list",
-    why: "I do every one myself, so I only take as many as I can do well.",
   },
   about: {
-    title: "One person. Not a call centre.",
-    body: "I'm Sina. I do the work and I answer your messages. I speak English, Italian, Persian and German.",
-    alt: "Sina Dehesh, who runs Fatto!",
+    title: "Hi, I’m Sina.",
+    body: "I build your site and answer your messages myself. We can work in English, Italian, Persian or German.",
+    alt: "Sina Dehesh, founder of Fatto!",
   },
   footer: { by: "Fatto! is by Sina Dehesh", caseStudy: "The Turkish Bar story" },
   offersTitle: "In every package",
-  whyLabel: "Why it helps:",
   offers: [
     {
       name: "Be found on Google Maps",
-      what: "When someone nearby searches “bar near me”, Google shows a map with a few places. I make sure yours is there with the right name, opening hours, phone, photos and a link to your website.",
+      what: "When someone nearby searches “bar near me”, Google shows a map with a few places. I update your profile with the right name, opening hours, phone, photos and a link to your website.",
       why: "Many people choose from the map, before they ever see a website.",
     },
     {
@@ -205,7 +161,7 @@ export const fatto: FattoCopy = {
     {
       name: "Buttons and words that bring customers",
       what: "Every button says exactly what happens next, like “See menu and prices” or “Get directions”. One main button on each screen, so nobody gets lost.",
-      why: "Clear buttons turn someone looking at a phone into someone walking through your door.",
+      why: "Visitors can act without searching for the next step.",
     },
     {
       name: "Know how many people find you",
@@ -215,24 +171,24 @@ export const fatto: FattoCopy = {
   ],
   pricing: {
     eyebrow: "Packages",
-    title: "Pick your Fatto!",
-    lede: "Three packages. Each one has everything in the one before, plus something more.",
-    setup: "once, to install it",
+    title: "What does it cost?",
+    lede: "Start with the website and Google Maps. Add a loyalty card or daily posts only if you need them. You can try the demo before choosing.",
+    setup: "one-time setup",
     monthly: "a month",
     packages: [
       {
         name: "Get found",
-        chooseIf: "For you if people nearby don't find you, or can't see your menu.",
+        chooseIf: "For customers looking up your prices, hours and directions.",
         items: [
-          { name: "Website", detail: "In Italian and English, with menu, prices and allergens" },
-          { name: "WhatsApp robot", detail: "Write “cappuccino 1.60” and the price changes on your website" },
+          { name: "Website", detail: "In Italian and English, with prices, services or menu and allergens" },
+          { name: "WhatsApp updates", detail: "Write “cappuccino 1.60” and the price changes on your website" },
           { name: "Google Maps", detail: "Your listing corrected, complete and looked after" },
           { name: "1 NFC card", detail: "Guests tap it to leave a review or open the menu" },
         ],
       },
       {
         name: "Bring them back",
-        chooseIf: "For you if people come once, and you want them to come back.",
+        chooseIf: "For rewarding customers who come back regularly.",
         plus: "Everything in “Get found”, plus:",
         items: [
           { name: "Loyalty card", detail: "Your regulars collect points and rewards" },
@@ -242,7 +198,7 @@ export const fatto: FattoCopy = {
       },
       {
         name: "Seen every day",
-        chooseIf: "For you if you want to be on social media and have no time to post.",
+        chooseIf: "For keeping your social feeds active without writing daily posts.",
         plus: "Everything in “Bring them back”, plus:",
         items: [
           { name: "A post every day", detail: "On Instagram, TikTok and Facebook" },
@@ -250,78 +206,45 @@ export const fatto: FattoCopy = {
         ],
       },
     ],
-    choose: "Choose this one",
-    help: "Not sure? Ask for the free demo and I'll tell you which one fits.",
-    start: "Your website goes live first. We agree the start date of the loyalty card and the daily posts together.",
-    extras: "Not included: your website address (about €10 to €20 a year), extra NFC cards and paid adverts. You hear the price before I order anything.",
-    demoTitle: "See it before you pay",
-    demoBody: "Send me your menu or price list and I prepare a free demo of your website. If you like it, we start. If not, you owe nothing.",
+    choose: "Request a free demo",
+    help: "Need help choosing? Ask me for a free demo.",
+    care: "The monthly fee covers updates to prices and hours, care of your Google listing and site checks. I draft replies to reviews for you to approve.",
+    start: "Your website goes live first. We agree on start dates for loyalty cards and social posts separately.",
+    extras: "Your web address is extra (about €10 to €20 a year). Extra review cards and paid ads are separate. I confirm prices with you first.",
   },
   form: {
-    title: ["Say yes.", "Fatto!"],
-    lede: "Two lines and one tap. I prepare a free demo of your website. If you like it, we start. If not, you owe nothing.",
-    subject: "Yes, make my free demo",
-    intro: "Hi Sina, yes, I'd like the free demo.",
-    venue: "Name of your business",
-    city: "City",
-    phone: "Your phone",
-    optional: "(if you like)",
-    package: "Package",
-    packageUnsure: "I don't know, you tell me",
-    button: "Yes, make my free demo",
-    note: "Your email opens with the message already written. Press send. Done!",
-    noteWhatsApp: "WhatsApp opens with the message already written. Press send. Done!",
-    photo: "(Attach a photo of your menu or price list here, or send it later.)",
-    fallback: "Nothing opened? Write to me:",
+    title: ["Let’s try it", "with your business."],
+    lede: "Tell me the name of your business and where it is. I’ll prepare a free demo. You decide whether to publish the site.",
+    subject: "Fatto! | Free website demo",
+    intro: "Hi Sina, I’d like a free website demo.",
+    venue: "Business name and town",
+    placeholder: "e.g. Turkish Bar, Torino",
+    optional: "optional",
+    package: "I’m interested in",
+    clear: "Remove",
+    button: "Email",
+    note: "Check the draft and press Send in your email app.",
+    noteWhatsApp: "Add the photo before pressing Send or share it later.",
+    fallback: "Prefer another email app?",
+    copy: "Copy message",
+    copied: "Copied. Paste into your email and send.",
+    manual: "Select and copy the message below.",
   },
   example: {
     eyebrow: "A real example",
     title: "Turkish Bar, Torino",
-    lede: "A small kiosk bar in Parco Braccini. It was on Google Maps under the wrong name, with no website and no menu online. Here is what it has now.",
-    beforeLabel: "Before",
-    before: ["The wrong name on Google Maps", "No website", "No menu online"],
-    afterLabel: "Fatto!",
-    after: ["The right name on Google Maps", "A fast website in Italian and English", "The menu on every phone, and a review one tap away"],
+    lede: "This kiosk in Parco Braccini had the wrong name on Google Maps and no online menu. I fixed the listing and built a bilingual website. At the table, one tap opens the menu or the option to leave a review.",
     siteAlt:
       "The Turkish Bar website on a computer: “il bar all'aperto sotto gli alberi di Torino”, the buttons “Guarda menu e prezzi” and “Come arrivare”, a live “Aperto ora” badge and a photo of the kiosk",
-    siteCaption:
-      "The website. The first screen answers what people want to know: what it is, where it is, whether it is open now, the menu and the way there. Each is one tap away.",
     phones: [
-      {
-        src: REVIEW_SHOT,
-        alt: "The thank-you page that opens from the table card, with the button to write a Google review",
-        step: "1. The guest taps the card",
-        caption:
-          "A small card sits on each table. The guest holds a phone near it and this page opens: a thank-you, then the button to write a Google review. No app, and the same ask for every guest.",
-      },
-      {
-        src: MENU_SHOT,
-        alt: "The phone menu page of Turkish Bar: large text, sections as buttons, prices in clear pills and allergens in words",
-        step: "2. Or reads the menu",
-        caption:
-          "The second button opens the menu, made to read on a phone in the sun: large dark text, prices and allergens in plain words, and three text sizes.",
-      },
+      { src: MENU_SHOT, alt: "Turkish Bar’s menu with prices, allergens and adjustable text size" },
+      { src: REVIEW_SHOT, alt: "Turkish Bar’s table card opens a choice between leaving a review and reading the menu" },
     ],
-    results: [
-      { value: "300,000+", label: "times Google Maps showed the bar after its name was corrected (Google's count)" },
-      { value: "99 / 100", label: "Google's speed score for the website, on phones / computers" },
-      { value: "A", label: "grade from an independent SEO audit (The HOTH)" },
-      { value: "1 tap", label: "from the table card to a Google review or the menu" },
-    ],
-    caseLink: "How it was built: the full case study",
+    caseLink: "Read the case study",
     casePath: fattoCasePaths.en,
     siteLink: "Visit turkishbartorino.it ↗",
   },
-  promisesTitle: "What you can count on",
-  promises: [
-    { title: "Plain words", body: "No technical talk. If I use a word you don't know, I explain it." },
-    { title: "Everything stays yours", body: "Your web address and your Google listing are in your business's name. If we stop working together, you keep it all." },
-    { title: "Real reviews only", body: "I never write or buy reviews. Fake reviews break Google's rules and EU law, and Google can remove your listing for them." },
-    { title: "No empty promises", body: "Nobody honest can promise you first place on Google. I promise a correct, complete listing, a fast website and an easy way to get reviews: the things Google looks at." },
-  ],
   faqTitle: "Questions owners ask",
-  faqEyebrow: "FAQ",
-  faqSee: "See ",
   contact: {
     title: "Run a bar, gym, practice or shop? Tell me about it.",
     button: "Get a free demo",
@@ -341,60 +264,32 @@ export const fattoIt: FattoCopy = {
     "Fatto! di Sina Dehesh aiuta bar, ristoranti, palestre, dentisti e negozi di Torino a farsi trovare su Google Maps, a mostrare menu o servizi online e a ricevere più recensioni vere. Tre pacchetti, da €300 per iniziare e €50 al mese. Prima una demo gratuita.",
   tagline: "Marketing locale per bar, ristoranti, palestre, dentisti e negozi",
   lede: "Aiuto bar, ristoranti, palestre, dentisti e negozi a farsi trovare su Google Maps, a mostrare menu o servizi online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
-  cta: "Sì, voglio la demo gratis",
+  cta: "Demo su WhatsApp",
   ctaShort: "Demo gratis",
-  ctaNote: "È gratis. Decidi dopo averla vista.",
   hero: {
-    title: ["Tu dici sì.", "Il resto è fatto."],
-    lede: "Per bar, ristoranti, palestre, dentisti e negozi: ti faccio trovare su Google Maps, preparo il tuo sito e rendo facile ai clienti veri lasciarti una recensione. Per la demo gratis basta una foto del menu o del listino.",
+    title: ["Il tuo sito,", "da una foto."],
+    mapsTitle: ["Ti cercano su Google.", "Cosa trovano?"],
+    lede: "Mandami una foto del menu, del listino o degli orari. {preview} Se confermi, chi ti cerca su Google Maps potrà vedere prezzi, orari e indicazioni.",
   },
   steps: {
-    title: "Sì. Foto. Fatto!",
+    title: "Dal tuo telefono al loro.",
     items: [
-      { step: "Dici sì", detail: "Mi lasci il nome della tua attività. Per partire mi basta quello." },
-      { step: "Mandi una foto", detail: "Una foto del menu, del listino o degli orari, fatta con il telefono. Niente moduli lunghi, niente computer." },
-      { step: "Fatto!", detail: "Ti mostro la demo sul tuo telefono. Se ti piace, preparo tutto il resto io." },
+      { step: "Mandami una foto", detail: "Scrivimi il nome della tua attività e la città. Basta una foto del menu, dei servizi o degli orari. Se non ce l’hai a portata di mano, mandala dopo." },
+      { step: "Prova la demo gratis", detail: "Apri l’anteprima sul telefono. Controlla i prezzi e prova a chiamare o a cercare la strada come farebbe un cliente. Decidi tu se partire." },
+      { step: "Lo metto online", detail: "Con il tuo sì, pubblico il sito in italiano e inglese, aggiorno Google Maps e preparo la card per le recensioni. Il sito e la scheda restano tuoi." },
     ],
-  },
-  lists: {
-    title: "La tua lista. E la mia.",
-    lede: "Tu hai un'attività da mandare avanti. Per questo la lista corta è la tua.",
-    you: "Tu",
-    youItems: ["Dici sì", "Mi mandi menu o listino, orari e qualche foto", "Mi aggiungi alla tua scheda Google: pochi tocchi, ti guido io"],
-    me: "Io",
-    meItems: [
-      "Correggo nome, orari e telefono su Google Maps",
-      "Aggiungo le foto e il link al tuo sito",
-      "Costruisco il tuo sito",
-      "Lo scrivo in italiano e in inglese",
-      "Metto online menu o servizi, con prezzi e allergeni",
-      "Preparo le card per le recensioni (a Torino te le porto io)",
-      "Aiuto Google e ChatGPT a capire la tua attività",
-      "Collego gli strumenti gratuiti di Google",
-      "Cambio prezzi, voci e ferie quando mi scrivi",
-      "Scrivo le risposte alle recensioni, tu le approvi",
-      "Controllo che tutto continui a funzionare",
-    ],
-  },
-  limits: {
-    title: "Prendo {places} clienti nuovi al mese. Non di più.",
-    places: "Prendo {places} clienti nuovi al mese",
-    demo: "La tua demo entro {demoHours} ore",
-    live: "Sito online {liveDays} giorni dopo che mi mandi menu o listino",
-    why: "Li seguo tutti io, uno per uno. Ne prendo solo quanti riesco a farne bene.",
   },
   about: {
-    title: "Una persona. Non un call center.",
-    body: "Sono Sina. Il lavoro lo faccio io e ai tuoi messaggi rispondo io. Parlo italiano, inglese, persiano e tedesco.",
-    alt: "Sina Dehesh, che gestisce Fatto!",
+    title: "Ciao, sono Sina.",
+    body: "Creo io il tuo sito e rispondo di persona ai tuoi messaggi. Parlo italiano, inglese, persiano e tedesco.",
+    alt: "Sina Dehesh, fondatore di Fatto!",
   },
   footer: { by: "Fatto! è di Sina Dehesh", caseStudy: "La storia del Turkish Bar" },
   offersTitle: "In ogni pacchetto",
-  whyLabel: "Perché ti aiuta:",
   offers: [
     {
       name: "Ti trovano su Google Maps",
-      what: "Quando qualcuno qui vicino cerca “bar vicino a me”, Google mostra una mappa con pochi nomi. Faccio in modo che ci sia anche il tuo, con il nome giusto, gli orari, il telefono, le foto e il link al tuo sito.",
+      what: "Quando qualcuno qui vicino cerca “bar vicino a me”, Google mostra una mappa con pochi nomi. Aggiorno la tua scheda con il nome giusto, gli orari, il telefono, le foto e il link al tuo sito.",
       why: "Molti scelgono dalla mappa, prima ancora di vedere un sito.",
     },
     {
@@ -415,7 +310,7 @@ export const fattoIt: FattoCopy = {
     {
       name: "Pulsanti e parole che portano clienti",
       what: "Ogni pulsante dice esattamente cosa succede, come “Guarda menu e prezzi” o “Come arrivare”. Un solo pulsante principale per schermata, così nessuno si perde.",
-      why: "Pulsanti chiari trasformano chi guarda il telefono in qualcuno che entra dalla tua porta.",
+      why: "Chi visita il sito trova subito il passo successivo.",
     },
     {
       name: "Sai quante persone ti trovano",
@@ -425,24 +320,24 @@ export const fattoIt: FattoCopy = {
   ],
   pricing: {
     eyebrow: "Pacchetti",
-    title: "Scegli il tuo Fatto!",
-    lede: "Tre pacchetti. Ognuno ha tutto quello che c'è nel precedente, più qualcosa in più.",
-    setup: "una volta sola, per installarlo",
+    title: "Quanto costa?",
+    lede: "Parti dal sito e da Google Maps. Aggiungi la tessera o i post quotidiani solo se ti servono. Puoi provare la demo prima di scegliere.",
+    setup: "una tantum",
     monthly: "al mese",
     packages: [
       {
         name: "Ti trovano",
-        chooseIf: "Per te se chi è in zona non ti trova, o non riesce a vedere il menu.",
+        chooseIf: "Per chi cerca prezzi, orari e indicazioni per raggiungerti.",
         items: [
-          { name: "Sito web", detail: "In italiano e in inglese, con menu, prezzi e allergeni" },
-          { name: "Robot su WhatsApp", detail: "Scrivi “cappuccino 1,60” e il prezzo cambia sul sito" },
+          { name: "Sito web", detail: "In italiano e in inglese, con prezzi, servizi o menu e allergeni" },
+          { name: "Aggiornamenti via WhatsApp", detail: "Scrivi “cappuccino 1,60” e il prezzo cambia sul sito" },
           { name: "Google Maps", detail: "La tua scheda corretta, completa e seguita" },
           { name: "1 card NFC", detail: "Il cliente la tocca con il telefono e lascia una recensione o apre il menu" },
         ],
       },
       {
         name: "Tornano",
-        chooseIf: "Per te se i clienti vengono una volta, e vuoi che tornino.",
+        chooseIf: "Per premiare i clienti che tornano spesso.",
         plus: "Tutto quello che c'è in “Ti trovano”, più:",
         items: [
           { name: "Tessera fedeltà", detail: "I clienti abituali raccolgono punti e premi" },
@@ -452,7 +347,7 @@ export const fattoIt: FattoCopy = {
       },
       {
         name: "Ti vedono ogni giorno",
-        chooseIf: "Per te se vuoi essere sui social e non hai tempo di pubblicare.",
+        chooseIf: "Per essere sui social senza scrivere un post ogni giorno.",
         plus: "Tutto quello che c'è in “Tornano”, più:",
         items: [
           { name: "Un post ogni giorno", detail: "Su Instagram, TikTok e Facebook" },
@@ -460,78 +355,45 @@ export const fattoIt: FattoCopy = {
         ],
       },
     ],
-    choose: "Scelgo questo",
-    help: "Non sai quale? Chiedi la demo gratis e ti dico io qual è quello giusto.",
-    start: "Il sito va online per primo. La data di partenza della tessera e dei post la decidiamo insieme.",
-    extras: "Non inclusi: l'indirizzo del sito (circa 10-20 euro all'anno), altre card NFC e la pubblicità a pagamento. Ti dico il prezzo prima di ordinare qualsiasi cosa.",
-    demoTitle: "Prima lo vedi, poi decidi",
-    demoBody: "Mandami il menu o il listino e ti preparo una demo gratuita del tuo sito. Se ti piace, partiamo. Se no, non mi devi niente.",
+    choose: "Chiedi la demo gratis",
+    help: "Non sai quale scegliere? Chiedimi una demo gratis.",
+    care: "Il canone include le modifiche a prezzi e orari, la gestione della scheda Google e i controlli del sito. Per le recensioni preparo le risposte e tu le approvi.",
+    start: "Prima va online il sito. Concordiamo insieme quando far partire la tessera e i post.",
+    extras: "L’indirizzo del sito costa a parte (circa 10–20 € all’anno). Sono escluse le card aggiuntive e le inserzioni a pagamento. Ti confermo i costi prima di procedere.",
   },
   form: {
-    title: ["Detto?", "Fatto!"],
-    lede: "Due righe e un tocco. Ti preparo una demo gratuita del tuo sito. Se ti piace, partiamo. Se no, non mi devi niente.",
-    subject: "Sì, voglio la demo gratis",
-    intro: "Ciao Sina, sì, voglio la demo gratuita.",
-    venue: "Nome della tua attività",
-    city: "Città",
-    phone: "Il tuo telefono",
-    optional: "(se vuoi)",
-    package: "Pacchetto",
-    packageUnsure: "Non lo so, consigliami tu",
-    button: "Sì, voglio la demo gratis",
-    note: "Si apre la tua email con il messaggio già scritto. Premi Invia. Fatto!",
-    noteWhatsApp: "Si apre WhatsApp con il messaggio già scritto. Premi Invia. Fatto!",
-    photo: "(Allega qui una foto del menu o del listino, o mandala dopo.)",
-    fallback: "Non si è aperto niente? Scrivimi:",
+    title: ["Proviamo con", "la tua attività."],
+    lede: "Dimmi come si chiama la tua attività e dove si trova. Ti preparo una demo gratis. Decidi tu se pubblicare il sito.",
+    subject: "Fatto! | Demo gratuita del sito",
+    intro: "Ciao Sina, mi piacerebbe vedere una demo gratuita del sito per la mia attività.",
+    venue: "Nome dell’attività e città",
+    placeholder: "Es. Turkish Bar, Torino",
+    optional: "facoltativo",
+    package: "Mi interessa",
+    clear: "Rimuovi",
+    button: "Email",
+    note: "Controlla la bozza e premi Invia nella tua app di posta.",
+    noteWhatsApp: "Puoi aggiungere la foto prima di premere Invia oppure mandarla dopo.",
+    fallback: "Usi un’altra app di posta?",
+    copy: "Copia messaggio",
+    copied: "Copiato. Incollalo nella tua email e invia.",
+    manual: "Seleziona e copia il messaggio qui sotto.",
   },
   example: {
     eyebrow: "Un esempio vero",
     title: "Turkish Bar, Torino",
-    lede: "Un piccolo bar a chiosco nel Parco Braccini. Su Google Maps aveva il nome sbagliato, e non aveva né un sito né il menu online. Ecco cosa ha adesso.",
-    beforeLabel: "Prima",
-    before: ["Il nome sbagliato su Google Maps", "Nessun sito", "Nessun menu online"],
-    afterLabel: "Fatto!",
-    after: ["Il nome giusto su Google Maps", "Un sito veloce, in italiano e in inglese", "Il menu su ogni telefono, e una recensione a un tocco"],
+    lede: "Il chiosco del Parco Braccini aveva il nome sbagliato su Google Maps e nessun menu online. Ho corretto la scheda e creato un sito bilingue. Ora, al tavolo, basta avvicinare il telefono alla card per scegliere tra menu e recensione.",
     siteAlt:
       "Il sito del Turkish Bar su un computer: “il bar all'aperto sotto gli alberi di Torino”, i pulsanti “Guarda menu e prezzi” e “Come arrivare”, l'indicazione “Aperto ora” e una foto del chiosco",
-    siteCaption:
-      "Il sito. La prima schermata risponde a quello che la gente vuole sapere: cos'è, dov'è, se è aperto adesso, il menu e come arrivare. Ognuna di queste cose è a un tocco di distanza.",
     phones: [
-      {
-        src: REVIEW_SHOT,
-        alt: "La pagina di ringraziamento che si apre dalla card sul tavolo, con il pulsante per scrivere una recensione su Google",
-        step: "1. Il cliente tocca la card",
-        caption:
-          "Su ogni tavolo c'è una piccola card. Il cliente avvicina il telefono e si apre questa pagina: un grazie, poi il pulsante per scrivere una recensione su Google. Nessuna app, e la stessa richiesta per tutti.",
-      },
-      {
-        src: MENU_SHOT,
-        alt: "Il menu del Turkish Bar sul telefono: testo grande, sezioni come pulsanti, prezzi ben visibili e allergeni scritti a parole",
-        step: "2. Oppure guarda il menu",
-        caption:
-          "Il secondo pulsante apre il menu, fatto per leggerlo sul telefono anche sotto il sole: testo grande e scuro, prezzi e allergeni a parole, e tre grandezze del testo.",
-      },
+      { src: MENU_SHOT, alt: "Il menu del Turkish Bar con prezzi, allergeni e dimensione del testo regolabile" },
+      { src: REVIEW_SHOT, alt: "La pagina del Turkish Bar per lasciare una recensione o aprire il menu" },
     ],
-    results: [
-      { value: "300.000+", label: "volte che Google Maps ha mostrato il bar dopo la correzione del nome (dato di Google)" },
-      { value: "99 / 100", label: "il voto di Google alla velocità del sito, su telefono / computer" },
-      { value: "A", label: "il voto di un controllo SEO indipendente (The HOTH)" },
-      { value: "1 tocco", label: "dalla card sul tavolo a una recensione su Google o al menu" },
-    ],
-    caseLink: "Come è stato costruito: il caso completo",
+    caseLink: "Leggi il caso completo",
     casePath: fattoCasePaths.it,
     siteLink: "Visita turkishbartorino.it ↗",
   },
-  promisesTitle: "Su cosa puoi contare",
-  promises: [
-    { title: "Parole semplici", body: "Niente discorsi tecnici. Se uso una parola che non conosci, te la spiego." },
-    { title: "Tutto resta tuo", body: "L'indirizzo del sito e la scheda Google sono intestati alla tua attività. Se un giorno smettiamo di lavorare insieme, tieni tutto." },
-    { title: "Solo recensioni vere", body: "Non scrivo e non compro mai recensioni. Quelle false violano le regole di Google e la legge europea, e Google può togliere la tua scheda per questo." },
-    { title: "Niente promesse vuote", body: "Nessuno onesto può prometterti il primo posto su Google. Io ti prometto una scheda corretta e completa, un sito veloce e un modo facile per ricevere recensioni: le cose che Google guarda." },
-  ],
   faqTitle: "Le domande dei titolari",
-  faqEyebrow: "Domande frequenti",
-  faqSee: "Vedi ",
   contact: {
     title: "Hai un bar, una palestra, uno studio o un negozio? Raccontami.",
     button: "Chiedi la demo",
@@ -544,19 +406,19 @@ export const fattoIt: FattoCopy = {
 /** The Italian page's questions. The English ones live in lib/faq.ts (topic "local-marketing"). */
 export const fattoFaqIt: FaqItem[] = [
   {
-    question: "Quanto costa Fatto!?",
+    question: "Quanto costano i tre pacchetti?",
     answer:
-      "Ci sono tre pacchetti. Ti trovano: 300 euro una volta sola e 50 euro al mese, con sito, robot su WhatsApp, Google Maps e una card NFC. Tornano: 500 euro e 89 euro al mese, con in più la tessera fedeltà sul telefono dei clienti e un beacon. Ti vedono ogni giorno: 1.000 euro e 200 euro al mese, con in più un post al giorno su Instagram, TikTok e Facebook. Prima ricevi una demo gratuita, e decidi dopo averla vista.",
+      "Ci sono tre pacchetti. Ti trovano: 300 euro una volta sola e 50 euro al mese, con sito, aggiornamenti via WhatsApp, Google Maps e una card NFC. Tornano: 500 euro e 89 euro al mese, con in più la tessera fedeltà sul telefono dei clienti e un beacon. Ti vedono ogni giorno: 1.000 euro e 200 euro al mese, con in più un post al giorno su Instagram, TikTok e Facebook. Prima ricevi una demo gratuita, e decidi dopo averla vista.",
     proof: ["turkish-bar-torino"],
   },
   {
     question: "Non ho un bar. Funziona anche per palestre e dentisti?",
     answer:
-      "Sì. Per una palestra il sito mostra corsi, orari e prezzi, e con “Tornano” gli iscritti hanno la tessera sul telefono. Per dentisti e studi medici preparo il sito e la scheda Google Maps con servizi, orari e come prenotare, e ogni testo lo approva il direttore sanitario. In Italia la pubblicità sanitaria promozionale è vietata: per gli studi medici niente sconti, offerte, tessera fedeltà o promesse sulle cure, e il pacchetto lo adattiamo insieme. Per ora l'esempio vero che posso mostrarti è un bar.",
+      "Sì. Per una palestra il sito mostra corsi, orari e prezzi, e con “Tornano” gli iscritti hanno la tessera sul telefono. Per dentisti e studi medici preparo il sito e la scheda Google Maps con servizi, orari e come prenotare, e ogni testo lo approva il direttore sanitario. Per gli studi medici niente sconti, offerte, tessera fedeltà o promesse sulle cure, e il pacchetto lo adattiamo insieme. Per ora l'esempio vero che posso mostrarti è un bar.",
     proof: ["turkish-bar-torino"],
   },
   {
-    question: "Devo sapere qualcosa di computer per lavorare con te e con Fatto!?",
+    question: "Devo saper usare il computer?",
     answer:
       "No. Se sai mandare un messaggio su WhatsApp, puoi lavorare con Fatto! e con Sina Dehesh, che lo gestisce. Tu mandi menu o listino, prezzi e foto; Sina prepara il sito, la scheda su Google Maps e le card per le recensioni, e ti spiega il resto con parole semplici.",
     proof: ["turkish-bar-torino"],
@@ -570,7 +432,7 @@ export const fattoFaqIt: FaqItem[] = [
   {
     question: "Scrivi o compri recensioni per la mia attività?",
     answer:
-      "No, mai. Le recensioni false o pagate violano le regole di Google e la legge europea sui consumatori, e Google può togliere una scheda per questo. Le card NFC rendono facile lasciarne una ai tuoi clienti veri, e chiedono a tutti la stessa cosa, contenti o no.",
+      "No, mai. Le card NFC rendono facile lasciarne una ai tuoi clienti veri, e chiedono a tutti la stessa cosa, contenti o no.",
     proof: ["turkish-bar-torino"],
   },
   {
