@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import JsonLd from "@/components/seo/JsonLd";
-import { OK_HAND, RUN_HAND, TAP_HAND, THUMB_HAND } from "./art";
-import DemoForm from "./DemoForm";
-import { FattoMark, FattoOpening, Hand } from "./Logo";
+import { OK_HAND } from "./art";
+import PhonePreview from "./PhonePreview";
+import "./fatto.css";
+import DemoForm, { WhatsAppLink } from "./DemoForm";
+import { FattoMark, Hand } from "./Logo";
 import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
 import { fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
@@ -14,14 +16,6 @@ const fredoka = localFont({
   variable: "--font-fredoka",
   display: "swap",
 });
-
-/** The hand on each of the three steps: say yes, send a photo, done. */
-const STEP_HANDS = [
-  // Each arm runs off the card's edge it comes from: right, top, bottom.
-  { art: THUMB_HAND, viewBox: "40 10 280 260", className: "right-0 top-1/2 h-44 -translate-y-1/2" },
-  { art: RUN_HAND, viewBox: "-40 0 300 300", className: "top-0 left-1/2 h-48 -translate-x-1/2" },
-  { art: OK_HAND, viewBox: "40 20 310 440", className: "bottom-0 left-1/2 h-52 -translate-x-1/2" },
-];
 
 /** The logo on yellow, for link previews (1200 × 630). */
 const OG_IMAGE = "/images/fatto-og.jpg";
@@ -59,18 +53,26 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
   const serviceId = absoluteUrl(`${path}#service`);
   const places = AREAS.map((name) => ({ "@type": "Place" as const, name }));
 
-  /** Puts Sina's confirmed numbers into a sentence such as "{places} new places a month". */
-  const withLimits = (text: string) =>
-    text.replace(/\{(\w+)\}/g, (_, key: string) => String(fattoLimits?.[key as keyof typeof fattoLimits] ?? ""));
-  const limitLines = fattoLimits ? [copy.limits.demo, copy.limits.live, copy.limits.places].map(withLimits) : [];
-  const cta = (
-    <a href="#demo" className="fp-btn">
-      {copy.cta}
+  const it = copy.lang === "it";
+  const first = fattoPackages[0];
+  const euro = (amount: number) => fattoEuro(amount, copy.lang);
+  const preview = it
+    ? (fattoLimits ? `Entro ${fattoLimits.demoHours} ore ricevi una demo gratis da provare sul telefono.` : "Ti mostro gratis l’anteprima del tuo sito sul telefono.")
+    : (fattoLimits ? `Try your free website preview on your phone within ${fattoLimits.demoHours} hours.` : "You’ll get a free website preview to try on your phone.");
+  const [before, after] = copy.hero.lede.split("{preview}");
+  const prices = it ? "Prezzi" : "Pricing";
+  const exampleLink = it ? "Esempio" : "Example";
+  const how = it ? "Come funziona" : "How it works";
+  const cta = fattoWhatsApp ? (
+    <WhatsAppLink number={fattoWhatsApp} intro={copy.form.intro} label={copy.cta} />
+  ) : (
+    <a className="fp-btn fp-btn-ink ft-primary" href="#demo">
+      {copy.ctaShort} <span aria-hidden="true">→</span>
     </a>
   );
 
   return (
-    <div lang={copy.lang} className={`fatto fp ${fredoka.variable}`}>
+    <div id="top" lang={copy.lang} className={`fatto fp ${fredoka.variable}`}>
       <JsonLd
         nodes={[
           {
@@ -145,175 +147,127 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
       />
 
       <div className="fp-bar">
-        <div className="fp-wrap flex h-16 items-center justify-between gap-4">
-          <a href="#top" className="shrink-0">
-            <FattoMark className="h-10 w-auto" />
+        <nav className="fp-wrap ft-nav" aria-label="Fatto!">
+          <a href="#top"><FattoMark className="ft-logo" /></a>
+          <a className="ft-wide" href="#example">{exampleLink}</a>
+          <a className="ft-wide" href="#how">{how}</a>
+          <a href="#price">{prices}</a>
+          <a href={copy.other.path} hrefLang={copy.other.lang} lang={copy.other.lang} aria-label={copy.other.label} className="ft-lang">
+            {copy.other.lang.toUpperCase()}
           </a>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <a href={copy.other.path} hrefLang={copy.other.lang} lang={copy.other.lang} className="fp-link py-3 text-[0.95rem]" aria-label={copy.other.label}>
-              {copy.other.lang.toUpperCase()}
-            </a>
-            <a href="#demo" className="fp-btn fp-btn-ink !min-h-11 !px-5 !py-2 !text-base">
-              {copy.ctaShort}
-            </a>
-          </div>
-        </div>
+          <a href="#demo" className="fp-btn fp-btn-ink">{copy.ctaShort}</a>
+        </nav>
       </div>
 
-      <header>
-        <div className="fp-counter">
-          <FattoOpening className="mx-auto max-w-[min(46rem,68svh)]" />
-        </div>
-        <div className="fp-ink">
-          <div className="fp-wrap grid gap-6 pt-10 pb-14 md:pt-12 md:pb-20 lg:grid-cols-12 lg:items-start lg:gap-12">
-            <h1 className="fp-title text-[clamp(2.75rem,7vw,5.75rem)] lg:col-span-7">
-              {copy.hero.title[0]} <span className="block text-[#ffd100]">{copy.hero.title[1]}</span>
-            </h1>
-            <div className="lg:col-span-5">
-              <p className="max-w-[46ch] text-[1.15rem] leading-relaxed">{copy.hero.lede}</p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                {cta}
-                <p className="text-[1rem] text-[#d6d6d6]">{copy.ctaNote}</p>
-              </div>
-              {limitLines.length > 0 && (
-                <ul className="mt-6 grid gap-2.5 text-[1.05rem] leading-snug font-semibold">
-                  {limitLines.map((text) => (
-                    <li key={text} className="flex gap-3">
-                      <Check />
-                      {text}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+      <header className="fp-wrap ft-hero">
+        <div className="ft-pitch">
+          <p className="ft-kicker">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.7" />
+            </svg>
+            {it ? "Siti web e Google Maps · Torino" : "Websites & Google Maps · Torino"}
+          </p>
+          <h1 className="fp-title">
+            {(["photo", "maps"] as const).map((variant) => {
+              const lines = variant === "maps" ? copy.hero.mapsTitle : copy.hero.title;
+              return (
+                <span key={variant} className={"ft-" + variant}>
+                  {lines[0]}{" "}<span className="ft-stroke">{lines[1]}
+                    <svg aria-hidden="true" viewBox="0 0 390 20" preserveAspectRatio="none">
+                      <path d="M5 15Q147 -4 382 10Q262 7 125 17" stroke="#e63946" strokeWidth="7" strokeLinecap="round" fill="none" />
+                    </svg>
+                  </span>
+                </span>
+              );
+            })}
+          </h1>
+          <p className="ft-lede">{before}<strong>{preview}</strong>{after}</p>
+          <div className="ft-actions">
+            {cta}
+            {fattoWhatsApp && <a href="#demo" data-channel="mail" className="fp-link">{it ? "Via email" : "By email"}</a>}
           </div>
+          <p className="ft-from">
+            {it ? "Se scegli di pubblicarlo" : "If you go ahead"}<span aria-hidden="true"> · </span>
+            <a href="#price">{it ? "Da " : "From "}{euro(first.setup)} {it ? "una tantum" : "setup"} + {euro(first.monthly)}{it ? "/mese" : "/mo"}</a>
+          </p>
         </div>
+
+        {example?.url && (
+          <div className="ft-stage">
+            <div className="ft-dots" aria-hidden="true" />
+            <div className="ft-slip" aria-hidden="true">
+              <span>Turkish Bar</span><b>MENU</b>
+              <p>Caffè <i>1,20</i></p><p>Deca <i>1,40</i></p><p>Cappuccino <i>1,50</i></p>
+              <span>TORINO</span>
+            </div>
+            <svg className="ft-arrow" aria-hidden="true" viewBox="0 0 150 100" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 90Q22 10 69 22C92 28 75 58 60 51S73 9 138 22M120 4L141 23L117 39" />
+            </svg>
+            <svg className="ft-rays" aria-hidden="true" viewBox="0 0 80 82" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round">
+              <path d="M9 36 22 5M31 49 67 22M40 68 74 65" />
+            </svg>
+            <Hand art={OK_HAND} viewBox="35 0 335 480" className="ft-hand" />
+            <PhonePreview
+              url={example.url} label={copy.example.siteLink}
+              screens={[
+                { src: "/images/work/turkish-bar-mobile.webp", alt: it ? "Il sito del Turkish Bar sul telefono" : "Turkish Bar website on a phone", label: it ? "Sito" : "Website" },
+                { ...copy.example.phones[0], label: "Menu" },
+                { ...copy.example.phones[1], label: it ? "Recensioni" : "Reviews" },
+              ]}
+            />
+          </div>
+        )}
       </header>
 
-      <section aria-labelledby="how-heading" id="how" className="bg-white">
-        <div className="fp-wrap fp-pad">
-          <h2 id="how-heading" className="fp-title fp-h2">
-            {copy.steps.title}
-          </h2>
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
-            {copy.steps.items.map((s, i) => (
-              <li key={s.step} className="fp-card fp-step flex flex-col bg-[#ffd100]">
-                <div className="relative h-56">
-                  <Hand art={STEP_HANDS[i].art} viewBox={STEP_HANDS[i].viewBox} className={`absolute w-auto ${STEP_HANDS[i].className}`} />
-                </div>
-                <div className="flex-1 border-t-[5px] border-[#202020] bg-white p-6">
-                  <h3 className="fp-title text-[1.9rem]">{s.step}</h3>
-                  <p className="mt-2 text-[1.1rem] leading-relaxed">{s.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section aria-labelledby="lists-heading" id="lists" className="bg-[#ffd100]">
-        <div className="fp-wrap fp-pad">
-          <h2 id="lists-heading" className="fp-title fp-h2">
-            {copy.lists.title}
-          </h2>
-          <p className="mt-4 max-w-[46ch] text-[1.2rem] leading-relaxed">{copy.lists.lede}</p>
-          <div className="mt-12 grid items-start gap-6 lg:grid-cols-12">
-            <div className="fp-card -rotate-1 bg-white p-7 lg:col-span-4">
-              <h3 className="fp-title text-[2.2rem]">{copy.lists.you}</h3>
-              <ul className="mt-5 space-y-4 text-[1.1rem] leading-snug">
-                {copy.lists.youItems.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 rounded-md border-[3px] border-[#202020]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="fp-card fp-ink p-7 sm:p-9 lg:col-span-8">
-              <h3 className="fp-title text-[2.2rem] text-[#ffd100]">{copy.lists.me}</h3>
-              <ul className="mt-5 grid gap-x-8 gap-y-4 text-[1.1rem] leading-snug sm:grid-cols-2">
-                {copy.lists.meItems.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <Check />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {example && (
-        <section aria-labelledby="example-heading" id="example" className="bg-white">
-          <div className="fp-wrap fp-pad">
-            <h2 id="example-heading" className="fp-title fp-h2">
-              {copy.example.title}
-            </h2>
-            <p className="mt-4 max-w-[52ch] text-[1.2rem] leading-relaxed">{copy.example.lede}</p>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              <div className="rounded-[1.5rem] bg-[#ececec] p-7">
-                <h3 className="fp-title text-[1.6rem]">{copy.example.beforeLabel}</h3>
-                <ul className="mt-4 space-y-3 text-[1.1rem] leading-snug">
-                  {copy.example.before.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="fp-card bg-[#ffd100] p-7">
-                <h3 className="fp-title text-[1.6rem]">{copy.example.afterLabel}</h3>
-                <ul className="mt-4 space-y-3 text-[1.1rem] leading-snug font-medium">
-                  {copy.example.after.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+        <section id="example" aria-labelledby="example-heading" className="ft-case">
+          <div className="fp-wrap ft-grid fp-pad">
+            <div>
+              <p className="ft-kicker">{copy.example.eyebrow}</p>
+              <h2 className="fp-title fp-h2" id="example-heading">{copy.example.title}</h2>
+              <p>{copy.example.lede}</p>
+              <div className="ft-actions">
+                <a className="fp-link" href={example.url} target="_blank" rel="noopener noreferrer">{copy.example.siteLink}</a>
+                <a href={copy.example.casePath} className="fp-link">{copy.example.caseLink}</a>
               </div>
             </div>
-
-            <div className="mt-14 grid items-center gap-10 lg:grid-cols-12">
-              <figure className="lg:col-span-7">
-                <a href={example.url} target="_blank" rel="noopener" className="fp-card block overflow-hidden" aria-label={copy.example.siteLink.replace(" ↗", "")}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
-                  <img src={IMAGE} alt={copy.example.siteAlt} width={1600} height={1000} loading="lazy" className="block h-auto w-full" />
-                </a>
-              </figure>
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-5">
-                {copy.example.phones.map((s) => (
-                  <figure key={s.src}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
-                    <img src={s.src} alt={s.alt} width={780} height={1328} loading="lazy" className="fp-phone block h-auto w-full" />
-                    <figcaption className="mt-3 font-semibold">{s.step}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-
-            <dl className="mt-14 grid gap-x-10 gap-y-8 border-t-[5px] border-[#202020] pt-8 sm:grid-cols-2 lg:grid-cols-4">
-              {copy.example.results.map((r) => (
-                <div key={r.value} className="flex flex-col-reverse justify-end">
-                  <dt className="mt-1 text-[1rem] leading-snug">{r.label}</dt>
-                  <dd className="fp-title text-[2.6rem]">{r.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-10 flex flex-wrap gap-x-8 gap-y-2">
-              <a href={copy.example.casePath} className="fp-link py-2">
-                {copy.example.caseLink}
-              </a>
-              <a href={example.url} target="_blank" rel="noopener" className="fp-link py-2">
-                {copy.example.siteLink}
-              </a>
-            </p>
+            <a href={example.url} target="_blank" rel="noopener noreferrer" className="ft-browser" aria-label={copy.example.siteLink}>
+              <span aria-hidden="true"><i /><i /><i />turkishbartorino.it</span>
+              <img src={IMAGE} width="1600" height="1000" loading="lazy" alt={copy.example.siteAlt} />
+            </a>
           </div>
         </section>
       )}
+
+      <section id="how" className="ft-how" aria-labelledby="how-heading">
+        <div className="fp-wrap fp-pad">
+          <p className="ft-kicker">{how}</p>
+          <h2 id="how-heading" className="fp-title fp-h2">{copy.steps.title}</h2>
+          <ol>
+            {copy.steps.items.map((s, i) => (
+              <li key={s.step}>
+                <span className="fp-title" aria-hidden="true">{i + 1}</span>
+                <h3 className="fp-title">{s.step}</h3>
+                <p>{s.detail}</p>
+              </li>
+            ))}
+          </ol>
+          {fattoLimits && (
+            <p className="ft-time">
+              <strong>{it ? `Demo entro ${fattoLimits.demoHours} ore` : `Demo within ${fattoLimits.demoHours} hours`}</strong>
+              {it ? `Se confermi, il sito va online ${fattoLimits.liveDays} giorni dopo l’invio del menu o del listino.`
+                : `If you approve, your site goes live ${fattoLimits.liveDays} days after you send your menu or price list.`}
+            </p>
+          )}
+        </div>
+      </section>
 
       <section aria-labelledby="price-heading" id="price" className="fp-ink">
         <div className="fp-wrap fp-pad">
           <h2 id="price-heading" className="fp-title fp-h2">
             {copy.pricing.title}
           </h2>
-          <p className="mt-4 max-w-[46ch] text-[1.2rem] leading-relaxed">{copy.pricing.lede}</p>
+          <p className="mt-4 max-w-[66ch] text-[1.1rem] leading-relaxed">{copy.pricing.lede}</p>
           <ol className="mt-12 grid gap-6 lg:grid-cols-3">
             {copy.pricing.packages.map((p, i) => (
               <li key={p.name} className="fp-package">
@@ -348,82 +302,42 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
             ))}
           </ol>
           <p className="fp-title mt-10 max-w-[30ch] text-[1.7rem] leading-tight text-[#ffd100]">
-            <a href="#demo" className="underline decoration-2 underline-offset-[0.2em]">
+            <a data-package="" href="#demo" className="underline decoration-2 underline-offset-[0.2em]">
               {copy.pricing.help}
             </a>
           </p>
 
-          <div className="mt-16 grid items-start gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h3 className="fp-title text-[1.8rem]">{copy.offersTitle}</h3>
-              <div className="mt-4 divide-y divide-white/20 border-y border-white/20">
-                {copy.offers.map((o) => (
-                  <details key={o.name} className="fp-details">
-                    <summary className="flex min-h-16 items-center gap-4 py-3 text-[1.2rem] font-semibold">
-                      <Check />
-                      <span className="flex-1">{o.name}</span>
-                      <span aria-hidden="true" className="fp-plus">
-                        +
-                      </span>
-                    </summary>
-                    <div className="max-w-[60ch] pb-6 pl-10 text-[1.05rem] leading-relaxed text-[#e6e6e6]">
-                      <p>{o.what}</p>
-                      <p className="mt-3">
-                        <strong className="text-white">{copy.whyLabel}</strong> {o.why}
-                      </p>
-                    </div>
-                  </details>
-                ))}
-              </div>
+          <div className="ft-care" id="lists">
+            <div>
+              <h3 className="fp-title">{it ? "Cosa copre il canone?" : "What’s the monthly fee for?"}</h3>
+              <p>{copy.pricing.care}</p>
             </div>
-            <div className="lg:col-span-5">
-              <h3 className="fp-title text-[1.8rem]">{copy.pricing.demoTitle}</h3>
-              <p className="mt-3 text-[1.1rem] leading-relaxed">{copy.pricing.demoBody}</p>
-              <p className="mt-5 text-[1rem] leading-relaxed text-[#d6d6d6]">{copy.pricing.start}</p>
-              <p className="mt-3 text-[1rem] leading-relaxed text-[#d6d6d6]">{copy.pricing.extras}</p>
+            <div>
+              <h3 className="fp-title">{it ? "Ci sono altri costi?" : "What costs extra?"}</h3>
+              <p>{copy.pricing.extras}</p>
             </div>
           </div>
+          <p className="ft-terms">{copy.pricing.start} {it
+            ? "Per gli studi medici e dentistici concordiamo un sito informativo, senza promozioni o tessere fedeltà."
+            : "For medical and dental practices, we tailor an informational site without promotions or loyalty cards."}</p>
+          <details className="fp-details ft-more">
+            <summary>{copy.offersTitle}<span className="fp-plus" aria-hidden="true">+</span></summary>
+            {copy.offers.map((o) => <p key={o.name}><strong>{o.name}.</strong> {o.what}</p>)}
+          </details>
         </div>
       </section>
 
-      {fattoLimits && (
-        <section aria-labelledby="limits-heading" id="limits" className="bg-[#ffee32]">
-          <div className="fp-wrap fp-pad">
-            <h2 id="limits-heading" className="fp-title fp-h2">
-              {withLimits(copy.limits.title)}
-            </h2>
-            <p className="mt-4 max-w-[46ch] text-[1.2rem] leading-relaxed">{copy.limits.why}</p>
-            <ul className="mt-8 flex flex-wrap gap-3 text-[1.15rem] font-semibold">
-              {[copy.limits.demo, copy.limits.live].map((text) => (
-                <li key={text} className="rounded-full border-[4px] border-[#202020] bg-white px-5 py-2">
-                  {withLimits(text)}
-                </li>
-              ))}
-            </ul>
+      <section id="demo" aria-labelledby="demo-heading">
+        <div className="fp-wrap ft-grid fp-pad ft-demo">
+          <div>
+            <h2 className="fp-title fp-h2" id="demo-heading">{copy.form.title.join(" ")}</h2>
+            <p>{copy.form.lede}</p>
           </div>
-        </section>
-      )}
-
-      <section aria-labelledby="promises-heading" id="promises" className="bg-white">
-        <div className="fp-wrap fp-pad grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized asset */}
-            <img src="/images/portrait.jpg" alt={copy.about.alt} width={512} height={640} loading="lazy" className="fp-card block aspect-square h-auto w-full max-w-[20rem] object-cover object-[50%_35%]" />
-            <h2 className="fp-title mt-8 text-[2.2rem]">{copy.about.title}</h2>
-            <p className="mt-3 max-w-[40ch] text-[1.15rem] leading-relaxed">{copy.about.body}</p>
-          </div>
-          <div className="lg:col-span-7">
-            <h2 id="promises-heading" className="fp-title text-[2.2rem]">
-              {copy.promisesTitle}
-            </h2>
-            <ul className="mt-6 space-y-7">
-              {copy.promises.map((p) => (
-                <li key={p.title}>
-                  <h3 className="text-[1.3rem] font-semibold">{p.title}</h3>
-                  <p className="mt-1 max-w-[56ch] text-[1.1rem] leading-relaxed">{p.body}</p>
-                </li>
-              ))}
-            </ul>
+          <DemoForm copy={copy.form} email={personalInfo.email} whatsapp={fattoWhatsApp} />
+          <div className="ft-owner" id="promises">
+            <img src="/images/portrait.jpg" width="512" height="640" alt={copy.about.alt} loading="lazy" />
+            <p><strong>{copy.about.title}</strong> {copy.about.body}
+              {fattoLimits && <span id="limits"> {it ? `Seguo al massimo ${fattoLimits.places} nuovi clienti al mese.` : `I take on up to ${fattoLimits.places} new clients a month.`}</span>}</p>
           </div>
         </div>
       </section>
@@ -446,22 +360,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
               </details>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="demo-heading" id="demo" className="overflow-hidden bg-[#ffd100]">
-        <div className="fp-wrap fp-pad grid items-center gap-10 lg:grid-cols-12">
-          <div className="relative lg:col-span-6">
-            <h2 id="demo-heading" className="fp-title text-[clamp(3.25rem,9vw,7.5rem)]">
-              {copy.form.title[0]} <span className="block">{copy.form.title[1]}</span>
-            </h2>
-            <p className="mt-6 max-w-[42ch] text-[1.2rem] leading-relaxed">{copy.form.lede}</p>
-            {limitLines.length > 0 && <p className="mt-4 text-[1.2rem] font-semibold">{limitLines[2]}.</p>}
-          </div>
-          <div className="relative lg:col-span-6">
-            <Hand art={TAP_HAND} viewBox="0 -160 220 490" className="fp-tap absolute -top-64 right-8 hidden h-72 w-auto lg:block" />
-            <DemoForm copy={copy.form} packages={copy.pricing.packages.map((p) => p.name)} email={personalInfo.email} whatsapp={fattoWhatsApp} />
-          </div>
+          <div className="mt-8">{cta}</div>
         </div>
       </section>
 

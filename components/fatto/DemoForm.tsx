@@ -1,100 +1,129 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 
 export interface DemoFormCopy {
   subject: string;
   intro: string;
   venue: string;
-  city: string;
-  phone: string;
+  placeholder: string;
   optional: string;
   package: string;
-  packageUnsure: string;
+  clear: string;
   button: string;
   note: string;
   noteWhatsApp: string;
-  photo: string;
   fallback: string;
+  copy: string;
+  copied: string;
+  manual: string;
 }
 
-/**
- * The page's one ask. Nothing is stored or sent by the site: the button opens the visitor's own email
- * (or WhatsApp, once there is a business number) with the message already written.
- */
-export default function DemoForm({
-  copy,
-  packages,
-  email,
-  whatsapp,
-}: {
+function usePitchTag() {
+  const [tag, setTag] = useState("");
+  useEffect(() => {
+    const pitch = new URLSearchParams(location.search).get("pitch");
+    if (pitch === "photo" || pitch === "maps") setTag(pitch === "photo" ? " [Foto]" : " [Maps]");
+  }, []);
+  return tag;
+}
+
+function ChatIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="23" height="23">
+      <path d="M3.3 17.1A10 10 0 1 1 7 20.7L2 22z" strokeLinejoin="round" />
+      <path fill="currentColor" stroke="none" d="M8.2 6.5c.5 0 .7.1.9.6l1 2.3c.2.5.1.7-.2 1l-.8 1c.8 1.6 2 2.7 3.7 3.4l1-1.2c.2-.3.5-.3.9-.1l2.4 1.1c.3.2.4.3.4.6-.1 1.6-1.4 2.6-3 2.5-3.5-.5-7.5-4-8.3-7.4-.5-1.6.1-3.2 1.4-3.8Z" />
+    </svg>
+  );
+}
+
+export function WhatsAppLink({ number, intro, label }: { number: string; intro: string; label: string }) {
+  const tag = usePitchTag();
+  return (
+    <a className="fp-btn fp-btn-ink ft-primary" href={"https://wa.me/" + number + "?text=" + encodeURIComponent(intro + tag)}
+      data-contact="whatsapp" referrerPolicy="no-referrer" target="_blank" rel="noopener noreferrer">
+      <ChatIcon />{label}
+    </a>
+  );
+}
+
+/** Compose on the visitor's device. No form submission, storage or analytics containing their details. */
+export default function DemoForm({ copy, email, whatsapp }: {
   copy: DemoFormCopy;
-  /** Package names. A link with `data-package="<name>"` anywhere on the page picks one here. */
-  packages: string[];
   email: string;
   whatsapp: string;
 }) {
+  const [preferMail, setPreferMail] = useState(!whatsapp);
   const [chosen, setChosen] = useState("");
+  const [venue, setVenue] = useState("");
+  const [status, setStatus] = useState<"copied" | "manual" | "">("");
+  const tag = usePitchTag();
 
   useEffect(() => {
-    const pick = (e: MouseEvent) => {
-      const name = (e.target as Element | null)?.closest<HTMLElement>("[data-package]")?.dataset.package;
-      if (name) setChosen(name);
+    const value = new URLSearchParams(location.search).get("pitch");
+    if (value === "photo" || value === "maps") {
+      document.querySelector<HTMLElement>(".fp")?.setAttribute("data-pitch", value);
+      // Keep explicitly assigned outreach groups across language switches.
+      document.querySelectorAll<HTMLAnchorElement>(".fp a[hreflang]").forEach((a) => {
+        const url = new URL(a.href);
+        url.searchParams.set("pitch", value);
+        a.href = url.href;
+      });
+    }
+    const pick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('.fp a[href="#demo"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setPreferMail(!whatsapp || link.dataset.channel === "mail");
+      setChosen(link.dataset.package || "");
+      setStatus("");
     };
     document.addEventListener("click", pick);
     return () => document.removeEventListener("click", pick);
-  }, []);
+  }, [whatsapp]);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const line = (label: string, key: string) => {
-      const value = String(data.get(key) ?? "").trim();
-      return value ? `${label}: ${value}` : "";
-    };
-    const details = [line(copy.venue, "venue"), line(copy.city, "city"), line(copy.phone, "phone"), line(copy.package, "package")].filter(Boolean);
-    const text = [copy.intro, details.join("\n"), copy.photo].join("\n\n");
-    window.location.href = whatsapp
-      ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`
-      : `mailto:${email}?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(text)}`;
-  };
+  const subject = copy.subject + tag;
+  const message = [copy.intro, venue.trim(), chosen && copy.package + " “" + chosen + "”."].filter(Boolean).join("\n");
+  const mailto = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+  const gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) +
+    "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
+  const chat = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message + tag);
+
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(message + tag);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+    }
+  }
 
   return (
-    <form onSubmit={submit} className="fp-card bg-white p-6 text-[#202020] sm:p-8">
-      <div className="grid gap-4">
-        <label className="fp-field">
-          <span>{copy.venue}</span>
-          <input name="venue" required maxLength={80} autoComplete="organization" />
-        </label>
-        <label className="fp-field">
-          <span>{copy.city}</span>
-          <input name="city" required maxLength={60} autoComplete="address-level2" />
-        </label>
-        <label className="fp-field">
-          <span>
-            {copy.phone} <em>{copy.optional}</em>
-          </span>
-          <input name="phone" type="tel" maxLength={30} autoComplete="tel" />
-        </label>
-        <label className="fp-field">
-          <span>{copy.package}</span>
-          <select name="package" value={chosen || copy.packageUnsure} onChange={(e) => setChosen(e.target.value)}>
-            {[copy.packageUnsure, ...packages].map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        <button type="submit" className="fp-btn mt-2 w-full">
-          {copy.button}
-        </button>
+    <div className="ft-compose">
+      <label className="fp-field">
+        <span>{copy.venue} <em>({copy.optional})</em></span>
+        <input autoComplete="organization" maxLength={128} placeholder={copy.placeholder}
+          value={venue} onChange={(e) => { setVenue(e.target.value); setStatus(""); }} />
+      </label>
+      {chosen && (
+        <p className="ft-choice">{copy.package} <strong>{chosen}</strong>{" "}
+          <button type="button" className="fp-link" onClick={() => { setChosen(""); setStatus(""); }}>{copy.clear}</button>
+        </p>
+      )}
+      <a className="fp-btn fp-btn-ink ft-primary" data-contact={preferMail ? "mail" : "whatsapp"}
+        href={preferMail ? mailto : chat} target={preferMail ? undefined : "_blank"} rel="noopener noreferrer" referrerPolicy="no-referrer">
+        {preferMail ? copy.button : <><ChatIcon /> WhatsApp</>}
+      </a>
+      <div className="ft-options">
+        {whatsapp && (preferMail
+          ? <a className="fp-link" data-contact="whatsapp" href={chat} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          : <a className="fp-link" data-contact="mail" href={mailto}>{copy.button}</a>)}
+        <a className="fp-link" data-contact="gmail" href={gmail} target="_blank" rel="noopener noreferrer">Gmail</a>
+        <button type="button" className="fp-link ft-js" onClick={copyDraft}>{copy.copy}</button>
       </div>
-      <p className="mt-4 text-[0.95rem] leading-relaxed">{whatsapp ? copy.noteWhatsApp : copy.note}</p>
-      <p className="mt-2 text-[0.95rem] leading-relaxed">
-        {copy.fallback}{" "}
-        <a href={`mailto:${email}`} className="inline-block font-semibold break-words underline underline-offset-4">
-          {email}
-        </a>
-      </p>
-    </form>
+      <p className="ft-note">{preferMail ? copy.note : copy.noteWhatsApp}</p>
+      <div role="status" className="ft-note">{status && copy[status]}</div>
+      {status === "manual" && <textarea aria-label={copy.copy} readOnly rows={4} value={message + tag} onFocus={(e) => e.target.select()} />}
+      <p className="ft-address">{copy.fallback} <strong>{email}</strong></p>
+    </div>
   );
 }

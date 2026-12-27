@@ -1,0 +1,169 @@
+/* The Fatto! pages use the portfolio's fonts, but have their own navigation and palette. */
+html:has(.fp) { scroll-behavior: auto; scroll-padding-top: 5rem; }
+body:has(.fp)::after { display: none; }
+.fp { --sun: #ffd100; --coal: #202020; --cream: #fffcf3; color-scheme: light; line-height: 1.55; }
+.fp .fp-pad { padding-block: clamp(2.8rem, 6vw, 5.2rem); }
+.fp .fp-h2 { font-size: clamp(2.3rem, 4.6vw, 3.75rem); line-height: 1.03; }
+.fp .fp-bar { border-bottom: 2px solid var(--coal); }
+.ft-nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.7rem); min-height: 4.8rem; font-size: 1rem; font-weight: 650; }
+.ft-nav > a:first-child { margin-right: auto; }
+.ft-nav a:not(.fp-btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.ft-nav a:hover:not(.fp-btn) { text-decoration: underline 2px; text-underline-offset: .25em; }
+.ft-nav .ft-logo { width: 7.75rem; }
+.ft-nav .ft-lang { text-decoration: underline 2px; text-underline-offset: .2em; }
+.ft-nav .fp-btn { min-height: 2.85rem; padding: .65rem 1.35rem; font-size: 1.1rem; }
+.ft-hero { display: grid; grid-template-columns: 1.12fr 1fr; gap: 1rem; align-items: center; padding-block: clamp(2rem,4vw,3.8rem); }
+.ft-kicker { display: flex; align-items: center; gap: .45rem; font-weight: 750; font-size: .85rem; letter-spacing: .075em; text-transform: uppercase; margin-bottom: 1.2rem; }
+.ft-pitch h1 { font-size: clamp(3rem,7.27vw,5.94rem); line-height: .96; letter-spacing: -.033em; text-wrap: initial; }
+.fp[lang="en"] .ft-pitch h1 { font-size: clamp(2.8rem,5.95vw,4.87rem); }
+.ft-stroke { display: block; position: relative; width: fit-content; }
+.ft-stroke svg { position: absolute; bottom: -.18em; left: 1%; width: 97%; height: .21em; pointer-events: none; }
+.ft-maps { display: none; font-size: .77em; line-height: 1.02; text-wrap: balance; }
+.fp[data-pitch="maps"] .ft-maps { display: block; }
+.fp[data-pitch="maps"] .ft-photo { display: none; }
+.ft-lede { font-size: clamp(1.075rem,1.58vw,1.24rem); max-width: 44ch; margin-top: 2.2rem; }
+.ft-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.65rem; margin-top: 1.7rem; font-size: 1rem; }
+.ft-actions .fp-link { display: inline-flex; min-height: 44px; align-items: center; }
+.ft-actions .fp-link:hover { text-decoration-thickness: 3px; }
+.fp .ft-primary { gap: 1rem; font-size: 1.35rem; padding-inline: 1.65rem; }
+.ft-primary span { font-family: var(--font-sans); font-size: 1.4rem; transition: transform .2s; }
+.ft-primary:hover span { transform: translateX(4px); }
+.ft-from { font-size: .94rem; margin-top: 1.15rem; }
+.ft-from a { font-weight: 690; }
+.ft-from a:hover { text-decoration: underline; }
+
+/* An illustrated paper menu behind the actual client screens. */
+.ft-stage { width: 100%; max-width: 32rem; aspect-ratio: 1 / 1.09; position: relative; margin-inline: auto; isolation: isolate; container-type: inline-size; }
+.ft-dots { position: absolute; inset: 9% 5% 14% 6%; border-radius: 50%; background: radial-gradient(circle, #20202065 1.1px, transparent 1.3px) 0 0/1.6cqw 1.6cqw; }
+.ft-slip { position: absolute; top: 24%; left: 1%; width: 36.5%; padding: 5.5% 3.6% 6%; font: 600 2.38cqw/1.8 var(--font-mono-code), monospace; background: var(--cream); transform: rotate(-13deg); text-align: center; box-shadow: .9cqw 1.1cqw 0 var(--coal); border: .65cqw solid var(--coal); border-radius: 1.1cqw; }
+.ft-slip::before { content: ""; position: absolute; top: -4%; left: 24%; width: 50%; height: 9%; background: #e63946; transform: rotate(4deg); }
+.ft-slip span { display: block; text-transform: uppercase; font-size: 2.8cqw; letter-spacing: .04em; }
+.ft-slip b { display: block; font-size: 4.3cqw; font-weight: 800; border-block: .34cqw dashed; margin: 1.6cqw 0; line-height: 1.35; }
+.ft-slip span:last-child { border-top: .34cqw dashed; padding-top: 1.3cqw; margin-top: 1.4cqw; letter-spacing: .25em; }
+.ft-slip p { display: flex; justify-content: space-between; }
+.ft-slip i { font-style: normal; }
+.ft-arrow { width: 24%; position: absolute; left: 17%; top: 5%; transform: rotate(-2deg); }
+.ft-rays { position: absolute; top: 5%; right: 0; width: 13%; }
+.ft-hand { position: absolute; width: 28%; bottom: 13%; right: 1.5%; transform: rotate(20deg); z-index: 3; pointer-events: none; }
+.ft-phone { transform: rotate(6deg); background: #191918; position: absolute; top: 2%; left: 38%; width: 44%; border: .85cqw solid var(--coal); padding: 2.5% 1.25% 1.6%; border-radius: 6.4cqw; box-shadow: inset 0 0 0 .4cqw #676862, 1.4cqw 1.5cqw 0 #202020; transition: transform .28s; }
+.ft-phone:hover { transform: rotate(2deg) translateY(-1.5%); }
+.ft-phone::before { content: ""; position: absolute; width: 19%; height: 1%; border-radius: 2cqw; top: 1.45%; left: 40%; background: #4a4b4d; }
+.ft-screen { display: block; position: relative; aspect-ratio: 390/800; overflow: hidden; border-radius: 4.45cqw; }
+.ft-screen img { position: absolute; inset: 0; display: block; width: 100%; height: auto; opacity: 0; transition: opacity .25s; }
+.ft-screen img.active { opacity: 1; }
+.ft-screen:has(img:nth-child(2).active) { background: white; }
+.ft-switch { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; border-radius: 5rem; display: flex; gap: .2rem; padding: .22rem; border: 2.5px solid var(--coal); background: var(--cream); box-shadow: 3px 3px 0 var(--coal); }
+.ft-switch button { font-size: .93rem; font-weight: 670; border-radius: 2rem; min-height: 44px; padding: .35rem 1.14rem; cursor: pointer; }
+.ft-switch button[aria-pressed="true"] { background: var(--coal); color: white; }
+.ft-switch button[aria-pressed="false"]:hover { background: #ffed99; }
+.js-off .ft-js, .js-off .ft-compose label { display: none; }
+.ft-grid { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: clamp(2rem,6vw,6rem); }
+.ft-grid h2 + p { font-size: 1.13rem; margin-top: 1.15rem; }
+.ft-case { background: var(--cream); border-block: 3px solid var(--coal); }
+.ft-case .ft-kicker::before { content: ""; width: .9rem; height: .9rem; border-radius: 50%; background: #e63946; border: 2px solid var(--coal); }
+.ft-browser { display: block; overflow: hidden; border: 3px solid; border-radius: 1.25rem; box-shadow: 6px 6px 0; background: white; }
+.ft-browser span { display: flex; align-items: center; gap: .3rem; padding: .6rem 1rem; font: 600 .78rem var(--font-mono-code), monospace; }
+.ft-browser i { width: .7rem; height: .7rem; border-radius: 50%; border: 1.5px solid; background: var(--sun); }
+.ft-browser i:first-child { background: #e63946; }
+.ft-browser i:last-child { margin-right: .9rem; background: white; }
+.ft-how { background: white; }
+.ft-how ol { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.4rem; margin-block: 2.2rem; }
+.ft-how li span { width: 3rem; height: 3rem; display: grid; place-items: center; background: var(--sun); border: 2.5px solid; border-radius: 50%; font-size: 1.7rem; }
+.ft-how h3, .ft-care h3 { font-size: 1.65rem; margin: 1rem 0 .65rem; }
+.ft-time { border-top: 2px solid; padding-top: 1.35rem; }
+.ft-time strong { margin-right: 1rem; }
+.fp .fp-package { padding: clamp(1rem, 1.8vw, 1.5rem); background: var(--cream); }
+.fp .fp-package:first-child { background: var(--sun); }
+.fp .fp-package-list { padding: 1.3rem 0 0; margin-top: 1rem; border-top: 2px solid; border-radius: 0; background: transparent; font-size: 1rem; }
+.fp-package:first-child svg circle { fill: white; }
+.fp .fp-package .fp-btn { min-height: 3.25rem; font-size: 1.18rem; padding: .85rem; }
+.ft-care { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-block: 2rem 1.6rem; }
+.ft-terms { color: #e8e8e8; font-size: .98rem; }
+.ft-more { margin-top: 1.5rem; border-block: 1px solid #ffffff60; }
+.ft-more summary { padding-block: 1rem; display: flex; justify-content: space-between; font-weight: 700; }
+.ft-more p { margin-bottom: 1rem; max-width: 74ch; }
+.ft-owner { display: flex; gap: 1rem; align-items: center; margin-top: 1.75rem; font-size: .98rem; }
+.ft-owner img { width: 5.4rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 32%; border-radius: 50%; border: 3px solid; }
+.ft-compose { padding: clamp(1.15rem, 3vw, 2.25rem); background: white; border-radius: 1.6rem; box-shadow: 6px 6px 0; border: 3px solid; min-width: 0; }
+.ft-compose label, .ft-compose input { min-width: 0; }
+.ft-compose .fp-field { font-size: 1rem; }
+.ft-compose input { border-width: 2px; font-size: 1rem; min-height: 3.25rem; }
+.ft-compose input::placeholder { color: #666; }
+.ft-compose .ft-primary { width: 100%; margin-top: 1rem; min-height: 3.4rem; }
+.ft-choice { margin-top: .85rem; font-size: .97rem; }
+.ft-choice button { margin-left: .4rem; }
+.ft-note, .ft-address { font-size: .95rem; line-height: 1.4; margin-top: .75rem; }
+.ft-note:empty { display: none; }
+.ft-options { display: flex; flex-wrap: wrap; gap: 0 1.35rem; align-items: center; margin-top: .6rem; font-size: 1rem; }
+.ft-options button, .ft-choice button, .ft-options a { cursor: pointer; padding-block: .65rem; }
+.ft-compose textarea { width: 100%; border: 1px solid; padding: .6rem; margin-top: .75rem; }
+.ft-address { border-top: 1px solid #ccc; padding-top: 1rem; overflow-wrap: anywhere; }
+.ft-address strong { user-select: all; }
+@media (max-width: 1023px) {
+  .ft-switch button { font-size: .88rem; padding-inline: .9rem; }
+  .ft-hero { gap: .75rem; }
+  .ft-stage { aspect-ratio: 1/1.17; }
+  .ft-actions { gap: .6rem 1.2rem; }
+  .fp .ft-primary { font-size: 1.2rem; gap: .6rem; padding-inline: 1.25rem; }
+  .fp .fp-package-list ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fp .fp-package-list li { margin: 0; }
+}
+@media (max-width: 799px) {
+  .ft-nav { min-height: 4rem; gap: 1.1rem; font-size: .94rem; }
+  .ft-nav .ft-logo { width: 5.6rem; }
+  .ft-nav .fp-btn { font-size: 1rem; padding: .55rem 1rem; min-height: 2.65rem; }
+  .ft-nav a.ft-wide:not(.fp-btn) { display: none; }
+  .ft-grid, .ft-hero, .ft-care, .ft-how ol { grid-template-columns: minmax(0,1fr); gap: 1.7rem; }
+  .ft-hero { padding-block: 2rem 2.4rem; }
+  .ft-pitch h1 { font-size: clamp(2.8rem,14vw,5rem); }
+  .fp[lang="en"] .ft-pitch h1 { font-size: clamp(2.35rem,11.8vw,4.3rem); }
+  .ft-lede { margin-top: 1.55rem; font-size: 1.06rem; max-width: 53ch; }
+  .ft-kicker { font-size: .76rem; margin-bottom: .95rem; }
+  .ft-actions { margin-top: 1.25rem; font-size: .95rem; }
+  .ft-pitch .ft-primary { min-height: 3.35rem; }
+  .ft-from { text-align: left; margin-top: .7rem; font-size: .88rem; }
+  .ft-from a { display: block; }
+  .ft-stage { max-width: 25rem; aspect-ratio: 1/1.19; }
+  .ft-grid h2 + p { font-size: 1.05rem; }
+  .ft-how li { display: grid; grid-template-columns: 2.55rem 1fr; align-items: center; gap: .65rem 1rem; }
+  .ft-how li span { width: 2.55rem; height: 2.55rem; font-size: 1.4rem; }
+  .ft-how h3 { margin: 0; font-size: 1.5rem; }
+  .ft-how li p { grid-column: 1/-1; }
+  .ft-time strong { display: block; margin-bottom: .35rem; }
+  .ft-care { gap: .65rem; }
+  .ft-owner { align-items: start; }
+  .ft-owner img { width: 4.3rem; }
+}
+@media (max-width: 540px) {
+  .fp .fp-package-list ul { grid-template-columns: minmax(0,1fr); }
+  .ft-compose .ft-primary { padding-inline: .8rem; }
+}
+@media (max-width: 370px) {
+  .ft-nav { gap: .75rem; font-size: .84rem; }
+  .ft-nav .ft-logo { width: 4.75rem; }
+  .ft-nav .fp-btn { padding-inline: .8rem; font-size: .92rem; }
+  .ft-switch button { padding-inline: .72rem; }
+  .ft-stage { aspect-ratio: 1/1.23; }
+  .ft-kicker { letter-spacing: .04em; }
+}
+.ft-demo { row-gap: 1.6rem; }
+.ft-demo .ft-owner { margin-top: 0; align-self: start; }
+.ft-demo > :first-child { align-self: end; }
+.ft-primary svg { flex: 0 0 auto; }
+.fp .ft-primary { gap: .65rem; }
+.ft-compose .ft-note { margin-top: .3rem; }
+.ft-options { gap: 0 1.1rem; font-size: .96rem; }
+@media (min-width: 800px) {
+  .ft-compose { grid-row: span 2; grid-column: 2; }
+}
+@media (max-width: 799px) {
+  .ft-from span { display: none; }
+  .ft-pitch .ft-actions { gap: .3rem 1.15rem; justify-content: center; }
+  .ft-pitch .ft-primary { font-size: 1.1rem; padding-inline: 1rem; width: auto; flex: 1 0 auto; }
+}
+@media (max-width: 370px) {
+  .ft-pitch .ft-actions { gap: .2rem .7rem; }
+  .ft-pitch .ft-primary { font-size: .99rem; gap: .4rem; padding-inline: .65rem; }
+  .ft-pitch .ft-actions .fp-link { font-size: .87rem; }
+  .ft-pitch .ft-primary svg { width: 19px; }
+}

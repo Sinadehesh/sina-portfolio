@@ -29,6 +29,8 @@ import Lenis from "lenis";
 export default function Motion() {
   useEffect(() => {
     document.body.classList.remove("js-off");
+    // Keep demo and pricing jumps immediate on the Fatto! landing pages.
+    if (document.querySelector(".fp")) return;
     const html = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
