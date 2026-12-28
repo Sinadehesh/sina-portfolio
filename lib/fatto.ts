@@ -27,8 +27,7 @@ export interface FattoCopy {
   /** The one button of the page, everywhere it appears. */
   cta: string;
   ctaShort: string;
-  hero: { title: [string, string]; mapsTitle: [string, string]; lede: string };
-  steps: { title: string; items: { step: string; detail: string }[] };
+  hero: { title: [string, string]; mapsTitle: [string, string]; photoTitle: [string, string]; lede: string };
   about: { title: string; body: string; alt: string };
   footer: { by: string; caseStudy: string };
   offersTitle: string;
@@ -53,7 +52,6 @@ export interface FattoCopy {
     eyebrow: string;
     title: string;
     lede: string;
-    siteAlt: string;
     phones: { src: string; alt: string }[];
     caseLink: string;
     casePath: string;
@@ -111,28 +109,20 @@ export const fatto: FattoCopy = {
   path: fattoPaths.en,
   other: { lang: "it", path: fattoPaths.it, label: "Leggi in italiano" },
   title: "Fatto! Local marketing for bars, gyms, dentists and shops in Torino",
-  description:
-    "Fatto! by Sina Dehesh helps bars, restaurants, gyms, dentists and shops in Torino get found on Google Maps, show their menu or services online and get more real reviews. Three packages, from €300 to install and €50 a month. Free demo first.",
+  description: "Local marketing in Torino. I manage your Google Maps listing, make it easy to leave real reviews and offer digital loyalty cards and daily social posts. Try a free demo.",
   tagline: "Local marketing for bars, restaurants, gyms, dentists and shops",
-  lede: "I help bars, restaurants, gyms, dentists and shops get found on Google Maps, show their menu or services online and get more reviews from real customers. You don't need to know anything about computers: if you can send a WhatsApp message, we can work together.",
+  lede: "I help local businesses get found on Google Maps and collect honest customer reviews. I also offer phone-based loyalty cards and daily posts on Instagram, TikTok and Facebook.",
   cta: "Demo on WhatsApp",
   ctaShort: "Free demo",
   hero: {
-    title: ["Your website,", "from one photo."],
-    mapsTitle: ["They found you on Google.", "What’s next?"],
-    lede: "Send me a photo of your menu, price list or timetable. {preview} Once you approve, people who find you on Google Maps can see prices, hours and directions.",
-  },
-  steps: {
-    title: "From your phone to theirs.",
-    items: [
-      { step: "Send a photo", detail: "Tell me your business name and town. A phone photo of your menu, services or opening hours is enough. You can send it later." },
-      { step: "Try the free demo", detail: "Open the preview on your phone. Check the prices and see how a customer can call or get directions. You decide whether to go ahead." },
-      { step: "I take it live", detail: "Once you approve, I publish in Italian and English, update Google Maps and set up your review card. You keep the website and listing." },
-    ],
+    title: ["Get found.", "Bring them back."],
+    photoTitle: ["Send a photo.", "I’ll take it from there."],
+    mapsTitle: ["They found you on Maps.", "Will they come in?"],
+    lede: "I manage your Google Maps listing and make it easy for customers to leave reviews. Want them to come back? I can also run your loyalty card and social media.",
   },
   about: {
     title: "Hi, I’m Sina.",
-    body: "I build your site and answer your messages myself. We can work in English, Italian, Persian or German.",
+    body: "I look after your local marketing and answer your messages myself. We can work in English, Italian, Persian or German.",
     alt: "Sina Dehesh, founder of Fatto!",
   },
   footer: { by: "Fatto! is by Sina Dehesh", caseStudy: "The Turkish Bar story" },
@@ -172,23 +162,23 @@ export const fatto: FattoCopy = {
   pricing: {
     eyebrow: "Packages",
     title: "What does it cost?",
-    lede: "Start with the website and Google Maps. Add a loyalty card or daily posts only if you need them. You can try the demo before choosing.",
+    lede: "Every plan includes Google Maps, a review card and a bilingual website. Add a loyalty card for repeat visits or daily posts to stay in touch. Decide after your free demo.",
     setup: "one-time setup",
     monthly: "a month",
     packages: [
       {
         name: "Get found",
-        chooseIf: "For customers looking up your prices, hours and directions.",
+        chooseIf: "Help people find you, plan a visit and leave a review.",
         items: [
-          { name: "Website", detail: "In Italian and English, with prices, services or menu and allergens" },
-          { name: "WhatsApp updates", detail: "Write “cappuccino 1.60” and the price changes on your website" },
           { name: "Google Maps", detail: "Your listing corrected, complete and looked after" },
           { name: "1 NFC card", detail: "Guests tap it to leave a review or open the menu" },
+          { name: "Website", detail: "In Italian and English, with prices, services or menu and allergens" },
+          { name: "WhatsApp updates", detail: "Write “cappuccino 1.60” and the price changes on your website" },
         ],
       },
       {
         name: "Bring them back",
-        chooseIf: "For rewarding customers who come back regularly.",
+        chooseIf: "Give first-time customers a reason to return.",
         plus: "Everything in “Get found”, plus:",
         items: [
           { name: "Loyalty card", detail: "Your regulars collect points and rewards" },
@@ -208,15 +198,15 @@ export const fatto: FattoCopy = {
     ],
     choose: "Request a free demo",
     help: "Need help choosing? Ask me for a free demo.",
-    care: "The monthly fee covers updates to prices and hours, care of your Google listing and site checks. I draft replies to reviews for you to approve.",
-    start: "Your website goes live first. We agree on start dates for loyalty cards and social posts separately.",
+    care: "I manage your Google profile, draft replies for you to approve, update your hours and prices, and check that your site works.",
+    start: "We agree on the start dates for loyalty cards and social posts together.",
     extras: "Your web address is extra (about €10 to €20 a year). Extra review cards and paid ads are separate. I confirm prices with you first.",
   },
   form: {
     title: ["Let’s try it", "with your business."],
-    lede: "Tell me the name of your business and where it is. I’ll prepare a free demo. You decide whether to publish the site.",
-    subject: "Fatto! | Free website demo",
-    intro: "Hi Sina, I’d like a free website demo.",
+    lede: "Tell me the name of your business, your town and what you want to improve. Send a photo of your menu, prices or timetable. Try the free demo on your phone before you decide.",
+    subject: "Fatto! | Local marketing demo",
+    intro: "Hi Sina, I’d like a free Fatto! demo for my business.",
     venue: "Business name and town",
     placeholder: "e.g. Turkish Bar, Torino",
     optional: "optional",
@@ -233,9 +223,7 @@ export const fatto: FattoCopy = {
   example: {
     eyebrow: "A real example",
     title: "Turkish Bar, Torino",
-    lede: "This kiosk in Parco Braccini had the wrong name on Google Maps and no online menu. I fixed the listing and built a bilingual website. At the table, one tap opens the menu or the option to leave a review.",
-    siteAlt:
-      "The Turkish Bar website on a computer: “il bar all'aperto sotto gli alberi di Torino”, the buttons “Guarda menu e prezzi” and “Come arrivare”, a live “Aperto ora” badge and a photo of the kiosk",
+    lede: "The kiosk in Parco Braccini was listed under the wrong name on Google Maps. I corrected the listing and linked the menu in Italian and English. At the table, guests can tap a card to check prices or leave an honest review.",
     phones: [
       { src: MENU_SHOT, alt: "Turkish Bar’s menu with prices, allergens and adjustable text size" },
       { src: REVIEW_SHOT, alt: "Turkish Bar’s table card opens a choice between leaving a review and reading the menu" },
@@ -260,28 +248,20 @@ export const fattoIt: FattoCopy = {
   path: fattoPaths.it,
   other: { lang: "en", path: fattoPaths.en, label: "Read in English" },
   title: "Fatto! Marketing locale per bar, palestre, dentisti e negozi a Torino",
-  description:
-    "Fatto! di Sina Dehesh aiuta bar, ristoranti, palestre, dentisti e negozi di Torino a farsi trovare su Google Maps, a mostrare menu o servizi online e a ricevere più recensioni vere. Tre pacchetti, da €300 per iniziare e €50 al mese. Prima una demo gratuita.",
+  description: "Marketing locale a Torino. Curo la tua scheda Google Maps e semplifico le recensioni. Puoi aggiungere la tessera fedeltà digitale e i post quotidiani sui social. Demo gratuita.",
   tagline: "Marketing locale per bar, ristoranti, palestre, dentisti e negozi",
-  lede: "Aiuto bar, ristoranti, palestre, dentisti e negozi a farsi trovare su Google Maps, a mostrare menu o servizi online e a ricevere più recensioni da clienti veri. Non serve sapere niente di computer: se sai mandare un messaggio su WhatsApp, possiamo lavorare insieme.",
+  lede: "Aiuto le attività locali a farsi trovare su Google Maps e a raccogliere recensioni autentiche. Posso seguire anche la tessera fedeltà sul telefono e i post quotidiani su Instagram, TikTok e Facebook.",
   cta: "Demo su WhatsApp",
   ctaShort: "Demo gratis",
   hero: {
-    title: ["Il tuo sito,", "da una foto."],
-    mapsTitle: ["Ti cercano su Google.", "Cosa trovano?"],
-    lede: "Mandami una foto del menu, del listino o degli orari. {preview} Se confermi, chi ti cerca su Google Maps potrà vedere prezzi, orari e indicazioni.",
-  },
-  steps: {
-    title: "Dal tuo telefono al loro.",
-    items: [
-      { step: "Mandami una foto", detail: "Scrivimi il nome della tua attività e la città. Basta una foto del menu, dei servizi o degli orari. Se non ce l’hai a portata di mano, mandala dopo." },
-      { step: "Prova la demo gratis", detail: "Apri l’anteprima sul telefono. Controlla i prezzi e prova a chiamare o a cercare la strada come farebbe un cliente. Decidi tu se partire." },
-      { step: "Lo metto online", detail: "Con il tuo sì, pubblico il sito in italiano e inglese, aggiorno Google Maps e preparo la card per le recensioni. Il sito e la scheda restano tuoi." },
-    ],
+    title: ["Fatti trovare.", "Falli tornare."],
+    photoTitle: ["Mandami una foto.", "Al resto penso io."],
+    mapsTitle: ["Ti trovano su Maps.", "Poi entrano?"],
+    lede: "Curo la tua scheda Google Maps e rendo facile lasciare una recensione. Vuoi far tornare i clienti? Posso gestire anche la tessera fedeltà e i tuoi social.",
   },
   about: {
     title: "Ciao, sono Sina.",
-    body: "Creo io il tuo sito e rispondo di persona ai tuoi messaggi. Parlo italiano, inglese, persiano e tedesco.",
+    body: "Seguo il marketing della tua attività e rispondo di persona ai tuoi messaggi. Parlo italiano, inglese, persiano e tedesco.",
     alt: "Sina Dehesh, fondatore di Fatto!",
   },
   footer: { by: "Fatto! è di Sina Dehesh", caseStudy: "La storia del Turkish Bar" },
@@ -321,23 +301,23 @@ export const fattoIt: FattoCopy = {
   pricing: {
     eyebrow: "Pacchetti",
     title: "Quanto costa?",
-    lede: "Parti dal sito e da Google Maps. Aggiungi la tessera o i post quotidiani solo se ti servono. Puoi provare la demo prima di scegliere.",
+    lede: "Ogni pacchetto include Google Maps, una card per le recensioni e un sito bilingue. Puoi aggiungere la tessera fedeltà e i post quotidiani. Scegli dopo la demo gratuita.",
     setup: "una tantum",
     monthly: "al mese",
     packages: [
       {
         name: "Ti trovano",
-        chooseIf: "Per chi cerca prezzi, orari e indicazioni per raggiungerti.",
+        chooseIf: "Per farti trovare in zona e raccogliere recensioni vere.",
         items: [
-          { name: "Sito web", detail: "In italiano e in inglese, con prezzi, servizi o menu e allergeni" },
-          { name: "Aggiornamenti via WhatsApp", detail: "Scrivi “cappuccino 1,60” e il prezzo cambia sul sito" },
           { name: "Google Maps", detail: "La tua scheda corretta, completa e seguita" },
           { name: "1 card NFC", detail: "Il cliente la tocca con il telefono e lascia una recensione o apre il menu" },
+          { name: "Sito web", detail: "In italiano e in inglese, con prezzi, servizi o menu e allergeni" },
+          { name: "Aggiornamenti via WhatsApp", detail: "Scrivi “cappuccino 1,60” e il prezzo cambia sul sito" },
         ],
       },
       {
         name: "Tornano",
-        chooseIf: "Per premiare i clienti che tornano spesso.",
+        chooseIf: "Per dare a chi viene la prima volta un motivo per tornare.",
         plus: "Tutto quello che c'è in “Ti trovano”, più:",
         items: [
           { name: "Tessera fedeltà", detail: "I clienti abituali raccolgono punti e premi" },
@@ -357,15 +337,15 @@ export const fattoIt: FattoCopy = {
     ],
     choose: "Chiedi la demo gratis",
     help: "Non sai quale scegliere? Chiedimi una demo gratis.",
-    care: "Il canone include le modifiche a prezzi e orari, la gestione della scheda Google e i controlli del sito. Per le recensioni preparo le risposte e tu le approvi.",
-    start: "Prima va online il sito. Concordiamo insieme quando far partire la tessera e i post.",
+    care: "Seguo la scheda Google, preparo le risposte alle recensioni per la tua approvazione, aggiorno prezzi e orari e controllo che il sito funzioni.",
+    start: "Concordiamo insieme quando far partire la tessera e i post.",
     extras: "L’indirizzo del sito costa a parte (circa 10–20 € all’anno). Sono escluse le card aggiuntive e le inserzioni a pagamento. Ti confermo i costi prima di procedere.",
   },
   form: {
     title: ["Proviamo con", "la tua attività."],
-    lede: "Dimmi come si chiama la tua attività e dove si trova. Ti preparo una demo gratis. Decidi tu se pubblicare il sito.",
-    subject: "Fatto! | Demo gratuita del sito",
-    intro: "Ciao Sina, mi piacerebbe vedere una demo gratuita del sito per la mia attività.",
+    lede: "Scrivimi il nome della tua attività, la città e cosa vuoi migliorare. Basta una foto del menu, del listino o degli orari. Provi la demo gratis sul telefono e poi decidi.",
+    subject: "Fatto! | Demo di marketing locale",
+    intro: "Ciao Sina, vorrei una demo gratuita di Fatto! per la mia attività.",
     venue: "Nome dell’attività e città",
     placeholder: "Es. Turkish Bar, Torino",
     optional: "facoltativo",
@@ -382,9 +362,7 @@ export const fattoIt: FattoCopy = {
   example: {
     eyebrow: "Un esempio vero",
     title: "Turkish Bar, Torino",
-    lede: "Il chiosco del Parco Braccini aveva il nome sbagliato su Google Maps e nessun menu online. Ho corretto la scheda e creato un sito bilingue. Ora, al tavolo, basta avvicinare il telefono alla card per scegliere tra menu e recensione.",
-    siteAlt:
-      "Il sito del Turkish Bar su un computer: “il bar all'aperto sotto gli alberi di Torino”, i pulsanti “Guarda menu e prezzi” e “Come arrivare”, l'indicazione “Aperto ora” e una foto del chiosco",
+    lede: "Su Google Maps il chiosco del Parco Braccini aveva il nome sbagliato. Ho corretto la scheda e collegato il menu in italiano e inglese. Al tavolo, basta avvicinare il telefono alla card per leggere i prezzi o lasciare una recensione.",
     phones: [
       { src: MENU_SHOT, alt: "Il menu del Turkish Bar con prezzi, allergeni e dimensione del testo regolabile" },
       { src: REVIEW_SHOT, alt: "La pagina del Turkish Bar per lasciare una recensione o aprire il menu" },

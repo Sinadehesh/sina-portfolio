@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import JsonLd from "@/components/seo/JsonLd";
-import { OK_HAND } from "./art";
+import { OK_HAND, RUN_HAND, THUMB_HAND, TAP_HAND } from "./art";
+import CustomerTrial from "./CustomerTrial";
 import PhonePreview from "./PhonePreview";
 import "./fatto.css";
 import DemoForm, { WhatsAppLink } from "./DemoForm";
-import { FattoMark, Hand } from "./Logo";
+import { FattoMark, FattoOpening, Hand } from "./Logo";
 import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
 import { fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
@@ -19,7 +20,12 @@ const fredoka = localFont({
 
 /** The logo on yellow, for link previews (1200 × 630). */
 const OG_IMAGE = "/images/fatto-og.jpg";
-const IMAGE = "/images/work/turkish-bar-torino.webp";
+const HANDS = [
+  { art: RUN_HAND, viewBox: "-40 0 300 300" },
+  { art: TAP_HAND, viewBox: "0 -12 220 285" },
+  { art: OK_HAND, viewBox: "35 0 335 480" },
+  { art: THUMB_HAND, viewBox: "40 10 280 260" },
+];
 const AREAS = ["Torino", "Milano", "Italy"];
 /** One organization for both languages, defined at the English URL. */
 const ORG_ID = absoluteUrl(`${fattoPaths.en}#organization`);
@@ -57,12 +63,11 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
   const first = fattoPackages[0];
   const euro = (amount: number) => fattoEuro(amount, copy.lang);
   const preview = it
-    ? (fattoLimits ? `Entro ${fattoLimits.demoHours} ore ricevi una demo gratis da provare sul telefono.` : "Ti mostro gratis l’anteprima del tuo sito sul telefono.")
-    : (fattoLimits ? `Try your free website preview on your phone within ${fattoLimits.demoHours} hours.` : "You’ll get a free website preview to try on your phone.");
-  const [before, after] = copy.hero.lede.split("{preview}");
+    ? (fattoLimits ? `Mandami il menu o gli orari. Ti preparo una demo gratis entro ${fattoLimits.demoHours} ore.` : "Demo gratis. Poi decidi tu.")
+    : (fattoLimits ? `Send your menu or opening hours. Try your own free demo within ${fattoLimits.demoHours} hours.` : "Try a free demo before you decide.");
   const prices = it ? "Prezzi" : "Pricing";
   const exampleLink = it ? "Esempio" : "Example";
-  const how = it ? "Come funziona" : "How it works";
+  const how = it ? "Prova Fatto!" : "Try Fatto!";
   const cta = fattoWhatsApp ? (
     <WhatsAppLink number={fattoWhatsApp} intro={copy.form.intro} label={copy.cta} />
   ) : (
@@ -149,8 +154,8 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
       <div className="fp-bar">
         <nav className="fp-wrap ft-nav" aria-label="Fatto!">
           <a href="#top"><FattoMark className="ft-logo" /></a>
-          <a className="ft-wide" href="#example">{exampleLink}</a>
           <a className="ft-wide" href="#how">{how}</a>
+          <a className="ft-wide" href="#example">{exampleLink}</a>
           <a href="#price">{prices}</a>
           <a href={copy.other.path} hrefLang={copy.other.lang} lang={copy.other.lang} aria-label={copy.other.label} className="ft-lang">
             {copy.other.lang.toUpperCase()}
@@ -159,108 +164,110 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
         </nav>
       </div>
 
-      <header className="fp-wrap ft-hero">
-        <div className="ft-pitch">
-          <p className="ft-kicker">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.4">
-              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.7" />
+      <header>
+        <div className="fp-counter ft-curtain">
+          <FattoOpening className="ft-opening" />
+          <button type="button" className="ft-replay ft-js" aria-label={it ? "Rivedi l’animazione" : "Replay animation"}>
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/>
             </svg>
-            {it ? "Siti web e Google Maps · Torino" : "Websites & Google Maps · Torino"}
-          </p>
-          <h1 className="fp-title">
-            {(["photo", "maps"] as const).map((variant) => {
-              const lines = variant === "maps" ? copy.hero.mapsTitle : copy.hero.title;
-              return (
-                <span key={variant} className={"ft-" + variant}>
-                  {lines[0]}{" "}<span className="ft-stroke">{lines[1]}
-                    <svg aria-hidden="true" viewBox="0 0 390 20" preserveAspectRatio="none">
-                      <path d="M5 15Q147 -4 382 10Q262 7 125 17" stroke="#e63946" strokeWidth="7" strokeLinecap="round" fill="none" />
-                    </svg>
-                  </span>
-                </span>
-              );
-            })}
-          </h1>
-          <p className="ft-lede">{before}<strong>{preview}</strong>{after}</p>
-          <div className="ft-actions">
-            {cta}
-            {fattoWhatsApp && <a href="#demo" data-channel="mail" className="fp-link">{it ? "Via email" : "By email"}</a>}
-          </div>
-          <p className="ft-from">
-            {it ? "Se scegli di pubblicarlo" : "If you go ahead"}<span aria-hidden="true"> · </span>
-            <a href="#price">{it ? "Da " : "From "}{euro(first.setup)} {it ? "una tantum" : "setup"} + {euro(first.monthly)}{it ? "/mese" : "/mo"}</a>
-          </p>
+          </button>
         </div>
-
-        {example?.url && (
-          <div className="ft-stage">
-            <div className="ft-dots" aria-hidden="true" />
-            <div className="ft-slip" aria-hidden="true">
-              <span>Turkish Bar</span><b>MENU</b>
-              <p>Caffè <i>1,20</i></p><p>Deca <i>1,40</i></p><p>Cappuccino <i>1,50</i></p>
-              <span>TORINO</span>
+        <div className="fp-ink">
+          <div className="fp-wrap ft-hero ft-pitch">
+            <div>
+              <p className="ft-kicker">{it ? "Marketing locale · Torino" : "Local marketing · Torino"}</p>
+              <h1 className="fp-title">
+                {(["local", "photo", "maps"] as const).map((variant) => {
+                  const lines = variant === "maps" ? copy.hero.mapsTitle : variant === "photo" ? copy.hero.photoTitle : copy.hero.title;
+                  return (
+                    <span key={variant} className={"ft-" + variant}>
+                      {lines[0]}{" "}<span className="ft-stroke">{lines[1]}
+                        <svg aria-hidden="true" viewBox="0 0 390 20" preserveAspectRatio="none">
+                          <path d="M5 15Q147 -4 382 10Q262 7 125 17" pathLength="1" stroke="#f34750" strokeWidth="7" strokeLinecap="round" fill="none" />
+                        </svg>
+                      </span>
+                    </span>
+                  );
+                })}
+              </h1>
+              <a className="ft-try-link" href="#how">{it ? "Provalo come cliente" : "Try it as a customer"} <span aria-hidden="true">↓</span></a>
             </div>
-            <svg className="ft-arrow" aria-hidden="true" viewBox="0 0 150 100" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9 90Q22 10 69 22C92 28 75 58 60 51S73 9 138 22M120 4L141 23L117 39" />
-            </svg>
-            <svg className="ft-rays" aria-hidden="true" viewBox="0 0 80 82" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round">
-              <path d="M9 36 22 5M31 49 67 22M40 68 74 65" />
-            </svg>
-            <Hand art={OK_HAND} viewBox="35 0 335 480" className="ft-hand" />
-            <PhonePreview
-              url={example.url} label={copy.example.siteLink}
-              screens={[
-                { src: "/images/work/turkish-bar-mobile.webp", alt: it ? "Il sito del Turkish Bar sul telefono" : "Turkish Bar website on a phone", label: it ? "Sito" : "Website" },
-                { ...copy.example.phones[0], label: "Menu" },
-                { ...copy.example.phones[1], label: it ? "Recensioni" : "Reviews" },
-              ]}
-            />
+            <div className="ft-hero-offer">
+              <p className="ft-lede">{copy.hero.lede}</p>
+              <p className="ft-free">{preview}</p>
+              <div className="ft-actions">
+                {cta}
+                {fattoWhatsApp && <a href="#demo" data-channel="mail" className="fp-link">{it ? "Via email" : "By email"}</a>}
+              </div>
+              <p className="ft-from">
+                <a href="#price">{it ? "Da " : "From "}{euro(first.setup)} {it ? "una tantum" : "setup"} + {euro(first.monthly)}{it ? "/mese" : "/mo"}</a>
+              </p>
+            </div>
           </div>
-        )}
+        </div>
       </header>
 
-      {example && (
+      <section id="how" className="ft-how" aria-labelledby="how-heading">
+        <div className="fp-wrap fp-pad">
+          <p className="ft-kicker">{how}</p>
+          <h2 id="how-heading" className="fp-title fp-h2">{it ? "Cosa vuoi migliorare?" : "What would you like to improve?"}</h2>
+          <CustomerTrial
+            lang={copy.lang}
+            packages={copy.pricing.packages.map((plan, i) => ({
+              title: plan.name,
+              price: euro(fattoPackages[i].setup) + " " + copy.pricing.setup + " + " + euro(fattoPackages[i].monthly) + " " + copy.pricing.monthly,
+            }))}
+            whatsapp={fattoWhatsApp}
+            hands={HANDS.map(({ art, viewBox }) => <Hand key={viewBox} art={art} viewBox={viewBox} className="ft-mascot" />)}
+          />
+        </div>
+      </section>
+
+      {example?.url && (
         <section id="example" aria-labelledby="example-heading" className="ft-case">
           <div className="fp-wrap ft-grid fp-pad">
             <div>
               <p className="ft-kicker">{copy.example.eyebrow}</p>
               <h2 className="fp-title fp-h2" id="example-heading">{copy.example.title}</h2>
               <p>{copy.example.lede}</p>
+              {example.cover && (
+                <p className="ft-result">
+                  <strong className="fp-title">{it ? example.cover.metric.replaceAll(",", ".") : example.cover.metric}</strong>
+                  {it ? "visualizzazioni della scheda su Google Maps dopo la correzione del nome. Il dato misura la visibilità della scheda." : "views of the Google Maps listing after the name correction. This measures listing visibility."}
+                </p>
+              )}
               <div className="ft-actions">
+                <a className="fp-link" href={copy.example.casePath}>{copy.example.caseLink}</a>
                 <a className="fp-link" href={example.url} target="_blank" rel="noopener noreferrer">{copy.example.siteLink}</a>
-                <a href={copy.example.casePath} className="fp-link">{copy.example.caseLink}</a>
               </div>
             </div>
-            <a href={example.url} target="_blank" rel="noopener noreferrer" className="ft-browser" aria-label={copy.example.siteLink}>
-              <span aria-hidden="true"><i /><i /><i />turkishbartorino.it</span>
-              <img src={IMAGE} width="1600" height="1000" loading="lazy" alt={copy.example.siteAlt} />
-            </a>
+            <div className="ft-stage" data-animate="">
+              <div className="ft-dots" aria-hidden="true" />
+              <div className="ft-slip" aria-hidden="true">
+                <span>Turkish Bar</span><b>MENU</b>
+                <p>Caffè <i>1,20</i></p><p>Deca <i>1,40</i></p><p>Cappuccino <i>1,50</i></p>
+                <span>TORINO</span>
+              </div>
+              <svg className="ft-arrow" aria-hidden="true" viewBox="0 0 150 100" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 90Q22 10 69 22C92 28 75 58 60 51S73 9 138 22M120 4L141 23L117 39" />
+              </svg>
+              <svg className="ft-rays" aria-hidden="true" viewBox="0 0 80 82" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round">
+                <path d="M9 36 22 5M31 49 67 22M40 68 74 65" />
+              </svg>
+              <Hand art={OK_HAND} viewBox="35 0 335 480" className="ft-hand" />
+              <PhonePreview
+                url={example.url} label={copy.example.siteLink}
+                screens={[
+                  { ...copy.example.phones[1], label: it ? "Recensioni" : "Reviews" },
+                  { ...copy.example.phones[0], label: "Menu" },
+                  { src: "/images/work/turkish-bar-mobile.webp", alt: it ? "Il sito del Turkish Bar sul telefono" : "Turkish Bar website on a phone", label: it ? "Sito" : "Website" },
+                ]}
+              />
+            </div>
           </div>
         </section>
       )}
-
-      <section id="how" className="ft-how" aria-labelledby="how-heading">
-        <div className="fp-wrap fp-pad">
-          <p className="ft-kicker">{how}</p>
-          <h2 id="how-heading" className="fp-title fp-h2">{copy.steps.title}</h2>
-          <ol>
-            {copy.steps.items.map((s, i) => (
-              <li key={s.step}>
-                <span className="fp-title" aria-hidden="true">{i + 1}</span>
-                <h3 className="fp-title">{s.step}</h3>
-                <p>{s.detail}</p>
-              </li>
-            ))}
-          </ol>
-          {fattoLimits && (
-            <p className="ft-time">
-              <strong>{it ? `Demo entro ${fattoLimits.demoHours} ore` : `Demo within ${fattoLimits.demoHours} hours`}</strong>
-              {it ? `Se confermi, il sito va online ${fattoLimits.liveDays} giorni dopo l’invio del menu o del listino.`
-                : `If you approve, your site goes live ${fattoLimits.liveDays} days after you send your menu or price list.`}
-            </p>
-          )}
-        </div>
-      </section>
 
       <section aria-labelledby="price-heading" id="price" className="fp-ink">
         <div className="fp-wrap fp-pad">
@@ -317,7 +324,11 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
               <p>{copy.pricing.extras}</p>
             </div>
           </div>
-          <p className="ft-terms">{copy.pricing.start} {it
+          <p className="ft-terms">
+            {fattoLimits && (it
+              ? `Se confermi, il sito va online ${fattoLimits.liveDays} giorni dopo l’invio del menu o del listino. `
+              : `If you approve, the website goes live ${fattoLimits.liveDays} days after you send your menu or price list. `)}
+            {copy.pricing.start} {it
             ? "Per gli studi medici e dentistici concordiamo un sito informativo, senza promozioni o tessere fedeltà."
             : "For medical and dental practices, we tailor an informational site without promotions or loyalty cards."}</p>
           <details className="fp-details ft-more">
@@ -333,7 +344,10 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
             <h2 className="fp-title fp-h2" id="demo-heading">{copy.form.title.join(" ")}</h2>
             <p>{copy.form.lede}</p>
           </div>
-          <DemoForm copy={copy.form} email={personalInfo.email} whatsapp={fattoWhatsApp} />
+          <div className="ft-compose-wrap">
+            <Hand art={TAP_HAND} viewBox="0 -160 220 490" className="ft-demo-tap fp-tap" />
+            <DemoForm copy={copy.form} email={personalInfo.email} whatsapp={fattoWhatsApp} />
+          </div>
           <div className="ft-owner" id="promises">
             <img src="/images/portrait.jpg" width="512" height="640" alt={copy.about.alt} loading="lazy" />
             <p><strong>{copy.about.title}</strong> {copy.about.body}
