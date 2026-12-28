@@ -29,8 +29,7 @@ import Lenis from "lenis";
 export default function Motion() {
   useEffect(() => {
     document.body.classList.remove("js-off");
-    // Keep demo and pricing jumps immediate on the Fatto! landing pages.
-    if (document.querySelector(".fp")) return;
+    const fatto = document.querySelector(".fp");
     const html = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
@@ -44,6 +43,30 @@ export default function Motion() {
       target.addEventListener(type, fn as EventListener, opts);
       cleanups.push(() => target.removeEventListener(type, fn as EventListener, opts));
     };
+
+    if (fatto && !reduced) {
+      const opening = fatto.querySelector(".ft-opening");
+      const replay = fatto.querySelector<HTMLElement>(".ft-replay");
+      if (opening && replay) {
+        listen(replay, "click", () => {
+          for (const animation of opening.getAnimations({ subtree: true })) {
+            animation.currentTime = 0;
+            animation.play();
+          }
+        });
+      }
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("ft-in");
+            observer.unobserve(entry.target);
+          }
+        }, { threshold: 0.14 });
+        fatto.querySelectorAll("[data-animate]").forEach((el) => observer.observe(el));
+        cleanups.push(() => observer.disconnect());
+      }
+    }
 
     // Nav: transparent over the top of the hero, solid once the page moves.
     const nav = document.querySelector<HTMLElement>("[data-nav]");
@@ -121,7 +144,9 @@ export default function Motion() {
       const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el.id === "top" ? 0 : el, { offset: -72, duration: 1.5 });
+      // Sync native touch or focus scrolling and changes in trial height before measuring.
+      if (fatto) lenis.resize();
+      lenis.scrollTo(el.id === "top" ? 0 : el, fatto ? { duration: 0.65 } : { offset: -72, duration: 1.5 });
       history.pushState(null, "", url.hash);
     });
 

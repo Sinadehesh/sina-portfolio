@@ -12,8 +12,8 @@ export default function PhonePreview({ screens, label, url }: { screens: Screen[
       <a className="ft-phone" href={url} target="_blank" rel="noopener noreferrer" aria-label={label}>
         <span className="ft-screen">
           {screens.map((s, i) => (
-            <img key={s.src} src={s.src} alt={s.alt} width={i === 0 ? 624 : 780}
-              height={i === 0 ? 1280 : 1328} fetchPriority={i === 0 ? "high" : "low"}
+            <img key={s.src} src={s.src} alt={s.alt} width={i === 2 ? 624 : 780}
+              height={i === 2 ? 1280 : 1328} loading="lazy"
               aria-hidden={i !== index} className={index === i ? "active" : ""} />
           ))}
         </span>

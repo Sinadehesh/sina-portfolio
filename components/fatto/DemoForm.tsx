@@ -55,6 +55,7 @@ export default function DemoForm({ copy, email, whatsapp }: {
 }) {
   const [preferMail, setPreferMail] = useState(!whatsapp);
   const [chosen, setChosen] = useState("");
+  const [trial, setTrial] = useState<{ intro: string; interest: string } | null>(null);
   const [venue, setVenue] = useState("");
   const [status, setStatus] = useState<"copied" | "manual" | "">("");
   const tag = usePitchTag();
@@ -75,6 +76,9 @@ export default function DemoForm({ copy, email, whatsapp }: {
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       setPreferMail(!whatsapp || link.dataset.channel === "mail");
       setChosen(link.dataset.package || "");
+      const { intro, interest, venue } = link.dataset;
+      setTrial(intro && interest ? { intro, interest } : null);
+      if (venue !== undefined) setVenue(venue);
       setStatus("");
     };
     document.addEventListener("click", pick);
@@ -82,7 +86,7 @@ export default function DemoForm({ copy, email, whatsapp }: {
   }, [whatsapp]);
 
   const subject = copy.subject + tag;
-  const message = [copy.intro, venue.trim(), chosen && copy.package + " “" + chosen + "”."].filter(Boolean).join("\n");
+  const message = [trial?.intro || copy.intro, venue.trim(), chosen && copy.package + " “" + chosen + "”."].filter(Boolean).join("\n");
   const mailto = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
   const gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) +
     "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
@@ -104,9 +108,9 @@ export default function DemoForm({ copy, email, whatsapp }: {
         <input autoComplete="organization" maxLength={128} placeholder={copy.placeholder}
           value={venue} onChange={(e) => { setVenue(e.target.value); setStatus(""); }} />
       </label>
-      {chosen && (
-        <p className="ft-choice">{copy.package} <strong>{chosen}</strong>{" "}
-          <button type="button" className="fp-link" onClick={() => { setChosen(""); setStatus(""); }}>{copy.clear}</button>
+      {(chosen || trial) && (
+        <p className="ft-choice">{!trial && copy.package} <strong>{trial?.interest || chosen}</strong>{" "}
+          <button type="button" className="fp-link" onClick={() => { setChosen(""); setTrial(null); setStatus(""); }}>{copy.clear}</button>
         </p>
       )}
       <a className="fp-btn fp-btn-ink ft-primary" data-contact={preferMail ? "mail" : "whatsapp"}
