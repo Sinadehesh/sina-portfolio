@@ -1,8 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { WhatsAppLink } from "./DemoForm";
 import type { FattoLang } from "@/lib/fatto";
+
+const trialIds = {
+  it: ["maps", "recensioni", "tessera", "social"],
+  en: ["maps", "reviews", "loyalty", "social"],
+};
 
 const journeys = {
   it: [
@@ -120,6 +125,29 @@ export default function CustomerTrial({ lang, packages, whatsapp, hands }: {
   const [venue, setVenue] = useState("");
   const [clinic, setClinic] = useState(false);
   const [check, setCheck] = useState<number | null>(null);
+  const ids = trialIds[lang];
+  // An owner can open one specific example straight from a shared message.
+  useEffect(() => {
+    let frame = 0;
+    const showExample = () => {
+      const index = ids.indexOf(location.hash.slice(1));
+      if (index < 0) return;
+      setGoal(index);
+      if (index > 1) setClinic(false);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => document.getElementById(ids[index])?.scrollIntoView({ block: "start" }));
+    };
+    showExample();
+    window.addEventListener("hashchange", showExample);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", showExample);
+    };
+  }, [ids]);
+  function chooseGoal(index: number) {
+    setGoal(index);
+    history.replaceState(history.state, "", "#" + ids[index]);
+  }
   const finding = goal === 0 && check !== null ? mapChecks[lang][check] : null;
   const options = journeys[lang];
   const [label, headline, detail, request] = options[goal];
@@ -133,12 +161,12 @@ export default function CustomerTrial({ lang, packages, whatsapp, hands }: {
   return (
     <div className="ft-trial" data-animate="">
       <label className="ft-clinic ft-js">
-        <input type="checkbox" checked={clinic} onChange={(e) => { setClinic(e.target.checked); setCheck(null); if (goal > 1) setGoal(0); }} />
+        <input type="checkbox" checked={clinic} onChange={(e) => { setClinic(e.target.checked); setCheck(null); if (goal > 1) chooseGoal(0); }} />
         {it ? "Gestisco uno studio medico o dentistico" : "I run a medical or dental practice"}
       </label>
       <div className="ft-goals ft-js" role="group" aria-label={it ? "Il tuo obiettivo" : "Your goal"}>
         {options.map(([name],i) => (clinic && i > 1) ? null : (
-          <button key={i} aria-pressed={goal === i} aria-controls="ft-experience" type="button" onClick={() => setGoal(i)}>
+          <button key={i} id={ids[i]} aria-pressed={goal === i} aria-controls="ft-experience" type="button" onClick={() => chooseGoal(i)}>
             <span className={"ft-art ft-art-" + i}>{hands[i]}</span>
             <span className="fp-title">{name}</span>
           </button>
@@ -151,7 +179,8 @@ export default function CustomerTrial({ lang, packages, whatsapp, hands }: {
             <input id="ft-lookup" className="ft-js" value={venue} maxLength={100} onChange={e => setVenue(e.target.value)}
               placeholder={it ? "Nome attività e città" : "Business name and town"} />
             <a className="ft-trial-action" href={maps} target="_blank" rel="noopener noreferrer">
-              {venue.trim() ? (it ? "Cerca su Google Maps" : "Search Google Maps") : (it ? "Guarda Turkish Bar su Maps" : "See Turkish Bar on Maps")} ↗
+              {venue.trim() ? (it ? "Cerca su Google Maps" : "Search Google Maps") : (it ? "Guarda Turkish Bar su Maps" : "See Turkish Bar on Maps")}{" "}
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" className="inline-block align-middle" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2"><path d="M3 13 13 3M4 3h9v9" /></svg>
             </a>
             <small>{it ? "Si apre Google Maps in una nuova scheda." : "Opens Google Maps in a new tab."}</small>
           </div>}
