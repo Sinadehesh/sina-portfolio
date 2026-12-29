@@ -200,7 +200,7 @@ export const fatto: FattoCopy = {
     help: "Need help choosing? Ask me for a free demo.",
     care: "I manage your Google profile, draft replies for you to approve, update your hours and prices, and check that your site works.",
     start: "We agree on the start dates for loyalty cards and social posts together.",
-    extras: "Your web address is extra (about €10 to €20 a year). Extra review cards and paid ads are separate. I confirm prices with you first.",
+    extras: "Your web address is included. Extra review cards and paid ads are separate. I confirm prices with you first.",
   },
   form: {
     title: ["Let’s try it", "with your business."],
@@ -339,7 +339,7 @@ export const fattoIt: FattoCopy = {
     help: "Non sai quale scegliere? Chiedimi una demo gratis.",
     care: "Seguo la scheda Google, preparo le risposte alle recensioni per la tua approvazione, aggiorno prezzi e orari e controllo che il sito funzioni.",
     start: "Concordiamo insieme quando far partire la tessera e i post.",
-    extras: "L’indirizzo del sito costa a parte (circa 10–20 € all’anno). Sono escluse le card aggiuntive e le inserzioni a pagamento. Ti confermo i costi prima di procedere.",
+    extras: "L’indirizzo del sito è compreso. Sono escluse le card aggiuntive e le inserzioni a pagamento. Ti confermo i costi prima di procedere.",
   },
   form: {
     title: ["Proviamo con", "la tua attività."],
@@ -422,7 +422,7 @@ export const fattoFaqIt: FaqItem[] = [
   {
     question: "Cosa pago, oltre al lavoro?",
     answer:
-      "L'indirizzo del sito: un indirizzo .it costa tra 10 e 20 euro all'anno. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. Una card per le recensioni è inclusa in ogni pacchetto; altre card sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
+      "Per partire, niente: l'indirizzo .it del sito è compreso nel prezzo. Il sito di una piccola attività può stare su un piano di hosting gratuito intestato a te, e Google Maps, Search Console e Analytics sono gratuiti. Una card per le recensioni è inclusa in ogni pacchetto; altre card sono una piccola spesa una tantum, e ti dico il prezzo prima di ordinare qualsiasi cosa.",
     proof: [],
   },
   {
