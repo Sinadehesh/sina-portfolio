@@ -4,16 +4,19 @@ import DemoForm, { WhatsAppLink } from "../DemoForm";
 import { fredoka } from "../font";
 import { Mark } from "./Arm";
 import CalmPhone from "./CalmPhone";
+import ClassRoom from "./ClassRoom";
 import MapChoice from "./MapChoice";
 import MessageTool from "./MessageTool";
+import NightCoin from "./NightCoin";
 import Packages from "./Packages";
+import ServiceGauge from "./ServiceGauge";
 import SevenDays from "./SevenDays";
 import Sign from "./Sign";
 import "../fatto.css";
 import "./trade.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
-import { calmPhone, say, tradeDraft, tradePrices, trades, tradeUi, type TradeId } from "@/lib/fatto-trades";
+import { calmPhone, classRoom, hubPath, nightCoin, say, serviceGauge, tradeDraft, tradePrices, trades, tradeUi, type TradeId } from "@/lib/fatto-trades";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 export const tradeViewport = (id: TradeId): Viewport => ({ themeColor: trades[id].theme, colorScheme: "light" });
@@ -38,9 +41,12 @@ export function tradeMetadata(id: TradeId, lang: FattoLang): Metadata {
   };
 }
 
+/** The one graphic that only this trade has. */
 function Scene({ id, lang }: { id: TradeId; lang: FattoLang }) {
   if (id === "dentist") return <CalmPhone copy={say(calmPhone, lang)} />;
-  return null;
+  if (id === "garage") return <ServiceGauge copy={say(serviceGauge, lang)} />;
+  if (id === "gym") return <ClassRoom copy={say(classRoom, lang)} lang={lang} />;
+  return <NightCoin copy={say(nightCoin, lang)} lang={lang} />;
 }
 
 export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }) {
@@ -51,6 +57,10 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
   const other: FattoLang = it ? "en" : "it";
   const otherPath = trades[id].path[other];
   const otherLabel = it ? "English" : "Italiano";
+  // Hotels: how many nights must move to the hotel's own website to pay for each package in the first year.
+  const nights = id === "hotel"
+    ? tradePrices.hotel.map((p) => say(nightCoin.cover, lang).replace("{n}", String(Math.ceil((p.monthly + p.setup / 12) / (120 * 0.18)))))
+    : undefined;
   return (
     <div id="top" lang={lang} className={`fatto fp tr tr-${id} ${fredoka.variable}`}>
       <JsonLd
@@ -134,7 +144,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
             <h2 id="price-heading" className="fp-title fp-h2">{ui.packs.title}</h2>
             <p>{ui.packs.lede}</p>
           </div>
-          <Packages copy={copy.packs} prices={tradePrices[id]} ui={ui.packs} todo={tradeDraft ? ui.todo : null} lang={lang} />
+          <Packages copy={copy.packs} prices={tradePrices[id]} extra={nights} ui={ui.packs} todo={tradeDraft ? ui.todo : null} lang={lang} />
           <p className="tr-small">{copy.packsNote} {ui.packs.extras}</p>
         </div>
       </section>
@@ -187,6 +197,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
 
       <footer className="tr-foot">
         <p className="fp-wrap">
+          <a href={hubPath[lang]} className="fp-link">{ui.hub}</a>
           <a href="/" className="fp-link">{ui.by}</a>
           <a href={otherPath} hrefLang={other} lang={other} className="fp-link">{otherLabel}</a>
         </p>

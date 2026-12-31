@@ -66,3 +66,23 @@ export function useDrag(onChange: (part: number) => void, inset = 0) {
     onPointerCancel: () => { from.current = null; },
   };
 }
+
+/** Follows a number smoothly: from where it is now to the target, slowing down at the end. */
+export function useTween(target: number, ms: number) {
+  const [value, setValue] = useState(target);
+  const now = useRef(target);
+  useEffect(() => {
+    const from = now.current;
+    const show = (v: number) => { now.current = v; setValue(v); };
+    if (from === target) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
+    const start = performance.now();
+    let frame = requestAnimationFrame(function step(time) {
+      const part = Math.min(1, Math.max(0, (time - start) / ms));
+      show(from + (target - from) * (1 - (1 - part) ** 3));
+      if (part < 1) frame = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [target, ms]);
+  return value;
+}

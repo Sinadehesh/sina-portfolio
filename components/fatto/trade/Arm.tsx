@@ -5,7 +5,7 @@ import { FATTO_PATH, TAP_HAND, THUMB_HAND } from "../art";
 const inked = (art: string) => art.replaceAll("#202020", "var(--ink)");
 
 /** The logo's pointing hand without its dot, on an arm long enough to reach any edge. */
-const POINT = inked(TAP_HAND)
+export const POINT = inked(TAP_HAND)
   .replace(/<circle cx='74' cy='299'[^>]*>/, "")
   .replace("y='-168' width='112' height='190'", "y='-2200' width='112' height='2222'");
 const THUMB = inked(THUMB_HAND).replace("y='20' width='112' height='260'", "y='20' width='112' height='2400'");

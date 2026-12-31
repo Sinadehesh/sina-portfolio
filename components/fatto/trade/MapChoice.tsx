@@ -7,9 +7,6 @@ import CityMap from "./CityMap";
 import { useTimers } from "./hooks";
 import { Icon, type IconName } from "./icons";
 
-/* Where the three places stand on the map: the first is the one the hand points at. */
-const SPOTS = [["68%", "37%"], ["24%", "32%"], ["45%", "45%"]];
-
 /**
  * The page's first scene. The owner becomes the customer: it hurts, it's half past two, there are three
  * places on the map. Two of them don't say enough; the third answers.
@@ -58,7 +55,7 @@ export default function MapChoice({ time, icon, copy, ui }: {
       </p>
       <ul className="tr-pins">
         {copy.names.map((name, i) => (
-          <li key={name} style={{ left: SPOTS[i][0], top: SPOTS[i][1], "--i": i } as CSSProperties}
+          <li key={name} style={{ "--i": i } as CSSProperties}
             className={`${pick === i ? "is-on" : ""} ${failed.includes(i) ? "is-off" : ""} ${pick === i && step === "calling" ? "is-ringing" : ""}`}>
             <button type="button" ref={(el) => { pins.current[i] = el; }} aria-pressed={pick === i} onClick={() => open(i)}>
               <span className="tr-drop"><Icon name={icon} /></span>
@@ -67,7 +64,7 @@ export default function MapChoice({ time, icon, copy, ui }: {
           </li>
         ))}
       </ul>
-      <Arm className="tr-map-arm" turn={52} gone={pick !== null || failed.length > 0} style={{ "--x": `calc(${SPOTS[0][0]} + 1.7rem)`, "--y": `calc(${SPOTS[0][1]} - 2.2rem)` } as CSSProperties} />
+      <Arm className="tr-map-arm" gone={pick !== null || failed.length > 0} />
       <p className={`tr-prompt ${pick !== null ? "is-gone" : ""}`}>{copy.prompt}</p>
       <div className={`tr-call ${pick !== null ? "is-up" : ""} ${step === "done" ? (good ? "is-good" : "is-bad") : ""}`} aria-live="polite">
         {good && step === "done" && <Thumb />}

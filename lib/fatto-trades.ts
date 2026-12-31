@@ -103,7 +103,7 @@ export const tradeUi = {
     fresh: t("Aggiornato adesso", "Updated just now"),
   },
   week: {
-    title: t("Una foto oggi. Online tra 7 giorni.", "One photo today. Online in 7 days."),
+    title: t("Una foto oggi.\nOnline tra 7 giorni.", "One photo today.\nOnline in 7 days."),
     lede: t("Trascina la mano e guarda il tuo sito che si monta.", "Drag the hand and watch your website come together."),
     slider: t("Giorni", "Days"),
     stops: [t("Oggi", "Today"), t("48 ore", "48 hours"), t("7 giorni", "7 days")],
@@ -226,19 +226,19 @@ const dentist: Trade = {
     verdict: t("Hai scelto come sceglie un paziente.", "You just chose the way a patient does."),
   },
   scene: {
-    title: t("Il sito risponde prima del telefono.", "Your website answers before the phone does."),
+    title: t("Il sito risponde\nprima del telefono.", "Your website answers\nbefore the phone does."),
     lede: t("Tocca le domande che ti fanno ogni giorno.", "Tap the questions you get every day."),
   },
   chat: {
     rows: [
-      { label: t("Lunedì", "Monday"), value: t("9:00 – 19:00", "9 am – 7 pm") },
-      { label: t("Sabato", "Saturday"), value: t("9:00 – 13:00", "9 am – 1 pm") },
+      { label: t("Lunedì", "Monday"), value: t("dalle 9 alle 19", "9 am to 7 pm") },
+      { label: t("Sabato", "Saturday"), value: t("dalle 9 alle 13", "9 am to 1 pm") },
       { label: t("Ferie", "Holidays"), value: t("nessuna", "none") },
     ],
     asks: [
       { say: t("Sabato siamo chiusi", "We’re closed on Saturday"), confirm: t("Questo sabato: chiuso. Lo scrivo sul sito?", "This Saturday: closed. Shall I put it on the website?"), row: 1, value: t("chiuso", "closed") },
-      { say: t("Lunedì apriamo alle 14", "On Monday we open at 2"), confirm: t("Lunedì: dalle 14 alle 19. Cambio l’orario?", "Monday: 2 pm to 7 pm. Shall I change it?"), row: 0, value: t("14:00 – 19:00", "2 pm – 7 pm") },
-      { say: t("Ferie dal 10 al 20 agosto", "Closed 10 to 20 August"), confirm: t("Dal 10 al 20 agosto: chiuso per ferie. Lo scrivo sul sito?", "10 to 20 August: closed for holidays. Shall I put it on the website?"), row: 2, value: t("10 – 20 agosto", "10 – 20 August") },
+      { say: t("Lunedì apriamo alle 14", "On Monday we open at 2"), confirm: t("Lunedì: dalle 14 alle 19. Cambio l’orario?", "Monday: 2 pm to 7 pm. Shall I change it?"), row: 0, value: t("dalle 14 alle 19", "2 pm to 7 pm") },
+      { say: t("Ferie dal 10 al 20 agosto", "Closed 10 to 20 August"), confirm: t("Dal 10 al 20 agosto: chiuso per ferie. Lo scrivo sul sito?", "10 to 20 August: closed for holidays. Shall I put it on the website?"), row: 2, value: t("dal 10 al 20 agosto", "10 to 20 August") },
     ],
   },
   week: {
@@ -376,7 +376,7 @@ const garage: Trade = {
     verdict: t("Hai scelto come sceglie chi guida.", "You just chose the way drivers do."),
   },
   scene: {
-    title: t("Il cliente se ne dimentica. Il messaggio no.", "Your customer forgets. The message doesn’t."),
+    title: t("Il cliente se ne dimentica.\nIl messaggio no.", "Your customer forgets.\nThe message doesn’t."),
     lede: t("La revisione si rifà ogni due anni. Fai passare i mesi e guarda cosa succede.", "In Italy the car inspection is due every two years. Let the months go by and see what happens."),
   },
   chat: {
@@ -386,7 +386,7 @@ const garage: Trade = {
       { label: t("Primo posto", "Next slot"), value: t("lunedì", "Monday") },
     ],
     asks: [
-      { say: t("Sabato aperti fino alle 13", "Open on Saturday until 1"), confirm: t("Sabato: dalle 8 alle 13. Lo scrivo sul sito?", "Saturday: 8 am to 1 pm. Shall I put it on the website?"), row: 0, value: t("8:00 – 13:00", "8 am – 1 pm") },
+      { say: t("Sabato aperti fino alle 13", "Open on Saturday until 1"), confirm: t("Sabato: dalle 8 alle 13. Lo scrivo sul sito?", "Saturday: 8 am to 1 pm. Shall I put it on the website?"), row: 0, value: t("dalle 8 alle 13", "8 am to 1 pm") },
       { say: t("Cambio gomme a 40 euro", "Tyre change for 40 euros"), confirm: t("Cambio gomme: da €45 a €40. Cambio il prezzo?", "Tyre change: from €45 to €40. Shall I change the price?"), row: 1, value: t("€40", "€40") },
       { say: t("Fino a martedì siamo pieni", "We’re full until Tuesday"), confirm: t("Primo posto libero: martedì. Lo cambio?", "Next free slot: Tuesday. Shall I change it?"), row: 2, value: t("martedì", "Tuesday") },
     ],
@@ -523,7 +523,7 @@ const gym: Trade = {
     verdict: t("Hai scelto come sceglie chi inizia.", "You just chose the way a beginner does."),
   },
   scene: {
-    title: t("Cinque posti vuoti. Un messaggio.", "Five empty spots. One message."),
+    title: t("Cinque posti vuoti.\nUn messaggio.", "Five empty spots.\nOne message."),
     lede: t("Tocca i tappetini per liberare o occupare un posto. Poi manda il messaggio.", "Tap the mats to free or take a spot. Then send the message."),
   },
   chat: {
@@ -670,7 +670,7 @@ const hotel: Trade = {
     verdict: t("Hai scelto come sceglie un ospite.", "You just chose the way a guest does."),
   },
   scene: {
-    title: t("La stanza è tua. Anche la prenotazione.", "It’s your room. Make it your booking."),
+    title: t("La stanza è tua.\nAnche la prenotazione.", "It’s your room.\nMake it your booking."),
     lede: t("Metti i tuoi numeri e guarda quanta parte di ogni notte va al portale.", "Put in your numbers and see how much of each night goes to the booking site."),
   },
   chat: {
@@ -802,6 +802,7 @@ export const nightCoin = {
 
 export const classRoom = {
   name: t("Funzionale, stasera 19:30", "Functional, tonight 7:30 pm"),
+  phone: t("Ai tuoi iscritti", "To your members"),
   mat: t("Tappetino", "Mat"),
   taken: t("occupato", "taken"),
   free: t("libero", "free"),
@@ -822,7 +823,8 @@ export const classRoom = {
 export const serviceGauge = {
   slider: t("Mesi dall’ultima revisione", "Months since the last inspection"),
   unit: t("mesi", "months"),
-  due: t("Revisione", "Inspection"),
+  phone: t("Il telefono di Marco", "Marco’s phone"),
+  wait: t("Porta la lancetta a 24 mesi", "Move the needle to 24 months"),
   message: t(
     "Ciao Marco, la revisione della tua Panda scade a fine mese. Ti tengo un posto giovedì alle 9?",
     "Hi Marco, the inspection on your Panda is due at the end of the month. Shall I keep you a slot on Thursday at 9?",
@@ -844,9 +846,10 @@ export const hub = {
     "Bar, dentisti, officine, palestre e hotel: scegli la tua attività e guarda cosa faccio per te.",
     "Bars, dentists, garages, gyms and hotels: choose your trade and see what I do for you.",
   ),
-  h1: t("A quest’ora qualcuno ti cerca.", "Right now, someone is looking for you."),
-  hint: t("Gira la lancetta", "Turn the hand"),
+  h1: t("A quest’ora qualcuno\nti sta cercando.", "Right now, someone\nis looking for you."),
+  hint: t("Gira la mano", "Turn the hand"),
   choose: t("Scegli la tua attività", "Choose your trade"),
+  go: t("Guarda cosa faccio", "See what I do"),
   bars: {
     id: "bar" as const,
     icon: "cup" as IconName,

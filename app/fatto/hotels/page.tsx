@@ -1,9 +1,8 @@
-import HotelPage, { hotelMetadata, hotelViewport } from "@/components/fatto/HotelPage";
-import { hotelEn } from "@/lib/fatto-hotel";
+import TradePage, { tradeMetadata, tradeViewport } from "@/components/fatto/trade/TradePage";
 
-export const metadata = hotelMetadata(hotelEn);
-export const viewport = hotelViewport;
+export const metadata = tradeMetadata("hotel", "en");
+export const viewport = tradeViewport("hotel");
 
 export default function Page() {
-  return <HotelPage copy={hotelEn} />;
+  return <TradePage id="hotel" lang="en" />;
 }
