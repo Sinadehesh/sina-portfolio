@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import JsonLd from "@/components/seo/JsonLd";
 import { OK_HAND, RUN_HAND, THUMB_HAND, TAP_HAND } from "./art";
 import CustomerTrial from "./CustomerTrial";
+import { fredoka } from "./font";
 import PhonePreview from "./PhonePreview";
 import "./fatto.css";
 import DemoForm, { WhatsAppLink } from "./DemoForm";
@@ -11,12 +11,6 @@ import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
 import { fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
 import { absoluteUrl, breadcrumbNode, caseStudyPath, faqPageNode, PERSON_ID } from "@/lib/schema";
-
-const fredoka = localFont({
-  src: [{ path: "../../app/fonts/fredoka-latin.woff2", weight: "300 700", style: "normal" }],
-  variable: "--font-fredoka",
-  display: "swap",
-});
 
 /** The logo on yellow, for link previews (1200 × 630). */
 const OG_IMAGE = "/images/fatto-og.jpg";
