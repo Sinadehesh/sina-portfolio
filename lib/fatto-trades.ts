@@ -260,7 +260,7 @@ const dentist: Trade = {
     ],
     asks: [
       { say: t("Sabato siamo chiusi", "We’re closed on Saturday"), confirm: t("Questo sabato: chiuso. Lo scrivo sul sito?", "This Saturday: closed. Shall I put it on the website?"), row: 1, value: t("chiuso", "closed") },
-      { say: t("Lunedì apriamo alle 14", "On Monday we open at 2"), confirm: t("Lunedì: dalle 14 alle 19. Cambio l’orario?", "Monday: 2 pm to 7 pm. Shall I change it?"), row: 0, value: t("dalle 14 alle 19", "2 pm to 7 pm") },
+      { say: t("Lunedì apriamo alle 14", "On Monday we open at 2"), confirm: t("Questo lunedì: dalle 14 alle 19. Lo scrivo sul sito?", "This Monday: 2 pm to 7 pm. Shall I put it on the website?"), row: 0, value: t("dalle 14 alle 19", "2 pm to 7 pm") },
       { say: t("Ferie dal 10 al 20 agosto", "Closed 10 to 20 August"), confirm: t("Dal 10 al 20 agosto: chiuso per ferie. Lo scrivo sul sito?", "10 to 20 August: closed for holidays. Shall I put it on the website?"), row: 2, value: t("dal 10 al 20 agosto", "10 to 20 August") },
     ],
   },
@@ -414,14 +414,14 @@ const garage: Trade = {
   },
   chat: {
     rows: [
-      { label: t("Sabato", "Saturday"), value: t("chiuso", "closed") },
+      { label: t("Sabato", "Saturday"), value: t("dalle 8 alle 12", "8 am to noon") },
       { label: t("Cambio gomme", "Tyre change"), value: t("€45", "€45") },
-      { label: t("Primo posto", "Next slot"), value: t("lunedì", "Monday") },
+      { label: t("Primo posto", "Next slot"), value: t("venerdì", "Friday") },
     ],
     asks: [
-      { say: t("Sabato aperti fino alle 13", "Open on Saturday until 1"), confirm: t("Sabato: dalle 8 alle 13. Lo scrivo sul sito?", "Saturday: 8 am to 1 pm. Shall I put it on the website?"), row: 0, value: t("dalle 8 alle 13", "8 am to 1 pm") },
+      { say: t("Sabato aperti fino alle 13", "Open on Saturday until 1"), confirm: t("Questo sabato: dalle 8 alle 13. Lo scrivo sul sito?", "This Saturday: 8 am to 1 pm. Shall I put it on the website?"), row: 0, value: t("dalle 8 alle 13", "8 am to 1 pm") },
       { say: t("Cambio gomme a 40 euro", "Tyre change for 40 euros"), confirm: t("Cambio gomme: da €45 a €40. Cambio il prezzo?", "Tyre change: from €45 to €40. Shall I change the price?"), row: 1, value: t("€40", "€40") },
-      { say: t("Fino a martedì siamo pieni", "We’re full until Tuesday"), confirm: t("Primo posto libero: martedì. Lo cambio?", "Next free slot: Tuesday. Shall I change it?"), row: 2, value: t("martedì", "Tuesday") },
+      { say: t("Fino a lunedì siamo pieni", "We’re full until Monday"), confirm: t("Pieni fino a lunedì. Primo posto libero: martedì. Lo scrivo sul sito?", "Full until Monday. Next free slot: Tuesday. Shall I put it on the website?"), row: 2, value: t("martedì", "Tuesday") },
     ],
   },
   week: {
@@ -437,7 +437,8 @@ const garage: Trade = {
       items: [
         { icon: "globe", name: t("Sito dell’officina", "Garage website"), detail: t("Orari, servizi, marche e prezzi di partenza", "Hours, services, makes and starting prices") },
         { icon: "page", name: t("Una pagina per ogni lavoro", "A page for each job"), detail: t("Tagliando, gomme, freni, revisione: cosa fai e da quanto", "Servicing, tyres, brakes, inspections: what you do and from how much") },
-        { icon: "chat", name: t("Preventivo con una foto", "A quote from a photo"), detail: t("Il cliente manda marca, problema e foto su WhatsApp", "Customers send make, problem and photo on WhatsApp") },
+        { icon: "camera", name: t("Preventivo con una foto", "A quote from a photo"), detail: t("Il cliente manda marca, problema e foto su WhatsApp", "Customers send make, problem and photo on WhatsApp") },
+        { icon: "chat", name: t("Cambi con un messaggio", "Changes by message"), detail: t("Prezzi, orari e primo posto libero, in un minuto", "Prices, hours and next free slot, in a minute") },
         GOOGLE,
         { icon: "card", name: t("3 card al banco", "3 cards for the counter"), detail: t("Contatti e recensioni con un tocco, lo stesso invito per tutti", "Contacts and reviews in one tap, the same invitation for everyone") },
       ],
@@ -456,7 +457,7 @@ const garage: Trade = {
       name: t("Vendi anche le auto", "You sell cars too"),
       when: t("Per concessionarie e officine con auto usate.", "For dealers and garages with used cars."),
       items: [
-        { icon: "car", name: t("Una pagina per ogni auto", "A page for every car"), detail: t("Foto, prezzo e km. Venduta? La togli con un messaggio", "Photos, price and mileage. Sold? Take it down with a message"), todo: true },
+        { icon: "car", name: t("Una pagina per ogni auto", "A page for every car"), detail: t("Mandi foto, prezzo e km, la preparo io. Venduta? Basta un messaggio", "You send photos, price and mileage, I build it. Sold? One message is enough") },
         { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Lavori, auto e consigli su Instagram, TikTok e Facebook", "Jobs, cars and tips on Instagram, TikTok and Facebook") },
         BRANCHES,
       ],
@@ -580,12 +581,12 @@ const gym: Trade = {
   chat: {
     rows: [
       { label: t("Yoga", "Yoga"), value: t("giovedì 19:00", "Thursday 7 pm") },
-      { label: t("Spinning stasera", "Spinning tonight"), value: t("3 posti", "3 spots") },
+      { label: t("Spinning stasera", "Spinning tonight"), value: t("c’è posto", "spots left") },
       { label: t("Mensile", "Monthly"), value: t("€49", "€49") },
     ],
     asks: [
-      { say: t("Yoga giovedì alle 20", "Yoga on Thursday at 8"), confirm: t("Yoga: giovedì alle 20. Cambio l’orario?", "Yoga: Thursday at 8 pm. Shall I change it?"), row: 0, value: t("giovedì 20:00", "Thursday 8 pm") },
-      { say: t("Spinning stasera è pieno", "Spinning is full tonight"), confirm: t("Spinning stasera: pieno. Lo scrivo sul sito?", "Spinning tonight: full. Shall I put it on the website?"), row: 1, value: t("pieno", "full") },
+      { say: t("Ogni giovedì yoga alle 20", "Yoga every Thursday at 8"), confirm: t("Yoga, ogni giovedì: 19:00 → 20:00. Cambio l’orario?", "Yoga, every Thursday: 7 pm → 8 pm. Shall I change it?"), row: 0, value: t("giovedì 20:00", "Thursday 8 pm") },
+      { say: t("Spinning stasera è pieno", "Spinning is full tonight"), confirm: t("Spinning stasera: al completo. Lo scrivo sul sito?", "Spinning tonight: full. Shall I put it on the website?"), row: 1, value: t("al completo", "full") },
       { say: t("Mensile a 45 euro", "Monthly for 45 euros"), confirm: t("Mensile: da €49 a €45. Cambio il prezzo?", "Monthly: from €49 to €45. Shall I change the price?"), row: 2, value: t("€45", "€45") },
     ],
   },
@@ -601,7 +602,7 @@ const gym: Trade = {
       when: t("Per trasformare chi cerca in una prova prenotata.", "To turn a search into a booked trial."),
       items: [
         { icon: "globe", name: t("Sito della palestra", "Gym website"), detail: t("Corsi, istruttori, prezzi e foto vere", "Classes, trainers, prices and real photos") },
-        { icon: "calendar", name: t("Orario dei corsi", "Class timetable"), detail: t("Sempre quello di oggi. Lo cambi con un messaggio", "Always today’s. You change it with a message"), todo: true },
+        { icon: "calendar", name: t("Orario dei corsi", "Class timetable"), detail: t("Sempre quello di oggi. Lo cambi con un messaggio", "Always today’s. You change it with a message") },
         { icon: "ticket", name: t("Prova con un tocco", "Trial in one tap"), detail: t("Corso e giorno già scritti, su WhatsApp", "Class and day already filled in, on WhatsApp") },
         GOOGLE,
         { icon: "card", name: t("3 card all’ingresso", "3 cards at the door"), detail: t("Iscrizioni e recensioni con un tocco, lo stesso invito per tutti", "Sign-ups and reviews in one tap, the same invitation for everyone") },
@@ -738,12 +739,12 @@ const hotel: Trade = {
   chat: {
     rows: [
       { label: t("Camera verde", "Green room"), value: t("€105 a notte", "€105 a night") },
-      { label: t("Stanotte", "Tonight"), value: t("2 camere libere", "2 rooms free") },
+      { label: t("Stanotte", "Tonight"), value: t("c’è posto", "rooms free") },
       { label: t("Check-in", "Check-in"), value: t("fino alle 20", "until 8 pm") },
     ],
     asks: [
       { say: t("Camera verde a 95 euro", "Green room for 95 euros"), confirm: t("Camera verde: da €105 a €95 a notte. Cambio il prezzo?", "Green room: from €105 to €95 a night. Shall I change the price?"), row: 0, value: t("€95 a notte", "€95 a night") },
-      { say: t("Stanotte siamo al completo", "We’re full tonight"), confirm: t("Stanotte: al completo. Lo scrivo sul sito?", "Tonight: full. Shall I put it on the website?"), row: 1, value: t("al completo", "full") },
+      { say: t("Stanotte siamo al completo", "We’re full tonight"), confirm: t("Stanotte: al completo. Prima notte libera: domani. Lo scrivo sul sito?", "Tonight: full. First free night: tomorrow. Shall I put it on the website?"), row: 1, value: t("al completo", "full") },
       { say: t("Check-in fino alle 22", "Check-in until 10"), confirm: t("Check-in: fino alle 22. Cambio l’orario?", "Check-in: until 10 pm. Shall I change it?"), row: 2, value: t("fino alle 22", "until 10 pm") },
     ],
   },
@@ -761,6 +762,7 @@ const hotel: Trade = {
         { icon: "globe", name: t("Sito in 4 lingue", "Website in 4 languages"), detail: t("Italiano, inglese, francese e tedesco", "Italian, English, French and German") },
         { icon: "bed", name: t("Una pagina per ogni camera", "A page for every room"), detail: t("Foto, servizi, prezzo di partenza e il tuo CIN", "Photos, services, starting price and your CIN code") },
         { icon: "calendar", name: t("Richieste di prenotazione", "Booking requests"), detail: t("Camera e date già scritte, su WhatsApp o via email", "Room and dates already filled in, on WhatsApp or by email") },
+        { icon: "chat", name: t("Cambi con un messaggio", "Changes by message"), detail: t("Prezzi, chiusure e notti al completo, in un minuto", "Prices, closures and full nights, in a minute") },
         GOOGLE,
         { icon: "card", name: t("3 card NFC", "3 NFC cards"), detail: t("In reception e a colazione: recensioni e informazioni utili", "At reception and breakfast: reviews and useful information") },
       ],

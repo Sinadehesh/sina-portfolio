@@ -37,6 +37,23 @@ export function dayName(date, locale, style = "long") {
   return locale.startsWith("fr") ? name.replace(/(^| )1 /, "$11er ") : name; // "vendredi 1er janvier"
 }
 
+/** "Dal 8 al 11 agosto" -> "Dall’8 all’11 agosto": before 8 and 11 Italian changes the word. */
+export const elide = (text) => text.replace(/\b([Dd]?)al (?=(8|11)\b)/g, "$1all’");
+
+/**
+ * Days in a row, in words: "Dal 10 al 20 agosto", "28 December to 3 January".
+ * texts: { dates: "Dal {a} al {b}", until: "Fino al {d}" } in the visitor's language
+ * from:  the first day, or null when it has already begun ("Fino al 20 agosto")
+ */
+export function rangeName(from, to, locale, texts) {
+  const it = (x) => (locale.startsWith("it") ? elide(x) : x);
+  if (!from) return it(fill(texts.until, { d: dayName(to, locale, "date") }));
+  if (from === to) return dayName(to, locale);
+  const n = String(Number(from.slice(8)));
+  const day = locale.startsWith("de") ? `${n}.` : locale.startsWith("fr") && n === "1" ? "1er" : n;
+  return it(fill(texts.dates, { a: from.slice(0, 7) === to.slice(0, 7) ? day : dayName(from, locale, "date"), b: dayName(to, locale, "date") }));
+}
+
 /** "18:30" stays as it is, except in English: "6:30pm". */
 export function timeName(hhmm, lang) {
   if (lang !== "en") return hhmm;

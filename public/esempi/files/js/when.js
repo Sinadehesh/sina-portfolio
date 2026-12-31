@@ -67,22 +67,49 @@ export function askTimes(date, hours, special, now) {
   return out;
 }
 
-/** The next dates with at least one time to ask for. */
-export function askDays(hours, special, now, count) {
+/**
+ * Nothing left to book on this date: the business is closed, or it said so.
+ * page:  0 = anything they have, otherwise one room of a hotel
+ * full:  [["2026-12-31", 0], ["2027-01-02", 3], ...], where 0 = the whole business
+ * rooms: the rooms on offer: once each of them is taken, the hotel is full too
+ */
+export function isFull(date, page, { full = [], special = {}, rooms = [] }) {
+  if (special[date] && !special[date].length) return true;
+  const taken = (p) => full.some(([d, x]) => d === date && x === p);
+  return taken(0) || (page ? taken(page) : rooms.length > 0 && rooms.every(taken));
+}
+
+/** The first night of a stay that can't be booked, or null when all of them can. */
+export function takenNight(from, to, page, cfg) {
+  for (let date = from; date < to; date = plusDays(date, 1)) if (isFull(date, page, cfg)) return date;
+  return null;
+}
+
+/** The next dates with at least one time to ask for and a place left. */
+export function askDays(hours, special, now, count, full = []) {
   const out = [];
-  for (let i = 0; i < 30 && out.length < count; i++) {
+  for (let i = 0; i < 60 && out.length < count; i++) {
     const date = plusDays(now.date, i);
-    if (askTimes(date, hours, special, now).length) out.push(date);
+    if (!isFull(date, 0, { full }) && askTimes(date, hours, special, now).length) out.push(date);
   }
   return out;
+}
+
+/** The first day with a place left, only when the days before it are full: else null. */
+export function firstFree(hours, special, now, full) {
+  const [free] = askDays(hours, special, now, 1, full);
+  return free && free !== askDays(hours, special, now, 1)[0] ? free : null;
 }
 
 /**
  * The gym's next seven days, today first.
  * slots:   [{ id, page, day, starts, minutes, trainer }]
- * changes: [{ slot, date, starts }]   starts null = cancelled that day
+ * changes: [{ slot, date, state, starts, trainer }]   one lesson on one date:
+ *          "off" = cancelled, "full" = no places left, "on" = it takes place;
+ *          starts and trainer only when they are not the usual ones
  * special: days with other hours: closed days have no classes, and on a
- *          shorter day a class outside the hours is cancelled
+ *          shorter day a class outside the hours is cancelled, unless it was
+ *          given a time of its own for that day
  */
 export function weekOf(slots, changes, today, special = {}) {
   return Array.from({ length: 7 }, (_, i) => {
@@ -95,7 +122,8 @@ export function weekOf(slots, changes, today, special = {}) {
       .map((s) => {
         const change = changes.find((c) => c.slot === s.id && c.date === date);
         const starts = change?.starts || s.starts;
-        return { ...s, starts, off: change ? change.starts === null : !inside(starts), moved: Boolean(change?.starts) && change.starts !== s.starts };
+        const off = change?.state === "off" || (!change?.starts && !inside(starts));
+        return { ...s, starts, trainer: change?.trainer || s.trainer, off, full: !off && change?.state === "full", moved: starts !== s.starts };
       })
       .sort((a, b) => a.starts.localeCompare(b.starts));
     return { date, lessons };

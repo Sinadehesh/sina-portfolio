@@ -3,7 +3,7 @@
 // It never sends or saves what a visitor writes: the forms only open the
 // visitor's own WhatsApp or email.
 
-import { romeNow, openState, askDays, askTimes, nights, plusDays, weekday, weekOf, toMinutes } from "./when.js";
+import { romeNow, openState, askDays, askTimes, firstFree, isFull, takenNight, nights, plusDays, weekday, weekOf, toMinutes } from "./when.js";
 import { compose, whatsapp, email, dayName, timeName, fill } from "./message.js";
 import { lessonsHtml, dayLabel, nextHtml, openingDay } from "./board.js";
 
@@ -76,13 +76,30 @@ document.addEventListener("click", (e) => {
 
 // ---------- Request forms ----------
 
-/** A month to choose arrival and departure in, two taps in all. */
+/**
+ * A month to choose arrival and departure in, two taps in all.
+ * A night that is taken can't be the first one, but the morning after the
+ * night before it is still a good day to leave.
+ */
 function calendar(box, changed) {
   const today = romeNow().date;
+  const pick = $("#q-room", box.closest("form"));
+  const idOf = (option) => Number(option?.dataset.id || 0);
+  const taken = { full: cfg.full, special: cfg.special, rooms: pick ? [...pick.options].map(idOf).filter(Boolean) : [] };
+  const room = () => idOf(pick?.selectedOptions[0]);
+  const busy = (date) => isFull(date, room(), taken);
+  /** The first night from today on that the whole hotel still has, if tonight is gone. */
+  const free = () => {
+    if (!isFull(today, 0, taken)) return null;
+    for (let i = 1; i <= 540; i++) if (!isFull(plusDays(today, i), 0, taken)) return plusDays(today, i);
+    return null;
+  };
+  const soon = free();
   // In the last days of a month people book for the next one.
-  let month = plusDays(today, 3).slice(0, 7);
+  let month = [plusDays(today, 3), soon || today].sort()[1].slice(0, 7);
   let from = null;
   let to = null;
+  let gone = null; // the night that made us refuse the dates just chosen
   const label = make("p", { className: "cal-month" });
   label.setAttribute("aria-live", "polite");
   const arrow = (n, text, d) => {
@@ -101,7 +118,14 @@ function calendar(box, changed) {
   const grid = make("div", { className: "cal-grid" });
   const sum = make("p", { className: "cal-sum" });
   sum.setAttribute("aria-live", "polite");
-  box.append(make("div", { className: "cal-top" }, back, label, ahead), grid, sum);
+  const note = make("p", { className: "cal-note", hidden: true });
+  note.setAttribute("aria-live", "polite");
+  if (soon) {
+    // "Full" only when it is: a hotel that is closed tonight just says when it is back.
+    const shut = isFull(today, 0, { special: cfg.special });
+    box.append(make("p", { className: "free", textContent: [shut ? "" : w.fullTonight, fill(w.nextFree, { d: dayName(soon, cfg.locale) })].filter(Boolean).join(" ") }));
+  }
+  box.append(make("div", { className: "cal-top" }, back, label, ahead), grid, note, sum);
 
   function draw() {
     const first = `${month}-01`;
@@ -110,11 +134,16 @@ function calendar(box, changed) {
     ahead.disabled = month >= plusDays(today, 540).slice(0, 7);
     const cells = Array.from({ length: 7 }, (_, d) => make("span", { className: "cal-wd", textContent: new Intl.DateTimeFormat(cfg.locale, { weekday: "narrow", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + d))) }));
     for (let i = 0; i < weekday(first); i++) cells.push(make("span"));
+    let key = false; // is there a crossed-out night to explain?
     for (let date = first; date.startsWith(month); date = plusDays(date, 1)) {
-      const b = make("button", { type: "button", textContent: Number(date.slice(8)), disabled: date < today });
+      const full = date >= today && busy(date);
+      const leave = from && !to && date > from && !takenNight(from, date, room(), taken);
+      const b = make("button", { type: "button", textContent: Number(date.slice(8)), disabled: date < today || (full && !leave && date !== to) });
       b.dataset.date = date;
-      b.setAttribute("aria-label", dayName(date, cfg.locale));
+      b.setAttribute("aria-label", full ? `${dayName(date, cfg.locale)}, ${w.busy}` : dayName(date, cfg.locale));
       b.setAttribute("aria-pressed", String(date === from || date === to));
+      if (full) b.classList.add("full");
+      key ||= full;
       if (date === from) b.classList.add("from");
       if (date === to) b.classList.add("to");
       if (from && to && date > from && date < to) b.classList.add("in");
@@ -126,14 +155,26 @@ function calendar(box, changed) {
     const [one, many] = JSON.parse(box.dataset.nights);
     sum.textContent = n ? `${dayName(from, cfg.locale, "short")} → ${dayName(to, cfg.locale, "short")} · ${n === 1 ? one : fill(many, { n })}` : from ? `${box.dataset.arrive}: ${dayName(from, cfg.locale)}` : "";
     sum.classList.toggle("ready", Boolean(n));
+    note.textContent = gone ? fill(w.busyNight, { d: dayName(gone, cfg.locale) }) : key ? w.busyKey : "";
+    note.classList.toggle("told", Boolean(gone));
+    note.hidden = !note.textContent;
   }
   grid.addEventListener("click", (e) => {
     const date = e.target.dataset?.date;
     if (!date) return;
-    if (!from || to || date <= from) [from, to] = [date, null];
-    else to = date;
+    gone = from && !to && date > from ? takenNight(from, date, room(), taken) : null;
+    if (from && !to && date > from && !gone) to = date;
+    else if (!busy(date)) [from, to] = [date, null];
+    else return;
     draw();
     $(`[data-date="${date}"]`, grid)?.focus();
+    changed({ nights: from && to ? nights(from, to) : 0 });
+  });
+  // Another room can be taken on nights when the first one was free.
+  pick?.addEventListener("change", () => {
+    gone = from ? takenNight(from, to || plusDays(from, 1), room(), taken) : null;
+    if (gone) [from, to] = [null, null];
+    draw();
     changed({ nights: from && to ? nights(from, to) : 0 });
   });
   draw();
@@ -144,6 +185,7 @@ function calendar(box, changed) {
     return {
       missing: from ? (to ? "" : box.dataset.leave) : box.dataset.arrive,
       focus: () => $("button:not([disabled])", grid)?.focus(),
+      values: { arrival: from, departure: to },
       lines: say(cfg.locale, box.dataset.arrive, box.dataset.leave, n === 1 ? one : fill(many, { n })),
       italian: say("it-IT", "arrivo", "partenza", n === 1 ? "1 notte" : `${n} notti`),
     };
@@ -163,8 +205,9 @@ function dayAndTime(days, times, changed) {
         return b;
       })
     );
-  const long = askDays(cfg.hours, cfg.special, now, 21);
+  const long = askDays(cfg.hours, cfg.special, now, 21, "any" in days.dataset ? [] : cfg.full);
   let date = long[0] || null; // the first free day is already chosen: one tap less
+  if (!date) $(".chips", days).before(make("p", { className: "free", textContent: w.noDays }));
   let more = false;
   function draw(focus) {
     const shown = more ? long : long.slice(0, 5);
@@ -228,6 +271,13 @@ const REACT = {
 };
 for (const scene of $$('[data-scene="hotel"]')) REACT.hotel(scene, { nights: 0 });
 
+// "First free slot: Tuesday 5 January", when the days before it are full.
+for (const el of $$("[data-free]")) {
+  const day = firstFree(cfg.hours, cfg.special, romeNow(), cfg.full);
+  if (day) el.textContent = fill(w.firstFree, { d: dayName(day, cfg.locale) });
+  el.hidden = !day;
+}
+
 for (const form of $$("form.ask")) {
   const scene = $(`[data-scene]`, form.closest(".hero") || form);
   const readers = [];
@@ -244,7 +294,7 @@ for (const form of $$("form.ask")) {
       readers.push(() => {
         const value = input.value.trim();
         const option = input.selectedOptions?.[0];
-        return { missing: input.required && !value ? label.textContent.replace(/\?$/, "") : "", focus: () => input.focus(), lines: [[label.dataset.say || label.textContent.replace(/\?$/, ""), value]], italian: [[label.dataset.it, option ? option.dataset.it : value]] };
+        return { missing: input.required && !value ? label.textContent.replace(/\?$/, "") : "", focus: () => input.focus(), values: option ? { [input.name]: option.dataset.id } : {}, lines: [[label.dataset.say || label.textContent.replace(/\?$/, ""), value]], italian: [[label.dataset.it, option ? option.dataset.it : value]] };
       });
     }
   }
@@ -274,11 +324,14 @@ for (const form of $$("form.ask")) {
       italian: cfg.lang === "it" ? null : [["", form.dataset.helloIt], ...parts.flatMap((p) => p.italian)],
       tag: cfg.tag,
     });
-    const mail = e.submitter?.dataset.way === "mail";
-    const url = mail ? email(cfg.mail || "", form.dataset.helloIt, text) : whatsapp(cfg.wa, text);
+    const way = e.submitter?.dataset.way;
+    const mail = way === "mail";
+    const url = mail ? email(cfg.mail || "", form.dataset.helloIt, text)
+      : way === "online" ? fill(cfg.online, Object.assign({}, ...parts.map((p) => p.values)))
+      : whatsapp(cfg.wa, text);
     if (mail) location.href = url;
     else window.open(url, "_blank", "noopener");
-    show(done, `${mail ? w.mailOpen : w.open} `, make("a", { href: url, target: mail ? "" : "_blank", rel: "noopener", textContent: w.again }));
+    show(done, way === "online" ? "" : `${mail ? w.mailOpen : w.open} `, make("a", { href: url, target: mail ? "" : "_blank", rel: "noopener", textContent: w.again }));
     scene?.classList.add("sent");
   });
 }
