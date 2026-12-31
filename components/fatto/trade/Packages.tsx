@@ -41,7 +41,7 @@ export default function Packages({ copy, prices, extra, ui, todo, lang }: {
                 {p.items.map((item, k) => (
                   <li key={item.name} style={{ "--k": k } as CSSProperties}>
                     <span className="tr-tile"><Icon name={item.icon} /></span>
-                    <span><strong>{item.name}</strong> {item.detail}{item.todo && todo && <> <em>{todo}</em></>}</span>
+                    <span><strong>{item.name}</strong> {item.detail}{item.to && <> <a href={item.to} aria-label={`${ui.trial}: ${item.name}`}>{ui.trial}</a></>}{item.todo && todo && <> <em>{todo}</em></>}</span>
                   </li>
                 ))}
               </ul>

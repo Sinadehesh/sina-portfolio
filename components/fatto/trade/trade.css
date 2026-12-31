@@ -254,7 +254,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .is-yes .tr-giulia, .is-taken .tr-chen { opacity: 1; translate: 0 0; transition: translate .55s var(--spring), opacity .12s; }
 .is-yes .tr-giulia { animation: tr-sit .55s var(--spring); }
 .tr-two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.tr-two .fp-btn { padding-inline: .5rem; }
+.tr-two .fp-btn { padding-inline: .5rem; text-wrap: balance; }
 .tr-before.is-waiting :is(.tr-chat > p, .fp-btn) { animation-play-state: paused; }
 .tr-before .tr-months { min-height: 5.6rem; }
 @keyframes tr-sit { from { translate: 0 -5rem; } }
@@ -451,6 +451,9 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .is-open .tr-inside li { animation: tr-pop .5s var(--spring) calc(.2s + var(--k) * 70ms) backwards; }
 .tr-inside strong { display: block; font-size: 1.08rem; }
 .tr-inside em { display: inline-block; vertical-align: .05em; font-style: normal; font-size: .8rem; font-weight: 700; border: 1.5px dashed; border-radius: .4rem; padding: 0 .4rem; }
+/* What can already be tried on the example website. */
+.tr-inside li a { display: inline-block; padding-block: .15rem; font-weight: 700; text-decoration: underline 2px; text-underline-offset: .2em; }
+.tr-inside li a:hover { text-decoration-thickness: 3px; }
 .tr-tile { flex: none; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; background: #fff; color: var(--ink); border-radius: .9rem; font-size: 1.35rem; }
 .tr-inside .fp-btn { margin-top: auto; width: 100%; background: var(--ink); color: #fff; font-size: 1.15rem; }
 .tr-packs > li:nth-child(3) .fp-btn { background: #fff; color: var(--ink); }
@@ -533,7 +536,8 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-room tbody :is(th, td) { height: 2.7rem; }
   .tr-room tbody th { font-size: 1.1rem; padding-left: .7rem; }
   .tr-visits { gap: .12rem; }
-  .tr-visits i { width: 1.15rem; height: 1.15rem; font-size: .6rem; }
+  /* Three visits always leave a gap before the next week. */
+  .tr-visits i { flex: none; width: clamp(.76rem, 3.9vw, 1.15rem); height: clamp(.76rem, 3.9vw, 1.15rem); font-size: clamp(.42rem, 2.1vw, .6rem); }
   .tr-flag span { font-size: 1rem; padding: .3rem .8rem; border-radius: 1rem; max-width: 7.6rem; }
   .tr-deep .tr-chat { min-height: 9.5rem; }
   .tr-class .tr-chat { min-height: 13.4rem; }

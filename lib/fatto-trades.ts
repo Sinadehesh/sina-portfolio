@@ -65,7 +65,8 @@ export interface Trade {
   play: { title: Text; lede: Text; alt: Text; picks: { icon: IconName; name: Text; to: Text }[] };
   chat: { rows: { label: Text; value: Text }[]; asks: { say: Text; confirm: Text; row: number; value: Text }[] };
   week: { name: Text; hours: Text; services: Text[]; button: Text };
-  packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; todo?: boolean }[] }[];
+  /** todo: not built yet. to: where the visitor can try it, on the example website. */
+  packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; todo?: boolean; to?: Text }[] }[];
   packsNote: Text;
   first: Text;
   form: { title: Text; subject: Text; intro: Text; venue: Text; placeholder: Text };
@@ -134,6 +135,7 @@ export const tradeUi = {
     monthly: t("al mese", "a month"),
     plus: t("Tutto il pacchetto prima, più:", "Everything in the one before, plus:"),
     open: t("Guarda cosa c’è", "See what’s inside"),
+    trial: t("Provalo", "Try it"),
     choose: t("Comincia con una demo gratis", "Start with a free demo"),
     extras: t(
       "Inserzioni e costi dei messaggi WhatsApp si pagano a parte. Te li dico prima di iniziare.",
@@ -173,6 +175,8 @@ const COUNT = {
   detail: t("Quante richieste sono arrivate dal sito", "How many requests came from the website"),
   todo: true,
 };
+/** The example website's page with a customer's phone beside the staff's page (venue-kit, docs/reminders.md). It sends nothing. */
+const DESK = (site: string) => t(`/esempi/${site}/clienti/`, `/esempi/${site}/en/clienti/`);
 const BRANCHES = {
   icon: "building" as const,
   name: t("Fino a 3 sedi", "Up to 3 locations"),
@@ -291,7 +295,7 @@ const dentist: Trade = {
       when: t("Per ricevere richieste anche a studio chiuso.", "To get requests even when you’re closed."),
       items: [
         { icon: "calendar", name: t("Richieste di appuntamento", "Appointment requests"), detail: t("Nome, giorno e ora. Nessun dato sulla salute", "Name, day and time. No health details") },
-        { icon: "bell", name: t("Promemoria il giorno prima", "A reminder the day before"), detail: t("Il paziente conferma o sposta con un tocco", "Patients confirm or move it with one tap"), todo: true },
+        { icon: "bell", name: t("Promemoria il giorno prima", "A reminder the day before"), detail: t("Il paziente conferma o sposta con un tocco", "Patients confirm or move it with one tap"), to: DESK("dentista") },
         { icon: "globe", name: t("Due lingue in più", "Two more languages"), detail: t("Quelle che parlano i tuoi pazienti", "The ones your patients speak") },
         COUNT,
       ],
@@ -456,7 +460,7 @@ const garage: Trade = {
       name: t("Tornano da te", "They come back"),
       when: t("Per non perdere revisioni, tagliandi e cambi gomme.", "So you don’t lose inspections, services and tyre changes."),
       items: [
-        { icon: "bell", name: t("Promemoria delle scadenze", "Due-date reminders"), detail: t("Revisione, tagliando e gomme, a chi ti ha detto sì", "Inspection, service and tyres, to customers who said yes"), todo: true },
+        { icon: "bell", name: t("Promemoria delle scadenze", "Due-date reminders"), detail: t("Revisione, tagliando e gomme, a chi ti ha detto sì", "Inspection, service and tyres, to customers who said yes"), to: DESK("officina") },
         { icon: "calendar", name: t("Richieste di appuntamento", "Booking requests"), detail: t("Giorno, ora e modello, su WhatsApp", "Day, time and model, on WhatsApp") },
         { icon: "mobile", name: t("Libretto nel telefono", "Service book on the phone"), detail: t("I lavori fatti e il prossimo, sempre con il cliente", "Work done and what’s next, always with the customer"), todo: true },
         COUNT,
@@ -621,9 +625,9 @@ const gym: Trade = {
       name: t("Restano", "They stay"),
       when: t("Per accorgerti di chi sta per smettere, prima che disdica.", "To notice who’s about to quit, before they cancel."),
       items: [
-        { icon: "chat", name: t("“Ci manchi”", "“We miss you”"), detail: t("Un messaggio a chi non viene da due settimane", "A message to people who haven’t come for two weeks"), todo: true },
+        { icon: "chat", name: t("“Ci manchi”", "“We miss you”"), detail: t("Un messaggio a chi non viene da due settimane", "A message to people who haven’t come for two weeks"), to: DESK("palestra") },
         { icon: "mobile", name: t("Tessera nel telefono", "Card on the phone"), detail: t("Ingressi contati e il premio che scegli tu", "Visits counted, with the reward you choose"), todo: true },
-        { icon: "bell", name: t("Messaggi per i posti liberi", "Messages about free spots"), detail: t("A chi ha salvato la tua tessera", "To people who saved your card"), todo: true },
+        { icon: "bell", name: t("Messaggi per i posti liberi", "Messages about free spots"), detail: t("A chi ti ha detto sì", "To people who said yes"), to: DESK("palestra") },
         COUNT,
       ],
     },
@@ -637,7 +641,7 @@ const gym: Trade = {
       ],
     },
   ],
-  packsNote: t("I messaggi arrivano solo a chi ha salvato la tua tessera.", "Messages only reach people who saved your card."),
+  packsNote: t("I messaggi arrivano solo a chi ha detto sì.", "Messages only go to people who said yes."),
   first: t("La prima palestra puoi essere tu.", "You could be the first gym."),
   form: {
     title: t("Vediamo la tua palestra.", "Let’s look at your gym."),
@@ -653,7 +657,7 @@ const gym: Trade = {
     },
     {
       question: t("A chi arrivano i messaggi?", "Who gets the messages?"),
-      answer: t("Solo a chi ha salvato la tua tessera sul telefono e ha detto sì. Può smettere quando vuole.", "Only people who saved your card on their phone and said yes. They can stop whenever they like."),
+      answer: t("Solo a chi ha detto sì. Lo chiedi quando si iscrive, e può smettere quando vuole.", "Only people who said yes. You ask when they sign up, and they can stop whenever they like."),
     },
     {
       question: t("Mi garantisci i corsi pieni?", "Do you guarantee full classes?"),
@@ -780,8 +784,8 @@ const hotel: Trade = {
       name: t("Tornano da te", "They come back"),
       when: t("Per far prenotare da te chi ha già dormito da te.", "To get past guests to book with you directly."),
       items: [
-        { icon: "chat", name: t("Messaggi prima dell’arrivo", "Messages before arrival"), detail: t("Strada, check-in e consigli, nella lingua dell’ospite", "Directions, check-in and tips, in the guest’s language"), todo: true },
-        { icon: "bell", name: t("Messaggi dopo la partenza", "Messages after they leave"), detail: t("Un grazie, il link per la recensione e il tuo sito", "A thank-you, the review link and your website"), todo: true },
+        { icon: "chat", name: t("Messaggi prima dell’arrivo", "Messages before arrival"), detail: t("Strada, check-in e consigli, in quattro lingue", "Directions, check-in and tips, in four languages"), to: DESK("hotel") },
+        { icon: "bell", name: t("Messaggi dopo la partenza", "Messages after they leave"), detail: t("Un grazie, il link per la recensione e il tuo sito", "A thank-you, the review link and your website"), to: DESK("hotel") },
         { icon: "mobile", name: t("Tessera dell’ospite", "Guest card"), detail: t("Nel telefono, con il vantaggio che scegli tu per chi torna", "On their phone, with the returning-guest perk you choose"), todo: true },
         COUNT,
       ],
@@ -844,6 +848,10 @@ export const trades: Record<TradeId, Trade> = { dentist, garage, gym, hotel };
 
 /* The one graphic that only that trade has. */
 
+/*
+ * The three scenes with a message use the words the customer really gets (venue-kit, site/assets-trade/js/remind-text.js).
+ */
+
 /** The reminder never says what the appointment is for: that would be health data. */
 export const dayBefore = {
   when: t("Domani, 15:00", "Tomorrow, 3 pm"),
@@ -852,11 +860,11 @@ export const dayBefore = {
   free: t("Posto libero. Fai in tempo a chiamare Chen.", "A free place. There’s time to call Chen."),
   taken: t("Viene Chen.", "Chen is coming."),
   phone: t("Il telefono di Giulia", "Giulia’s phone"),
-  message: t("Ciao Giulia, ti aspettiamo domani alle 15. Vieni?", "Hi Giulia, we’re expecting you tomorrow at 3. Are you coming?"),
-  yes: t("SÌ, vengo", "YES, I am"),
-  no: t("Non posso", "I can’t"),
-  offer: t("Nessun problema. Giovedì alle 10?", "No problem. Thursday at 10?"),
-  agreed: t("SÌ, giovedì", "YES, Thursday"),
+  message: t("Ciao Giulia, ti aspettiamo domani alle\u00a015. Vieni? Rispondi con un tocco.", "Hi Giulia, we’re expecting you tomorrow at 3\u00a0pm. Are you coming? Just tap to answer."),
+  yes: t("Sì, vengo", "Yes, I’m coming"),
+  no: t("Non posso", "I can’t make it"),
+  offer: t("Nessun problema. Ti va bene giovedì alle\u00a010?", "No problem. Would Thursday at 10\u00a0am suit you?"),
+  agreed: t("Sì, va bene", "Yes, that’s fine"),
   slots: [t("Domani 15:00", "Tomorrow 3 pm"), t("Giovedì 10:00", "Thursday 10 am")],
   done: [t("Confermato, senza una telefonata.", "Confirmed, without a phone call."), t("Una poltrona che restava vuota.", "A chair that would have stayed empty.")],
   again: t("Prova l’altra risposta", "Try the other answer"),
@@ -969,12 +977,12 @@ export const visitBoard = {
   flag: t("Manca da 14 giorni", "Away for 14 days"),
   phone: t("Messaggio a Marco", "Message to Marco"),
   message: t(
-    "Ciao Marco, non ti vediamo da due settimane. Giovedì alle 19 c’è Funzionale: ti tengo un posto?",
-    "Hi Marco, we haven’t seen you for two weeks. Functional is on Thursday at 7 pm: shall I keep you a spot?",
+    "Ciao Marco, non ti vediamo da due settimane. Ti teniamo un posto a Funzionale per giovedì alle\u00a019? Rispondi con un tocco.",
+    "Hi Marco, we haven’t seen you for two weeks. Shall we keep you a place in Functional for Thursday at 7\u00a0pm? Just tap to answer.",
   ),
   send: t("Scrivi a Marco", "Write to Marco"),
   waiting: t("Sta leggendo…", "Reading…"),
-  yes: t("Sì, ci sono!", "Yes, I’m in!"),
+  yes: t("Sì, ci sono", "Yes, I’m in"),
   back: t("Marco è tornato.", "Marco is back."),
   again: t("Ricomincia", "Start again"),
   note: t(
@@ -994,10 +1002,10 @@ export const serviceRoad = {
   phone: t("Il telefono di Marco", "Marco’s phone"),
   wait: t("Marco non ci pensa.", "Marco isn’t thinking about it."),
   message: t(
-    "Ciao Marco, la revisione della tua Panda scade a fine mese. Ti tengo un posto giovedì alle 9?",
-    "Hi Marco, the inspection on your Panda is due at the end of the month. Shall I keep you a slot on Thursday at 9?",
+    "Ciao Marco, la revisione della tua auto (Panda) scade a fine mese. Ti teniamo un posto giovedì alle\u00a09? Rispondi con un tocco.",
+    "Hi Marco, the inspection for your car (Panda) runs out at the end of the month. Shall we keep a slot for you on Thursday at 9\u00a0am? Just tap to answer.",
   ),
-  yes: t("SÌ, giovedì", "YES, Thursday"),
+  yes: t("Sì, va bene", "Yes, that’s fine"),
   booked: t("Giovedì 9:00", "Thursday 9 am"),
   who: t("Marco, Panda, revisione", "Marco, Panda, inspection"),
   done: t("Un lavoro che stavi per perdere.", "A job you were about to lose."),

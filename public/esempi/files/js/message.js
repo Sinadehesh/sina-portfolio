@@ -61,3 +61,6 @@ export function timeName(hhmm, lang) {
   const m = hhmm.slice(3);
   return `${h % 12 || 12}${m === "00" ? "" : `:${m}`}${h < 12 ? "am" : "pm"}`;
 }
+
+/** Inside a sentence: "alle 9:00", not "alle 09:00". */
+export const timeInWords = (hhmm, lang) => timeName(hhmm, lang).replace(/^0(?=\d)/, "");
