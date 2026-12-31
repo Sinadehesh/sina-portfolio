@@ -209,6 +209,11 @@ npm run deploy       # builds, then wrangler pages deploy out
 Note that `wrangler.jsonc` here is a **Pages** configuration. A Workers-style
 `assets` block is a different schema and Pages rejects it.
 
+**fattomarketing.it** is a second custom domain of this same Pages project
+(Custom domains in the Cloudflare dashboard). `functions/index.js` answers only
+`/`: on that domain it shows `/it/fatto` without changing the address; on every
+other domain it serves the normal home page.
+
 Because `next/image` optimisation needs a server, it is turned off
 (`images.unoptimized`); size images and videos before adding them.
 

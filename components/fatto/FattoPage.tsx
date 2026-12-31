@@ -382,7 +382,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
         <div className="fp-wrap flex flex-wrap items-center justify-between gap-6 py-10">
           <FattoMark className="h-14 w-auto" color="#ffd100" />
           <p className="flex flex-wrap gap-x-6 gap-y-2">
-            <a href="/" className="fp-link py-2">
+            <a href="https://sinadehesh.com/" className="fp-link py-2">
               {copy.footer.by}
             </a>
             <a href={copy.example.casePath} className="fp-link py-2">
