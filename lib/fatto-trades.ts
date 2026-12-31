@@ -243,8 +243,8 @@ const dentist: Trade = {
     verdict: t("Hai scelto come sceglie un paziente.", "You just chose the way a patient does."),
   },
   scene: {
-    title: t("Il sito risponde\nprima del telefono.", "Your website answers\nbefore the phone does."),
-    lede: t("Tocca le domande che ti fanno ogni giorno.", "Tap the questions you get every day."),
+    title: t("Chi viene domani?\nLo sai già oggi.", "Who’s coming tomorrow?\nYou know today."),
+    lede: t("Rispondi al messaggio di Giulia e guarda la poltrona.", "Answer Giulia’s message and watch the chair."),
   },
   play: {
     title: t("Fai il paziente\nper un minuto.", "Be the patient\nfor a minute."),
@@ -844,17 +844,23 @@ export const trades: Record<TradeId, Trade> = { dentist, garage, gym, hotel };
 
 /* The one graphic that only that trade has. */
 
-export const calmPhone = {
-  questions: [
-    { ask: t("Siete aperti sabato?", "Are you open on Saturday?"), answer: t("Sì, dalle 9 alle 13", "Yes, 9 am to 1 pm") },
-    { ask: t("Dove si parcheggia?", "Where can I park?"), answer: t("Nel cortile, citofono 3", "In the courtyard, buzzer 3") },
-    { ask: t("Curate anche i bambini?", "Do you see children?"), answer: t("Sì, dai 4 anni", "Yes, from age 4") },
-    { ask: t("Cosa porto alla prima visita?", "What do I bring the first time?"), answer: t("Radiografie e tessera sanitaria", "X-rays and health card") },
-  ],
-  ringing: t("Il telefono squilla", "The phone is ringing"),
-  left: t("Ancora {n}", "{n} to go"),
-  done: t("Quattro domande. Nessuno squillo.", "Four questions. Not one ring."),
-  again: t("Ricomincia", "Start again"),
+/** The reminder never says what the appointment is for: that would be health data. */
+export const dayBefore = {
+  when: t("Domani, 15:00", "Tomorrow, 3 pm"),
+  asking: t("Giulia viene?", "Is Giulia coming?"),
+  coming: t("Giulia viene.", "Giulia is coming."),
+  free: t("Posto libero. Fai in tempo a chiamare Chen.", "A free place. There’s time to call Chen."),
+  taken: t("Viene Chen.", "Chen is coming."),
+  phone: t("Il telefono di Giulia", "Giulia’s phone"),
+  message: t("Ciao Giulia, ti aspettiamo domani alle 15. Vieni?", "Hi Giulia, we’re expecting you tomorrow at 3. Are you coming?"),
+  yes: t("SÌ, vengo", "YES, I am"),
+  no: t("Non posso", "I can’t"),
+  offer: t("Nessun problema. Giovedì alle 10?", "No problem. Thursday at 10?"),
+  agreed: t("SÌ, giovedì", "YES, Thursday"),
+  slots: [t("Domani 15:00", "Tomorrow 3 pm"), t("Giovedì 10:00", "Thursday 10 am")],
+  done: [t("Confermato, senza una telefonata.", "Confirmed, without a phone call."), t("Una poltrona che restava vuota.", "A chair that would have stayed empty.")],
+  again: t("Prova l’altra risposta", "Try the other answer"),
+  note: t("Esempio. Il promemoria arriva solo a chi lo vuole, e non dice mai per quale cura.", "Example. The reminder only goes to patients who want it, and never says what the visit is for."),
 };
 
 /** What a direct night saves, in euros: the hotel packages say how many of them cover the price. */

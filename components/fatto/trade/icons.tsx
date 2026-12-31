@@ -42,13 +42,3 @@ export function Icon({ name, className = "" }: { name: IconName; className?: str
     </svg>
   );
 }
-
-/** The same icon drawn inside another picture, centred on (x, y). */
-export function IconIn({ name, x, y, size, className }: { name: IconName; x: number; y: number; size: number; className?: string }) {
-  return (
-    <g transform={`translate(${x - size / 2} ${y - size / 2}) scale(${size / 24})`} className={className}
-      fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-      {ICONS[name]}
-    </g>
-  );
-}

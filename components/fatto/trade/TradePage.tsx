@@ -3,8 +3,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import DemoForm, { WhatsAppLink } from "../DemoForm";
 import { fredoka } from "../font";
 import { Mark } from "./Arm";
-import CalmPhone from "./CalmPhone";
 import CarYear from "./CarYear";
+import DayBefore from "./DayBefore";
 import EmptyChairs from "./EmptyChairs";
 import MapChoice from "./MapChoice";
 import MessageTool from "./MessageTool";
@@ -20,7 +20,7 @@ import "../fatto.css";
 import "./trade.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
-import { calmPhone, carYear, emptyChairs, hubPath, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitBoard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
+import { carYear, dayBefore, emptyChairs, hubPath, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitBoard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 export const tradeViewport = (id: TradeId): Viewport => ({ themeColor: trades[id].theme, colorScheme: "light" });
@@ -55,7 +55,7 @@ function Lead({ id, lang }: { id: TradeId; lang: FattoLang }) {
 
 /** How it works, in the one graphic that only this trade has. */
 function Scene({ id, lang }: { id: TradeId; lang: FattoLang }) {
-  if (id === "dentist") return <CalmPhone copy={say(calmPhone, lang)} />;
+  if (id === "dentist") return <DayBefore copy={say(dayBefore, lang)} />;
   if (id === "garage") return <ServiceRoad copy={say(serviceRoad, lang)} />;
   if (id === "gym") return <VisitBoard copy={say(visitBoard, lang)} />;
   return null;

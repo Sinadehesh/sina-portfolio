@@ -235,35 +235,29 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-mapstage h2 + p { margin-top: 1.2rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: pretty; }
 .fp.tr .tr-mapstage .fp-h2 { font-size: clamp(2.3rem, 4.1vw, 3.5rem); }
 
-/* ---- 2. Dentists: the phone that calms down ---- */
-.tr-calm { display: grid; grid-template-columns: 1fr min(25rem, 33vw, 42svh) 1fr; align-items: center; gap: 1.5rem clamp(1rem, 3vw, 3rem); }
-.tr-desk { grid-column: 2; grid-row: 1; text-align: center; }
-.tr-desk svg { display: block; width: 100%; overflow: visible; }
-.tr-asks { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(min(25rem, 33vw, 42svh) + clamp(2rem, 6vw, 6rem)); row-gap: 2.4rem; }
-.tr-asks li { position: relative; }
-.tr-body { fill: var(--main); stroke: var(--main); stroke-width: 10; stroke-linejoin: round; }
-.tr-face { fill: var(--pale); }
-.tr-hole { fill: var(--ink); }
-.tr-mark { color: var(--ink); }
-.tr-handset { fill: #fff; stroke: #fff; stroke-linecap: round; transform-origin: 200px 120px; }
-.tr-handset rect { stroke: none; }
-.tr-rings { fill: none; stroke: var(--pale); stroke-width: 11; stroke-linecap: round; transform-origin: 200px 80px; }
-.tr-desk { padding-bottom: 6.6rem; position: relative; }
-.tr-status { position: absolute; bottom: 2.4rem; left: 50%; translate: -50% 0; width: max-content; max-width: calc(min(25rem, 33vw, 42svh) + 1rem); text-wrap: balance; font: 600 1.45rem/1.2 var(--font-fredoka); min-height: 2.4em; }
-.tr-status b { display: block; font-weight: 600; color: var(--main); }
-.tr-ask { position: relative; z-index: 1; display: grid; width: 100%; min-height: 6.2rem; transform-style: preserve-3d; perspective: 900px; }
-.tr-ask > span { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; padding: 1rem 1.35rem; border-radius: 1.5rem; backface-visibility: hidden; transition: transform .6s var(--out); font: 600 1.28rem/1.2 var(--font-fredoka); }
-.tr-ask > span:first-child { background: var(--pale); color: var(--ink); }
-.tr-ask > span:last-child { background: var(--main); color: var(--on-main); transform: rotateX(-180deg); }
-.tr-ask.is-on > span:first-child { transform: rotateX(180deg); }
-.tr-ask.is-on > span:last-child { transform: none; }
-.tr-ask > span:first-child::after { content: ""; position: absolute; top: 50%; right: -.7rem; width: 1.6rem; height: 1.6rem; margin-top: -.8rem; background: inherit; border-radius: .3rem; rotate: 45deg; z-index: -1; }
-.tr-asks li:nth-child(2n) .tr-ask > span:first-child::after { right: auto; left: -.7rem; }
-.tr-ask:hover:not(.is-on) > span:first-child { background: #fff; }
-.tr-ask small { font: 500 .95rem/1.3 var(--font-sans); margin-bottom: .25rem; }
-.tr-ask strong { font-weight: 600; display: flex; gap: .45rem; align-items: center; }
-.tr-ask-arm { --turn: -58deg; --x: 86%; --y: 60%; }
-.tr-desk .fp-link { position: absolute; bottom: 0; left: 50%; translate: -50% 0; padding: .6rem; }
+/* ---- 2. Dentists: the chair and the day before ---- */
+.tr-chair { width: min(27rem, 88%, 46svh); overflow: visible; margin-top: 2.2rem; }
+.tr-chair :is(.tr-steel, .tr-cushion, .tr-armrest) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr-steel { stroke: var(--pale); }
+.tr-cushion { stroke: var(--main); }
+.tr-armrest { stroke: var(--main); stroke-width: 14; }
+.tr-lampshade { fill: #fff; stroke: #fff; stroke-width: 10; stroke-linejoin: round; }
+.tr-beam { fill: #fff; opacity: 0; transition: opacity .25s; }
+.tr-chair:is(.is-yes, .is-taken) .tr-beam { opacity: .16; transition-delay: .3s; }
+.tr-patient { fill: #fff; opacity: 0; translate: 0 -5rem; transform-box: fill-box; transform-origin: 50% 50%; }
+.tr-patient text { font: 700 23px var(--font-fredoka); text-anchor: middle; }
+.tr-smile { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.is-ask .tr-giulia { opacity: 1; translate: 0 0; }
+.tr-chair:not(.is-yes) .tr-giulia > :is(path:first-child, circle) { fill: none; stroke: #fff; stroke-width: 3.5; stroke-dasharray: 9 8; stroke-linecap: round; }
+.tr-chair:not(.is-yes) .tr-giulia .tr-smile { visibility: hidden; }
+.tr-chair:is(.is-no, .is-offer, .is-moved, .is-taken) .tr-giulia { translate: 6rem 1rem; rotate: 12deg; transition: translate .6s cubic-bezier(.5,0,.8,.5), rotate .6s, opacity .25s .35s; }
+.is-yes .tr-giulia, .is-taken .tr-chen { opacity: 1; translate: 0 0; transition: translate .55s var(--spring), opacity .12s; }
+.is-yes .tr-giulia { animation: tr-sit .55s var(--spring); }
+.tr-two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.tr-two .fp-btn { padding-inline: .5rem; }
+.tr-before.is-waiting :is(.tr-chat > p, .fp-btn) { animation-play-state: paused; }
+.tr-before .tr-months { min-height: 5.6rem; }
+@keyframes tr-sit { from { translate: 0 -5rem; } }
 
 /* ---- 2. Gyms: who came, week by week ---- */
 .tr-fine { grid-column: 1 / -1; text-align: center; font-size: .97rem; max-width: 44rem; justify-self: center; text-wrap: balance; min-height: 1.6em; }
@@ -510,14 +504,6 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-call { left: 1rem; right: 1rem; bottom: 1rem; width: auto; max-width: 27rem; padding: 1.05rem 1.15rem 1.15rem; }
   .tr-call .tr-thumb { width: 8rem; right: .4rem; top: -7.3rem; }
 
-  .tr-calm { grid-template-columns: minmax(0, 1fr); }
-  .tr-desk { grid-column: 1; width: min(17rem, 66vw); margin-inline: auto; }
-  .tr-asks { grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .tr-status { font-size: 1.25rem; max-width: 90vw; }
-  .tr-ask { min-height: 4.7rem; }
-  .tr-ask > span { padding: .7rem 1.1rem; font-size: 1.15rem; border-radius: 1.2rem; }
-  .tr-ask > span:first-child::after { display: none; }
-  .tr-ask-arm { --turn: 78deg; --x: 82%; --y: 55%; }
 
   .tr-lead { min-height: 0; gap: .8rem; padding: .9rem 1rem 1.3rem; }
   .tr-hotel .tr-hero h1 { --h1-phone: 10.4vw; }
@@ -634,8 +620,6 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-c-lamp { animation: tr-blink .3s steps(2) 1.1s 2; }
   .tr-car li { animation: tr-pop .5s var(--spring) 1.25s backwards; }
   .tr-car li + li { animation-delay: 1.4s; }
-  .tr-calm.is-seen:not(.is-calm) .tr-handset { animation: tr-ring .56s linear 3; }
-  .tr-calm.is-seen:not(.is-calm) .tr-rings { animation: tr-waves .56s ease-out 3; }
 }
 @keyframes tr-tap-dot { from { transform: translateY(-320px); } 45% { transform: translateY(16px); } 62% { transform: translateY(-34px); } 80% { transform: translateY(12px); } }
 @keyframes tr-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -651,12 +635,10 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 @keyframes tr-say { from { scale: .4; opacity: 0; } }
 @keyframes tr-dot { to { translate: 0 -.35rem; } }
 @keyframes tr-thumb { from { translate: 45rem 0; } }
-@keyframes tr-ring { 0%, 100% { transform: none; } 12% { transform: translateY(calc(var(--left) * -5px)) rotate(calc(var(--left) * 1.4deg)); } 30% { transform: translateY(calc(var(--left) * -3px)) rotate(calc(var(--left) * -1.5deg)); } 48% { transform: translateY(calc(var(--left) * -4px)) rotate(calc(var(--left) * 1.1deg)); } 64% { transform: rotate(calc(var(--left) * -.5deg)); } }
 @keyframes tr-book { from { scale: 0; } }
 @keyframes tr-missed { from { translate: 0 0; rotate: 0deg; opacity: 1; } 60% { opacity: 1; } }
 @keyframes tr-arrive { from { scale: .3; translate: 0 -12%; } }
 @keyframes tr-blink { 50% { opacity: .2; } }
-@keyframes tr-waves { from { opacity: 0; transform: scale(.86); } 60% { opacity: 1; } }
 @keyframes tr-wire { 0% { left: 0; scale: 0; } 20% { scale: 1; } 85% { scale: 1; } 100% { left: 100%; scale: 0; } }
 @keyframes tr-wire-down { 0% { top: 0; scale: 0; } 20% { scale: 1; } 85% { scale: 1; } 100% { top: 100%; scale: 0; } }
 @keyframes tr-flap { from { transform: rotateX(-95deg); } }
