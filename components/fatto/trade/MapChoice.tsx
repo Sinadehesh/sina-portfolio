@@ -8,7 +8,7 @@ import { useTimers } from "./hooks";
 import { Icon, type IconName } from "./icons";
 
 /**
- * The page's first scene. The owner becomes the customer: it hurts, it's half past two, there are three
+ * The owner becomes the customer: it hurts, it's half past two, there are three
  * places on the map. Two of them don't say enough; the third answers.
  */
 export default function MapChoice({ time, icon, copy, ui }: {

@@ -55,9 +55,8 @@ export interface Trade {
   moment: { time: string; need: Text; seek: Text };
   hero: { title: [Text, Text]; lede: Text };
   map: {
-    /** Only when the map isn't the first thing on the page (hotels, gyms). */
-    title?: Text;
-    lede?: Text;
+    title: Text;
+    lede: Text;
     query: Text; prompt: Text; names: [Text, Text, Text]; places: [Place, Place, Place]; verdict: Text;
   };
   /** The section that shows how it works. Hotels go straight from the bill to the map. */
@@ -197,13 +196,18 @@ const dentist: Trade = {
   ),
   moment: { time: "14:30", need: t("Mal di denti.", "Toothache."), seek: t("Cerca un dentista aperto adesso.", "Looking for a dentist who’s open now.") },
   hero: {
-    title: [t("Mal di denti.", "Toothache."), t("Chi chiami?", "Who do you call?")],
+    title: [t("Dieci prenotano.", "Ten book."), t("Nove vengono.", "Nine turn up.")],
+    lede: t(
+      "La poltrona resta vuota, le spese corrono. Io faccio due cose: ricordo l’appuntamento ai tuoi pazienti, e ti faccio trovare da chi cerca un dentista.",
+      "The chair sits empty, the bills keep coming. I do two things: remind your patients of their appointment, and help new ones find you.",
+    ),
+  },
+  map: {
+    title: t("Mal di denti.\nChi chiami?", "Toothache.\nWho do you call?"),
     lede: t(
       "Chi sta male vuole sapere tre cose: se sei aperto, dove sei e se lo puoi aiutare. Faccio in modo che le trovi subito, sul tuo sito e su Google.",
       "Someone in pain wants to know three things: if you’re open, where you are and if you can help. I make sure they find out at once, on your website and on Google.",
     ),
-  },
-  map: {
     query: t("dentista aperto adesso", "dentist open now"),
     prompt: t("Hai mal di denti. Tocca uno studio.", "You have a toothache. Tap a practice."),
     names: [t("Studio 1", "Practice 1"), t("Studio 2", "Practice 2"), t("Il tuo studio", "Your practice")],
@@ -357,13 +361,18 @@ const garage: Trade = {
   ),
   moment: { time: "17:00", need: t("Si accende una spia.", "A warning light comes on."), seek: t("Cerca un’officina aperta.", "Looking for a garage that’s open.") },
   hero: {
-    title: [t("Si accende una spia.", "A warning light."), t("A chi telefoni?", "Who do you call?")],
+    title: [t("Un’auto spende €800 l’anno.", "A car spends €800 a year."), t("Da te?", "With you?")],
+    lede: t(
+      "Se nessuno gli ricorda la scadenza, il cliente va dove capita. Io faccio due cose: gliela ricordo, e ti faccio trovare da chi ha un problema adesso.",
+      "If nobody reminds them, customers go wherever is handy. I do two things: remind them when something is due, and help drivers with a problem find you.",
+    ),
+  },
+  map: {
+    title: t("Si accende una spia.\nA chi telefoni?", "A warning light.\nWho do you call?"),
     lede: t(
       "Chi ha un problema con l’auto vuole sapere se sei aperto, se lavori sulla sua marca e quando può venire. Faccio in modo che lo trovi subito, sul tuo sito e su Google.",
       "Drivers with a problem want to know if you’re open, if you work on their make and when they can come in. I make sure they find out at once, on your website and on Google.",
     ),
-  },
-  map: {
     query: t("officina aperta adesso", "garage open now"),
     prompt: t("Hai la spia accesa. Tocca un’officina.", "Your warning light is on. Tap a garage."),
     names: [t("Officina 1", "Garage 1"), t("Officina 2", "Garage 2"), t("La tua officina", "Your garage")],
@@ -909,6 +918,44 @@ export const whoStays = {
   ),
 };
 
+/**
+ * Dentists: a week in the appointment book, and what its empty chairs cost in a year of 44 working weeks.
+ * One in ten: 10.2% of dental appointments missed in Torino's public clinics, 2022 and 2023 (Healthcare 2025, 13(15), 1869).
+ */
+export const emptyChairs = {
+  days: [t("Lun", "Mon"), t("Mar", "Tue"), t("Mer", "Wed"), t("Gio", "Thu"), t("Ven", "Fri")],
+  /** Made up: one for each place in the week. */
+  names: [
+    "Rossi", "Ferrero", "Greco", "Bruno", "Popescu", "Gallo", "Conti", "Hassan", "Costa", "Marino", "Russo", "Chen", "Fontana",
+    "Riva", "Amato", "Villa", "Moretti", "Testa", "Longo", "Serra", "Leone", "Fabbri", "Bianchi", "Ricci", "Romano", "Gatti",
+    "Ionescu", "Barbero", "Rizzo", "Sala", "Caruso", "Orlando", "Vitale", "Negri", "Ponzo", "Mancini", "Giraudo", "Silva", "Bosco",
+    "Palma", "Ferri", "Grasso", "Basso", "Colombo", "Martini", "Donati", "Parisi", "Salvi", "Neri", "Rinaldi",
+  ],
+  toll: t("l’anno in poltrone vuote", "a year in empty chairs"),
+  knobs: { missed: t("Appuntamenti saltati in una settimana", "Missed appointments in a week"), worth: t("Valore di un appuntamento", "What an appointment is worth") },
+  note: t(
+    "Un esempio, non una promessa, con 44 settimane di lavoro. Negli ambulatori pubblici di Torino salta un appuntamento dal dentista su dieci. Il tuo studio può andare meglio: metti i tuoi numeri.",
+    "An example, not a promise, with 44 working weeks. In Torino’s public clinics one dental appointment in ten is missed. Your practice may do better: put in your own numbers.",
+  ),
+};
+
+/**
+ * Garages: what one car spends in a year, and what leaves with the customers who don't come back.
+ * 2025: €26.8 billion on servicing and repairs, €7.8 billion on tyres, 41.8 million cars (ACI yearbook 2026).
+ * Rounded to hundreds: the totals also hold a small share for motorcycles.
+ */
+export const carYear = {
+  plate: t("L’ANNO", "A YEAR"),
+  service: t("Tagliandi e riparazioni", "Servicing and repairs"),
+  tyres: t("Gomme", "Tyres"),
+  toll: t("l’anno in clienti che non tornano", "a year in customers who don’t come back"),
+  knobs: { gone: t("Clienti che non tornano", "Customers who don’t come back"), each: t("Spesa di un’auto in un anno", "What a car spends in a year") },
+  note: t(
+    "Un esempio, non una promessa: muovi i numeri e metti i tuoi. €800 è la spesa media di un’auto in Italia, arrotondata (dati ACI, 2026).",
+    "An example, not a promise: move the numbers and put in your own. €800 is what a car in Italy spends on average, rounded (ACI data, 2026).",
+  ),
+};
+
 /** Gyms: the people who come, and the one who has stopped. */
 export const visitBoard = {
   names: ["Giulia", "Omar", "Marco", "Sara", "Elena"],
@@ -930,11 +977,16 @@ export const visitBoard = {
   ),
 };
 
-export const serviceGauge = {
+/** Garages: two years on the road. When the inspection is due, the message goes out. */
+export const serviceRoad = {
   slider: t("Mesi dall’ultima revisione", "Months since the last inspection"),
-  unit: t("mesi", "months"),
+  since: t("dall’ultima revisione", "since the last inspection"),
+  one: t("mese", "month"),
+  many: t("mesi", "months"),
+  sign: t("Revisione", "Inspection"),
+  go: t("Fai passare i mesi", "Let the months go by"),
   phone: t("Il telefono di Marco", "Marco’s phone"),
-  wait: t("Porta la lancetta a 24 mesi", "Move the needle to 24 months"),
+  wait: t("Marco non ci pensa.", "Marco isn’t thinking about it."),
   message: t(
     "Ciao Marco, la revisione della tua Panda scade a fine mese. Ti tengo un posto giovedì alle 9?",
     "Hi Marco, the inspection on your Panda is due at the end of the month. Shall I keep you a slot on Thursday at 9?",
@@ -986,9 +1038,7 @@ export const hub = {
   /**
    * C. What a year costs each trade. Every number is an example worked out in the note:
    * - bar: delivery sites take about 30% (Deliveroo 30%, Glovo 25 to 30%: in3giorni.com; "up to 30%", Linkiesta, Oct 2020)
-   * - dentist: 10.2% of dental appointments missed in Torino's public clinics, 2022 and 2023 (Healthcare 2025, 13(15), 1869)
-   * - garage: over €29 billion on repairs and servicing for 41.3 million cars in 2024, about €700 a car (ACI yearbook 2025)
-   * - gym and hotel: the same sums as on their own pages (whoStays, yearBill)
+   * - the others: the same sums as on their own pages (emptyChairs, carYear, whoStays, yearBill)
    */
   race: {
     h1: t("Quanto se ne va in un anno?", "How much slips away in a year?"),
@@ -1001,13 +1051,13 @@ export const hub = {
     lost: {
       bar: { euro: 18000, to: t("a Glovo, Deliveroo e Just Eat", "to Glovo, Deliveroo and Just Eat") },
       dentist: { euro: 17600, to: t("in poltrone rimaste vuote", "in chairs left empty") },
-      garage: { euro: 14000, to: t("in clienti che non tornano", "in customers who don’t come back") },
+      garage: { euro: 16000, to: t("in clienti che non tornano", "in customers who don’t come back") },
       gym: { euro: 24800, to: t("in iscritti che smettono", "in members who quit") },
       hotel: { euro: 24700, to: t("a Booking.com, Expedia e Airbnb", "to Booking.com, Expedia and Airbnb") },
     },
     note: t(
-      "Esempi, non promesse. Bar: 200 consegne al mese da €25, commissione 30%. Dentista: 10 appuntamenti al giorno da €80, 220 giorni, uno su dieci saltato. Officina: 20 clienti persi da €700 l’anno. Palestra: 100 nuovi iscritti a €45 al mese, 46 smettono. Hotel: 110 notti al mese dai portali a €120. Fatto! non è legato a questi siti.",
-      "Examples, not promises. Bar: 200 deliveries a month at €25, 30% commission. Dentist: 10 appointments a day at €80, 220 days, one in ten missed. Garage: 20 lost customers worth €700 a year. Gym: 100 new members at €45 a month, 46 quit. Hotel: 110 nights a month from booking sites at €120. Fatto! isn’t connected to these sites.",
+      "Esempi, non promesse. Bar: 200 consegne al mese da €25, commissione 30%. Dentista: 10 appuntamenti al giorno da €80, 220 giorni, uno su dieci saltato. Officina: 20 clienti persi da €800 l’anno. Palestra: 100 nuovi iscritti a €45 al mese, 46 smettono. Hotel: 110 notti al mese dai portali a €120. Fatto! non è legato a questi siti.",
+      "Examples, not promises. Bar: 200 deliveries a month at €25, 30% commission. Dentist: 10 appointments a day at €80, 220 days, one in ten missed. Garage: 20 lost customers worth €800 a year. Gym: 100 new members at €45 a month, 46 quit. Hotel: 110 nights a month from booking sites at €120. Fatto! isn’t connected to these sites.",
     ),
   },
 };

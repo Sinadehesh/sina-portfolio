@@ -4,10 +4,12 @@ import DemoForm, { WhatsAppLink } from "../DemoForm";
 import { fredoka } from "../font";
 import { Mark } from "./Arm";
 import CalmPhone from "./CalmPhone";
+import CarYear from "./CarYear";
+import EmptyChairs from "./EmptyChairs";
 import MapChoice from "./MapChoice";
 import MessageTool from "./MessageTool";
 import Packages from "./Packages";
-import ServiceGauge from "./ServiceGauge";
+import ServiceRoad from "./ServiceRoad";
 import SevenDays from "./SevenDays";
 import Sign from "./Sign";
 import TryIt from "./TryIt";
@@ -18,7 +20,7 @@ import "../fatto.css";
 import "./trade.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
-import { calmPhone, hubPath, nightCover, nightSaved, say, serviceGauge, tradeDraft, tradePrices, trades, tradeUi, visitBoard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
+import { calmPhone, carYear, emptyChairs, hubPath, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitBoard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 export const tradeViewport = (id: TradeId): Viewport => ({ themeColor: trades[id].theme, colorScheme: "light" });
@@ -43,17 +45,18 @@ export function tradeMetadata(id: TradeId, lang: FattoLang): Metadata {
   };
 }
 
-/** What the problem costs in a year, in one glance. Trades without one open with the customer's moment on the map. */
+/** Every page opens with what the problem costs in a year, in euros, readable in one glance. */
 function Lead({ id, lang }: { id: TradeId; lang: FattoLang }) {
   if (id === "hotel") return <YearBill copy={say(yearBill, lang)} lang={lang} />;
   if (id === "gym") return <WhoStays copy={say(whoStays, lang)} lang={lang} />;
-  return null;
+  if (id === "dentist") return <EmptyChairs copy={say(emptyChairs, lang)} lang={lang} />;
+  return <CarYear copy={say(carYear, lang)} lang={lang} />;
 }
 
 /** How it works, in the one graphic that only this trade has. */
 function Scene({ id, lang }: { id: TradeId; lang: FattoLang }) {
   if (id === "dentist") return <CalmPhone copy={say(calmPhone, lang)} />;
-  if (id === "garage") return <ServiceGauge copy={say(serviceGauge, lang)} />;
+  if (id === "garage") return <ServiceRoad copy={say(serviceRoad, lang)} />;
   if (id === "gym") return <VisitBoard copy={say(visitBoard, lang)} />;
   return null;
 }
@@ -70,7 +73,6 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
   const nights = id === "hotel"
     ? tradePrices.hotel.map((p) => say(nightCover, lang).replace("{n}", String(Math.ceil((p.monthly + p.setup / 12) / nightSaved))))
     : undefined;
-  const map = <MapChoice time={copy.moment.time} icon={copy.icon} copy={copy.map} ui={ui.map} />;
   return (
     <div id="top" lang={lang} className={`fatto fp tr tr-${id} ${fredoka.variable}`}>
       <JsonLd
@@ -120,7 +122,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
             <p className="tr-free">{ui.free}</p>
           </div>
         </div>
-        {copy.map.title ? <Lead id={id} lang={lang} /> : map}
+        <Lead id={id} lang={lang} />
       </header>
 
       {copy.scene && (
@@ -135,19 +137,17 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
         </section>
       )}
 
-      {copy.map.title && (
-        <section id={copy.scene ? undefined : "how"} aria-labelledby="map-heading" className={`tr-stage tr-mapstage ${copy.scene ? "tr-white" : "tr-deep"}`}>
-          <div className="fp-wrap">
-            <div>
-              <h2 id="map-heading" className="fp-title fp-h2">{copy.map.title}</h2>
-              <p>{copy.map.lede}</p>
-            </div>
-            {map}
+      <section id={copy.scene ? undefined : "how"} aria-labelledby="map-heading" className={`tr-stage tr-mapstage ${copy.scene ? "tr-white" : "tr-deep"}`}>
+        <div className="fp-wrap">
+          <div>
+            <h2 id="map-heading" className="fp-title fp-h2">{copy.map.title}</h2>
+            <p>{copy.map.lede}</p>
           </div>
-        </section>
-      )}
+          <MapChoice time={copy.moment.time} icon={copy.icon} copy={copy.map} ui={ui.map} />
+        </div>
+      </section>
 
-      <section id="try" aria-labelledby="try-heading" className={`tr-stage tr-play ${copy.scene && copy.map.title ? "tr-top" : "tr-white"}`}>
+      <section id="try" aria-labelledby="try-heading" className={`tr-stage tr-play ${copy.scene ? "tr-top" : "tr-white"}`}>
         <div className="fp-wrap">
           <TryIt copy={copy.play} ui={ui.play} picture={`/images/fatto/esempi/${id}-${lang}.webp`} />
         </div>

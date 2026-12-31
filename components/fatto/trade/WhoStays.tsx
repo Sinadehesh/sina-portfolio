@@ -4,6 +4,7 @@ import { useState, type CSSProperties } from "react";
 import { fattoEuro, type FattoLang } from "@/lib/fatto";
 import type { Said, whoStays } from "@/lib/fatto-trades";
 import Digits from "./Digits";
+import Knobs from "./Knobs";
 
 /** How many of 100 have left at each stop: after 0, 3, 6 and 12 months (HFA Global Retention Report 2026). */
 const LEFT = [0, 22, 34, 46];
@@ -18,8 +19,6 @@ const monthOf = (rank: number) => {
   return MONTHS[i - 1] + ((rank - LEFT[i - 1]) / (LEFT[i] - LEFT[i - 1])) * (MONTHS[i] - MONTHS[i - 1]);
 };
 
-const KNOBS = { joined: { min: 50, max: 1000, step: 50 }, fee: { min: 20, max: 150, step: 5 } } as const;
-
 /**
  * Gyms: a hundred people join in January. The year goes by and almost half of them walk out.
  * It plays once by itself; after that the visitor can go back to any month.
@@ -30,7 +29,6 @@ export default function WhoStays({ copy, lang }: { copy: Said<typeof whoStays>; 
   const [v, setV] = useState({ joined: 100, fee: 45 });
   const left = LEFT[stop];
   const lost = Math.round((v.joined * ALL * v.fee * 12) / 10000) * 100;
-  const shown = { joined: String(v.joined), fee: fattoEuro(v.fee, lang) };
   return (
     <div className={`tr-lead tr-stays ${played ? "is-played" : ""}`}>
       <p className="tr-left" aria-live="polite">
@@ -63,17 +61,13 @@ export default function WhoStays({ copy, lang }: { copy: Said<typeof whoStays>; 
         ))}
       </fieldset>
       <p className="tr-toll"><b className="fp-title"><Digits value={lost} lang={lang} euro /></b> <span>{copy.toll}</span></p>
-      <div className="tr-knobs">
-        {(["joined", "fee"] as const).map((id) => (
-          <div key={id}>
-            <label htmlFor={`stays-${id}`}>{copy.knobs[id]}</label>
-            <output htmlFor={`stays-${id}`} className="fp-title">{shown[id]}</output>
-            <input id={`stays-${id}`} type="range" {...KNOBS[id]} value={v[id]} aria-valuetext={shown[id]}
-              style={{ "--p": `${((v[id] - KNOBS[id].min) / (KNOBS[id].max - KNOBS[id].min)) * 100}%` } as CSSProperties}
-              onChange={(e) => setV({ ...v, [id]: Number(e.target.value) })} />
-          </div>
-        ))}
-      </div>
+      <Knobs
+        knobs={[
+          { id: "joined", label: copy.knobs.joined, value: v.joined, shown: String(v.joined), min: 50, max: 1000, step: 50 },
+          { id: "fee", label: copy.knobs.fee, value: v.fee, shown: fattoEuro(v.fee, lang), min: 20, max: 150, step: 5 },
+        ]}
+        onChange={(id, value) => setV({ ...v, [id]: value })}
+      />
       <p className="tr-source">{copy.note}</p>
     </div>
   );
