@@ -1,15 +1,15 @@
 /* Fatto! for one trade at a time: dentists, garages, gyms, hotels.
    One colour block per section, one moving graphic per block. Things move once, or when they are touched.
    Every colour of a page is in its line below; the glove is always white and the sleeve always red (#e63946). */
-.fp.tr-bar { --main: #ffd100; --on-main: #202020; --deep: #202020; --pale: #ffee32; --ink: #202020; --mid: #333533;
+.tr-bar { --main: #ffd100; --on-main: #202020; --deep: #202020; --pale: #ffee32; --ink: #202020; --mid: #333533;
   --btn: #202020; --on-btn: #fff; --pop: #ffd100; --on-pop: #202020; --yes: #ffd100; --on-yes: #202020; }
-.fp.tr-dentist { --main: #8cc9ad; --on-main: #23424f; --deep: #23424f; --pale: #dcf0e0; --ink: #23424f; --mid: #2c6068;
+.tr-dentist { --main: #8cc9ad; --on-main: #23424f; --deep: #23424f; --pale: #dcf0e0; --ink: #23424f; --mid: #2c6068;
   --btn: #23424f; --on-btn: #fff; --pop: #8cc9ad; --on-pop: #23424f; --yes: #8cc9ad; --on-yes: #23424f; --water: #8cc9ad; --leaf: #b7dec6; }
-.fp.tr-hotel { --main: #e2936f; --on-main: #3f1220; --deep: #3f1220; --pale: #fdeee2; --ink: #3f1220; --mid: #7a2433;
+.tr-hotel { --main: #e2936f; --on-main: #3f1220; --deep: #3f1220; --pale: #fdeee2; --ink: #3f1220; --mid: #7a2433;
   --btn: #3f1220; --on-btn: #fff; --pop: #e2936f; --on-pop: #3f1220; --yes: #e2936f; --on-yes: #3f1220; --water: #f0b99d; --leaf: #f6d3bf; }
-.fp.tr-gym { --main: #141414; --on-main: #fff; --deep: #dc2434; --pale: #f1efee; --ink: #141414; --mid: #141414;
+.tr-gym { --main: #141414; --on-main: #fff; --deep: #dc2434; --pale: #f1efee; --ink: #141414; --mid: #141414;
   --btn: #dc2434; --on-btn: #fff; --pop: #141414; --on-pop: #fff; --yes: #dc2434; --on-yes: #fff; --water: #c9c4c1; --leaf: #dcd8d5; }
-.fp.tr-garage { --main: #6ea5e0; --on-main: #0f2442; --deep: #0f2442; --pale: #e2edf9; --ink: #0f2442; --mid: #1b4a8a;
+.tr-garage { --main: #6ea5e0; --on-main: #0f2442; --deep: #0f2442; --pale: #e2edf9; --ink: #0f2442; --mid: #1b4a8a;
   --btn: #ffd100; --on-btn: #0f2442; --pop: #ffd100; --on-pop: #0f2442; --yes: #ffd100; --on-yes: #0f2442; --water: #6ea5e0; --leaf: #bcd6f1; }
 
 .fp.tr-dentist { --h1: clamp(3rem, 6.2vw, 6rem); }
@@ -423,36 +423,13 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-foot p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; }
 .tr-foot a { padding-block: .6rem; }
 
-/* ---- The first screen: one clock, five moments of the day ---- */
-.fp.tr-hub { min-height: 100svh; display: flex; flex-direction: column; background: var(--main); color: var(--on-main); transition: background-color .5s, color .3s; }
-.tr-hub .fp-bar { position: static; background: none; }
-.tr-hub .tr-foot { background: none; color: inherit; }
-.tr-hub .tr-foot p { justify-content: flex-start; }
-.tr-clockwork { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: 1rem 1.5rem; }
-.tr-clockwork h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); letter-spacing: -.03em; line-height: .99; white-space: pre-line; }
-.tr-now { margin-top: clamp(1.4rem, 4svh, 2.8rem); min-height: 14.5rem; }
-.tr-now > div { animation: tr-in .35s ease-out; }
-.tr-clocktime { font: 700 clamp(2.6rem, 4.6vw, 4rem)/1 var(--font-fredoka); }
-.tr-now p + p { margin-top: .35rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); max-width: 24em; }
-.tr-now .fp-btn { margin-top: 1.3rem; gap: .6rem; }
-.tr-clock { --d: min(39rem, 47vw, 100svh - 15rem); position: relative; width: var(--d); height: var(--d); margin: 2.4rem; border-radius: 50%; background: var(--pale); border: 6px solid var(--ink); color: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; transition: background-color .5s, border-color .3s; }
-.tr-clock > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.tr-clock .tr-mark-line { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; opacity: .3; }
-.tr-clock text { font: 700 34px var(--font-fredoka); text-anchor: middle; fill: var(--ink); opacity: .34; }
-.tr-lancet { transform: rotate(var(--at)); transform-origin: 300px 300px; transition: transform .8s var(--spring); }
-.is-held .tr-lancet { transition: none; }
-.tr-spot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; rotate: var(--a); }
-.tr-spot label { position: absolute; left: 0; top: calc(var(--d) * -.5); width: max-content; translate: -50% -50%; rotate: calc(var(--a) * -1); display: grid; justify-items: center; }
-.tr-spot input { position: absolute; opacity: 0; width: 100%; height: 100%; }
-.tr-spot .tr-disc { display: grid; place-items: center; width: calc(var(--d) * .165); height: calc(var(--d) * .165); min-width: 3.5rem; min-height: 3.5rem; border-radius: 50%; border: 5px solid var(--ink); background: #fff; font-size: calc(var(--d) * .062); transition: scale .5s var(--spring), background-color .3s, color .3s, border-color .3s; }
-.tr-spot label:hover .tr-disc { scale: 1.07; }
-.tr-spot input:checked + .tr-disc { background: var(--ink); color: var(--main); scale: 1.2; }
-.tr-gym .tr-spot input:checked + .tr-disc { background: #dc2434; color: #fff; }
-.tr-spot input:focus-visible + .tr-disc { outline: 4px solid var(--on-main); outline-offset: 5px; }
-.fp.tr .tr-now :focus-visible { outline-color: var(--on-main); }
-.tr-hint { position: absolute; left: 50%; top: 66%; translate: -50% -50%; font-weight: 650; font-size: 1.15rem; transition: opacity .3s; white-space: nowrap; }
-.tr-clock.is-low .tr-hint { top: 31%; }
-.tr-clock.is-used .tr-hint { opacity: 0; }
+/* ---- The first screen ---- */
+.fp.tr-hub { min-height: 100svh; display: flex; flex-direction: column; }
+.tr-hub .fp-bar { position: relative; z-index: 3; background: none; }
+.tr-note a { display: inline-grid; place-items: center; min-width: 2rem; min-height: 1.6rem; margin-left: .3rem; border: 2px solid; border-radius: 99px; font-weight: 700; }
+.tr-note a[aria-current] { background: var(--ink); color: #fff; }
+@media (max-width: 480px) { .tr-note { font-size: .8rem; padding-inline: .5rem; } .tr-note a { min-width: 1.75rem; margin-left: .15rem; } }
+@media (max-width: 370px) { .tr-note { font-size: .7rem; } }
 
 /* ---- Phones and small tablets ---- */
 @media (max-width: 899px) {
@@ -539,13 +516,6 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 
   .tr-sign { margin-top: 1rem; }
   .tr-sign::before, .tr-sign::after { height: 2rem; border-radius: 9px; }
-  .tr-clockwork { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: space-between; gap: 1rem; padding-block: .4rem 1rem; text-align: center; }
-  .tr-clockwork h1 { font-size: clamp(2rem, 9.4vw, 3.4rem); }
-  .tr-hubtext { display: contents; }
-  .tr-clock { --d: min(78vw, 24rem, 44svh); order: 1; margin: 1.6rem 0; }
-  .tr-now { order: 2; margin: 0; min-height: 11.6rem; }
-  .tr-now .fp-btn { margin-top: .9rem; }
-  .tr-hint { font-size: .92rem; }
   .tr-proof .fp-wrap { grid-template-columns: minmax(0, 1fr); }
   .tr-proof img { width: 10.5rem; height: 15rem; }
 }
