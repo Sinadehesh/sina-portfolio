@@ -12,7 +12,7 @@ import { fattoEuro, fattoLimits, fattoWhatsApp } from "@/lib/fatto";
 import { hotelDraft, hotelPackages, hotelPaths, type HotelCopy } from "@/lib/fatto-hotel";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
-export const hotelViewport: Viewport = { themeColor: "#10254a", colorScheme: "light" };
+export const hotelViewport: Viewport = { themeColor: "#001524", colorScheme: "light" };
 
 export function hotelMetadata(copy: HotelCopy): Metadata {
   return {
