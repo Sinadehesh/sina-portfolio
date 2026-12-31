@@ -1,0 +1,196 @@
+import type { Metadata, Viewport } from "next";
+import JsonLd from "@/components/seo/JsonLd";
+import DemoForm, { WhatsAppLink } from "../DemoForm";
+import { fredoka } from "../font";
+import { Mark } from "./Arm";
+import CalmPhone from "./CalmPhone";
+import MapChoice from "./MapChoice";
+import MessageTool from "./MessageTool";
+import Packages from "./Packages";
+import SevenDays from "./SevenDays";
+import Sign from "./Sign";
+import "../fatto.css";
+import "./trade.css";
+import { personalInfo } from "@/lib/content";
+import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
+import { calmPhone, say, tradeDraft, tradePrices, trades, tradeUi, type TradeId } from "@/lib/fatto-trades";
+import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
+
+export const tradeViewport = (id: TradeId): Viewport => ({ themeColor: trades[id].theme, colorScheme: "light" });
+
+export function tradeMetadata(id: TradeId, lang: FattoLang): Metadata {
+  const { path, title, description } = say(trades[id], lang);
+  return {
+    title,
+    description,
+    ...(tradeDraft ? { robots: { index: false, follow: false } } : {}),
+    alternates: {
+      canonical: path,
+      languages: { en: trades[id].path.en, it: trades[id].path.it, "x-default": trades[id].path.en },
+    },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      locale: lang === "it" ? "it_IT" : "en_US",
+      images: [{ url: "/images/fatto-og.jpg", width: 1200, height: 630, alt: "Fatto!" }],
+    },
+  };
+}
+
+function Scene({ id, lang }: { id: TradeId; lang: FattoLang }) {
+  if (id === "dentist") return <CalmPhone copy={say(calmPhone, lang)} />;
+  return null;
+}
+
+export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }) {
+  const it = lang === "it";
+  const copy = say(trades[id], lang);
+  const ui = say(tradeUi, lang);
+  const base = it ? fattoIt : fatto;
+  const other: FattoLang = it ? "en" : "it";
+  const otherPath = trades[id].path[other];
+  const otherLabel = it ? "English" : "Italiano";
+  return (
+    <div id="top" lang={lang} className={`fatto fp tr tr-${id} ${fredoka.variable}`}>
+      <JsonLd
+        nodes={[
+          {
+            "@type": "WebPage",
+            "@id": absoluteUrl(copy.path),
+            url: absoluteUrl(copy.path),
+            name: copy.title,
+            description: copy.description,
+            inLanguage: lang,
+            author: { "@id": PERSON_ID },
+          },
+          faqPageNode(copy.faqs, copy.path),
+          breadcrumbNode([
+            { name: "Home", path: "/" },
+            { name: "Fatto!", path: fattoPaths[lang] },
+            { name: copy.short, path: copy.path },
+          ]),
+        ]}
+      />
+      {tradeDraft && <p className="tr-note">{ui.draft}</p>}
+      <div className="fp-bar">
+        <nav className="fp-wrap ft-nav" aria-label="Fatto!">
+          <a href="#top"><Mark /></a>
+          <a className="ft-wide" href="#how">{ui.nav.how}</a>
+          <a href="#price">{ui.nav.price}</a>
+          <a href={otherPath} hrefLang={other} lang={other} aria-label={otherLabel} className="ft-lang">{other.toUpperCase()}</a>
+          <a href="#demo" className="fp-btn">{ui.ctaShort}</a>
+        </nav>
+      </div>
+
+      <header className="tr-hero">
+        <div className="tr-pitch">
+          <div className="tr-ask-line">
+            <p className="tr-kicker">{copy.kicker}</p>
+            <h1 className="fp-title"><span>{copy.hero.title[0]}</span> <span>{copy.hero.title[1]}</span></h1>
+          </div>
+          <div className="tr-offer">
+            <p>{copy.hero.lede}</p>
+            <div className="ft-actions">
+              {fattoWhatsApp
+                ? <WhatsAppLink number={fattoWhatsApp} intro={copy.form.intro} label={ui.cta} />
+                : <a className="fp-btn ft-primary" href="#demo">{ui.ctaShort}</a>}
+              {fattoWhatsApp && <a href="#demo" data-channel="mail" className="fp-link">{ui.mail}</a>}
+            </div>
+            <p className="tr-free">{ui.free}</p>
+          </div>
+        </div>
+        <MapChoice time={copy.moment.time} icon={copy.icon} copy={copy.map} ui={ui.map} />
+      </header>
+
+      <section id="how" aria-labelledby="scene-heading" className="tr-stage tr-deep">
+        <div className="fp-wrap">
+          <div className="tr-head">
+            <h2 id="scene-heading" className="fp-title fp-h2">{copy.scene.title}</h2>
+            <p>{copy.scene.lede}</p>
+          </div>
+          <Scene id={id} lang={lang} />
+        </div>
+      </section>
+
+      <section aria-labelledby="chat-heading" className="tr-stage tr-pale">
+        <div className="fp-wrap">
+          <MessageTool copy={copy.chat} ui={ui.chat} name={copy.week.name} icon={copy.icon} />
+        </div>
+      </section>
+
+      <section aria-labelledby="week-heading" className="tr-stage tr-top tr-days">
+        <div className="fp-wrap">
+          <SevenDays copy={copy.week} ui={ui.week} icon={copy.icon}>
+            <h2 id="week-heading" className="fp-title fp-h2">{ui.week.title}</h2>
+            <p>{ui.week.lede}</p>
+          </SevenDays>
+        </div>
+      </section>
+
+      <section id="price" aria-labelledby="price-heading" className="tr-stage tr-white">
+        <div className="fp-wrap">
+          <div className="tr-head">
+            <h2 id="price-heading" className="fp-title fp-h2">{ui.packs.title}</h2>
+            <p>{ui.packs.lede}</p>
+          </div>
+          <Packages copy={copy.packs} prices={tradePrices[id]} ui={ui.packs} todo={tradeDraft ? ui.todo : null} lang={lang} />
+          <p className="tr-small">{copy.packsNote} {ui.packs.extras}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="proof-heading" className="tr-stage tr-pale tr-proof">
+        <div className="fp-wrap">
+          <img src="/images/work/turkish-bar-mobile.webp" width="624" height="1280" alt={ui.proof.alt} loading="lazy" />
+          <div>
+            <h2 id="proof-heading" className="fp-title fp-h2">{copy.first}</h2>
+            <p>{ui.proof.body}</p>
+            <a className="fp-link" href={ui.proof.href}>{ui.proof.link}</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" aria-labelledby="demo-heading" className="tr-stage tr-deep">
+        <div className="fp-wrap ft-grid ft-demo">
+          <div>
+            <h2 id="demo-heading" className="fp-title fp-h2">{copy.form.title}</h2>
+            <p>{ui.formLede}</p>
+          </div>
+          <div className="ft-compose-wrap">
+            <Sign empty={copy.week.name} icon={copy.icon} />
+            <DemoForm copy={{ ...base.form, ...copy.form, noteWhatsApp: ui.formNote }} email={personalInfo.email} whatsapp={fattoWhatsApp} />
+          </div>
+          <div className="ft-owner">
+            <img src="/images/portrait.jpg" width="512" height="640" alt={base.about.alt} loading="lazy" />
+            <p><strong>{base.about.title}</strong> {base.about.body}
+              {fattoLimits && (it ? ` Seguo al massimo ${fattoLimits.places} nuovi clienti al mese.` : ` I take on up to ${fattoLimits.places} new clients a month.`)}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-heading" className="tr-stage tr-white">
+        <div className="fp-wrap">
+          <h2 id="faq-heading" className="fp-title fp-h2">{ui.faq}</h2>
+          <div className="tr-faq">
+            {copy.faqs.map((f) => (
+              <details key={f.question} className="fp-details">
+                <summary>
+                  <h3>{f.question}</h3>
+                  <span aria-hidden="true" className="fp-plus">+</span>
+                </summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="tr-foot">
+        <p className="fp-wrap">
+          <a href="/" className="fp-link">{ui.by}</a>
+          <a href={otherPath} hrefLang={other} lang={other} className="fp-link">{otherLabel}</a>
+        </p>
+      </footer>
+    </div>
+  );
+}

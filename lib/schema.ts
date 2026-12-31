@@ -194,7 +194,7 @@ export function caseStudyPageNode(c: CaseStudy): WebPage {
   };
 }
 
-export function faqPageNode(items: FaqItem[], path: string): FAQPage {
+export function faqPageNode(items: Pick<FaqItem, "question" | "answer">[], path: string): FAQPage {
   return {
     "@type": "FAQPage",
     "@id": absoluteUrl(`${path}#faq`),
