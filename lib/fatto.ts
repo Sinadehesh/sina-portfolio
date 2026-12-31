@@ -70,6 +70,12 @@ export const fattoExample = "turkish-bar-torino";
 /** Both language versions, for hreflang links. The English page is the default. */
 export const fattoPaths = { en: "/fatto", it: "/it/fatto" } as const;
 
+/**
+ * The address search engines and link previews show for each language. The Italian page has its own
+ * address (functions/index.js serves /it/fatto there); the English one stays on this site.
+ */
+export const fattoAddress = { en: fattoPaths.en, it: "https://fattomarketing.it/" } as const;
+
 /** The example case study in each language. The Italian one lives under the Italian Fatto! page. */
 export const fattoCasePaths = {
   en: `/work/${fattoExample}`,
