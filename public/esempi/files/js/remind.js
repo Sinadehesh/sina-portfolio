@@ -106,6 +106,9 @@ function latest(item) {
   return `${item.date}T20:00`; // a car: until the day it runs out
 }
 
+/** The last day on which a place still helps: an inspection and a change of tyres have a deadline, a service only a rough date. */
+const lastDay = (item) => (["check", "winter", "summer"].includes(item.kind) ? item.date : "");
+
 /**
  * When to send it: "2027-01-14T10:00", or null when it is too late to help.
  * cal: { hours, special } as in when.js. spread: a number that differs from
@@ -350,7 +353,7 @@ export function reminders({ trade, venue, cal, store, now, send, tell = async ()
     if (kind === "before") return begin(item, person, kind, n, { slot: item.date });
     if (kind === "after") return begin(item, person, kind, n, {});
     if (DUE.includes(kind)) {
-      const free = await nextPlace(n, "");
+      const free = await nextPlace(n, "", item);
       const went = await begin(item, person, free ? kind : `${kind}_call`, n, { slot: free?.slot, what: item.what, month: item.date });
       await follow(item, person, n);
       return went;
@@ -374,8 +377,11 @@ export function reminders({ trade, venue, cal, store, now, send, tell = async ()
 
   // ---------- times to offer ----------
 
-  /** The first free place after that one. not = the time this person has just given up. */
-  const nextPlace = async (n, after, not = "") => (await store.places()).filter((p) => !p.ref && p.n > 0 && p.slot > after && p.slot >= soon(n) && p.slot !== not).sort((a, b) => a.slot.localeCompare(b.slot))[0];
+  /** The first free place after that one, never past the deadline and never the time this person has just given up. */
+  async function nextPlace(n, after, item) {
+    const last = lastDay(item);
+    return (await store.places()).filter((p) => !p.ref && p.n > 0 && p.slot > after && p.slot >= soon(n) && p.slot !== item.was && (!last || dateOf(p.slot) <= last)).sort((a, b) => a.slot.localeCompare(b.slot))[0];
+  }
 
   const nameOf = (lesson, person) => lesson.name[spoken(person).lang] || lesson.name.it;
   const className = async (item, person) => {
@@ -402,7 +408,7 @@ export function reminders({ trade, venue, cal, store, now, send, tell = async ()
     const s = spoken(person);
     const n = clock();
     const gym = item.kind === "miss";
-    const next = gym ? await nextLesson(n, after, item.ref) : await nextPlace(n, after, item.was);
+    const next = gym ? await nextLesson(n, after, item.ref) : await nextPlace(n, after, item);
     const begins = lead ? `${lead} ` : "";
     if (next) {
       const what = gym ? nameOf(next, person) : item.what;

@@ -50,6 +50,8 @@ export async function tryOut(cfg, t, { changed, say }) {
   const start = workday(romeNow().date);
   const second = workday(plusDays(start, 1));
   const third = workday(plusDays(second, 1));
+  /** Garages: the month the first inspection runs out. The next one, when this month ends before the first free place. */
+  const runsOut = third.slice(0, 7);
   let clock = { date: plusDays(start, -6), minutes: 600 };
   let holding = 0; // whose phone is on the screen
   let looked = true; // has the staff's page changed since the visitor last touched the phone?
@@ -75,7 +77,7 @@ export async function tryOut(cfg, t, { changed, say }) {
   const plans = {
     dentist: ([, , n, time]) => ({ date: n === 1 ? second : third, time: time.padStart(5, "0") }),
     garage: ([, , kind, what, months = 0]) => {
-      const [y, m] = start.split("-").map(Number);
+      const [y, m] = runsOut.split("-").map(Number);
       const month = new Date(Date.UTC(y, m - 1 + months, 1)).toISOString().slice(0, 7);
       return { kind, what, date: { check: month, service: plusDays(start, 14) }[kind] };
     },
@@ -99,7 +101,7 @@ export async function tryOut(cfg, t, { changed, say }) {
     for (const [date, time] of free) await desk.act("free", { date: workday(date), time });
   }
   // What a real timer sent at ten o'clock. The month's inspections went out at its start; here they arrive today.
-  for (const i of await store.items()) if (i.kind === "check" && i.state === "wait" && i.date.slice(0, 7) === start.slice(0, 7)) await store.saveItem({ ...i, send_at: `${start}T10:00` });
+  for (const i of await store.items()) if (i.kind === "check" && i.state === "wait" && i.date.slice(0, 7) === runsOut) await store.saveItem({ ...i, send_at: `${start}T10:00` });
   await desk.tick(99);
   for (const id of early) await press(chats.get(id), chats.get(id).list.at(-1), 0);
   holding = [...chats.keys()][0];
