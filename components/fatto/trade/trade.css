@@ -89,7 +89,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-search span { white-space: nowrap; }
 
 /* Where the three places stand. The hand points at the first one. */
-.tr-map { --x1: 68%; --y1: 37%; --x2: 24%; --y2: 32%; --x3: 45%; --y3: 45%; }
+.tr-map { --x1: 68%; --y1: 33%; --x2: 24%; --y2: 28.5%; --x3: 45%; --y3: 41%; }
 .tr-pins li { position: absolute; width: 0; height: 0; left: var(--x1); top: var(--y1); }
 .tr-pins li:nth-child(2) { left: var(--x2); top: var(--y2); }
 .tr-pins li:nth-child(3) { left: var(--x3); top: var(--y3); }
@@ -138,7 +138,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-handset rect { stroke: none; }
 .tr-rings { fill: none; stroke: var(--pale); stroke-width: 11; stroke-linecap: round; transform-origin: 200px 80px; }
 .tr-desk { padding-bottom: 6.6rem; position: relative; }
-.tr-status { position: absolute; bottom: 2.4rem; left: 50%; translate: -50% 0; width: max-content; max-width: 90vw; font: 600 1.45rem/1.2 var(--font-fredoka); min-height: 2.4em; }
+.tr-status { position: absolute; bottom: 2.4rem; left: 50%; translate: -50% 0; width: max-content; max-width: calc(min(25rem, 33vw, 42svh) + 1rem); text-wrap: balance; font: 600 1.45rem/1.2 var(--font-fredoka); min-height: 2.4em; }
 .tr-status b { display: block; font-weight: 600; color: var(--main); }
 .tr-ask { position: relative; z-index: 1; display: grid; width: 100%; min-height: 6.2rem; transform-style: preserve-3d; perspective: 900px; }
 .tr-ask > span { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; padding: 1rem 1.35rem; border-radius: 1.5rem; backface-visibility: hidden; transition: transform .6s var(--out); font: 600 1.28rem/1.2 var(--font-fredoka); }
@@ -209,7 +209,8 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-chat > p.is-mine { background: var(--mid); color: #fff; border-radius: 1.15rem 1.15rem .3rem 1.15rem; }
 .tr-chat > p.tr-soft { background: none; padding: 0 .3rem; color: color-mix(in srgb, var(--ink) 74%, #fff); }
 .tr-chat > p.tr-yeses { background: none; padding: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: .4rem; animation: none; }
-.tr-yeses span { display: inline-flex; align-items: center; gap: .3rem; background: var(--pale); border-radius: 99px; padding: .2rem .75rem .2rem .5rem; font-weight: 650; animation: tr-pop .45s var(--spring); }
+.tr-yeses span { display: inline-flex; align-items: center; gap: .3rem; background: var(--pale); border-radius: 99px; padding: .15rem .6rem .15rem .4rem; font-size: .93rem; font-weight: 650; animation: tr-pop .45s var(--spring); }
+.tr-class .tr-chat { min-height: 15rem; }
 .tr-chat > p.tr-full { background: none; padding: 0; font-size: 1.9rem; margin-top: auto; font-weight: 700; }
 .tr-reply { position: relative; }
 .tr-class-arm { --turn: 62deg; --x: 78%; --y: 46%; }
@@ -246,13 +247,13 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-label { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem; }
 .tr-handy { background: #fff; border: 5px solid var(--ink); border-radius: 2.2rem; padding: 1.1rem 1rem 1rem; }
 .tr-handy .tr-label { justify-content: center; padding-bottom: .7rem; border-bottom: 2px solid var(--pale); }
-.tr-chat { min-height: 14.5rem; padding-block: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+.tr-chat { min-height: 16.5rem; padding-block: 1rem; display: flex; flex-direction: column; gap: .6rem; }
 .tr-chat li { max-width: 88%; width: fit-content; border-radius: 1.15rem 1.15rem 1.15rem .3rem; background: var(--pale); padding: .65rem .95rem; font-weight: 550; line-height: 1.35; animation: tr-say .45s var(--spring); transform-origin: 0 100%; }
 .tr-chat .is-mine { align-self: end; border-radius: 1.15rem 1.15rem .3rem 1.15rem; background: var(--mid); color: #fff; transform-origin: 100% 100%; }
 .tr-chat.tr-drafts li { position: relative; align-self: end; max-width: 100%; background: none; padding: 0; }
 .tr-drafts li:nth-child(2) { animation-delay: .07s; animation-fill-mode: backwards; }
 .tr-drafts li:nth-child(3) { animation-delay: .14s; animation-fill-mode: backwards; }
-.tr-drafts button { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 3.3rem; border: var(--line); border-radius: 1.3rem 1.3rem .3rem 1.3rem; padding: .7rem 1rem; font: 600 1.12rem/1.2 var(--font-fredoka); background: #fff; transition: background-color .2s; }
+.tr-drafts button { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 3.3rem; border: var(--line); border-radius: 1.3rem 1.3rem .3rem 1.3rem; padding: .7rem 1rem; font: 600 1.12rem/1.2 var(--font-fredoka); text-wrap: balance; background: #fff; transition: background-color .2s; }
 .tr-drafts button:hover { background: var(--pale); }
 .tr-draft-arm { --turn: 16deg; --x: 90%; --y: 34%; }
 .tr-dots { display: flex; gap: .3rem; padding-block: 1rem !important; }
@@ -431,7 +432,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-calm { grid-template-columns: minmax(0, 1fr); }
   .tr-desk { grid-column: 1; width: min(17rem, 66vw); margin-inline: auto; }
   .tr-asks { grid-row: 2; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-  .tr-status { font-size: 1.25rem; }
+  .tr-status { font-size: 1.25rem; max-width: 90vw; }
   .tr-ask { min-height: 4.7rem; }
   .tr-ask > span { padding: .7rem 1.1rem; font-size: 1.15rem; border-radius: 1.2rem; }
   .tr-ask > span:first-child::after { display: none; }
@@ -447,6 +448,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-room ul { gap: .5rem; }
   .tr-mat { height: 2.75rem; border-radius: .7rem; }
   .tr-deep .tr-chat { min-height: 9.5rem; }
+  .tr-class .tr-chat { min-height: 13.4rem; }
 
   .tr-tool { grid-template-columns: minmax(0, 24rem); justify-content: center; }
   .tr-say-head { padding: 0 0 1.4rem; text-align: center; }
