@@ -64,3 +64,16 @@ export function timeName(hhmm, lang) {
 
 /** Inside a sentence: "alle 9:00", not "alle 09:00". */
 export const timeInWords = (hhmm, lang) => timeName(hhmm, lang).replace(/^0(?=\d)/, "");
+
+/**
+ * What a tap on a link starts, for the monthly count (count.js): a message on
+ * WhatsApp, a call, an email, or the booking system the business already uses
+ * (online = its address). "" for every other link.
+ */
+export function tapOf(href, online = "") {
+  const site = (url) => url.toLowerCase().split("/", 3).join("/");
+  if (href.startsWith("tel:")) return "call";
+  if (href.startsWith("mailto:")) return "mail";
+  if (href.startsWith("https://wa.me/")) return "chat";
+  return online && site(href) === site(online) ? "book" : "";
+}

@@ -4,8 +4,10 @@
  * one graphic of its own come from here. Each text is written once in both languages with `t(italian, english)`.
  *
  * DRAFT: Sina approved the colours and the prices (Dec 31, 2026). Publishing still needs a yes.
- * While `tradeDraft` is true the pages carry a notice, mark what is not built yet, stay out of search engines
- * and are linked from nowhere. Anything identical to the bar offer has to cost the same there and here.
+ * While `tradeDraft` is true the pages carry a notice, stay out of search engines and are linked from nowhere.
+ * Everything in the packages exists (Jan 1, 2027): the parts with `to` can be tried on the example websites and are
+ * switched on for each customer (venue-kit, docs/reminders.md, monthly-count.md, phone-cards.md).
+ * Anything identical to the bar offer has to cost the same there and here.
  * Sina, Dec 31: a page opens with what the problem costs in a year, readable in one glance, never as a percentage.
  *
  * Rules for the words: "tu", never "Lei"; no first-place, "guaranteed" or "most popular"; no rewards for reviews;
@@ -65,8 +67,8 @@ export interface Trade {
   play: { title: Text; lede: Text; alt: Text; picks: { icon: IconName; name: Text; to: Text }[] };
   chat: { rows: { label: Text; value: Text }[]; asks: { say: Text; confirm: Text; row: number; value: Text }[] };
   week: { name: Text; hours: Text; services: Text[]; button: Text };
-  /** todo: not built yet. to: where the visitor can try it, on the example website. */
-  packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; todo?: boolean; to?: Text }[] }[];
+  /** to: where the visitor can try it, on the example website. */
+  packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; to?: Text }[] }[];
   packsNote: Text;
   first: Text;
   form: { title: Text; subject: Text; intro: Text; venue: Text; placeholder: Text };
@@ -86,7 +88,6 @@ export const tradeUi = {
     "Anteprima per Sina: non è ancora online.",
     "Preview for Sina: not public yet.",
   ),
-  todo: t("Da costruire", "To build"),
   example: t("Esempio", "Example"),
   nav: { how: t("Come funziona", "How it works"), price: t("Prezzi", "Prices") },
   cta: t("Demo su WhatsApp", "Demo on WhatsApp"),
@@ -169,14 +170,17 @@ const GOOGLE = {
   name: t("Google Maps", "Google Maps"),
   detail: t("La tua scheda corretta, completa e seguita", "Your listing corrected, complete and looked after"),
 };
-const COUNT = {
+/**
+ * The example websites' pages where one part can be tried, a customer's phone beside what the staff see (venue-kit,
+ * tools/demo.mjs): clienti the messages, conto the monthly count, tessera and libretto the cards. They send nothing.
+ */
+const TRY = (site: string, part: "clienti" | "conto" | "tessera" | "libretto") => t(`/esempi/${site}/${part}/`, `/esempi/${site}/en/${part}/`);
+const COUNT = (site: string) => ({
   icon: "chart" as const,
   name: t("Il conto ogni mese", "The monthly count"),
   detail: t("Quante richieste sono arrivate dal sito", "How many requests came from the website"),
-  todo: true,
-};
-/** The example website's page with a customer's phone beside the staff's page (venue-kit, docs/reminders.md). It sends nothing. */
-const DESK = (site: string) => t(`/esempi/${site}/clienti/`, `/esempi/${site}/en/clienti/`);
+  to: TRY(site, "conto"),
+});
 const BRANCHES = {
   icon: "building" as const,
   name: t("Fino a 3 sedi", "Up to 3 locations"),
@@ -295,9 +299,9 @@ const dentist: Trade = {
       when: t("Per ricevere richieste anche a studio chiuso.", "To get requests even when you’re closed."),
       items: [
         { icon: "calendar", name: t("Richieste di appuntamento", "Appointment requests"), detail: t("Nome, giorno e ora. Nessun dato sulla salute", "Name, day and time. No health details") },
-        { icon: "bell", name: t("Promemoria il giorno prima", "A reminder the day before"), detail: t("Il paziente conferma o sposta con un tocco", "Patients confirm or move it with one tap"), to: DESK("dentista") },
+        { icon: "bell", name: t("Promemoria il giorno prima", "A reminder the day before"), detail: t("Il paziente conferma o sposta con un tocco", "Patients confirm or move it with one tap"), to: TRY("dentista", "clienti") },
         { icon: "globe", name: t("Due lingue in più", "Two more languages"), detail: t("Quelle che parlano i tuoi pazienti", "The ones your patients speak") },
-        COUNT,
+        COUNT("dentista"),
       ],
     },
     {
@@ -460,10 +464,10 @@ const garage: Trade = {
       name: t("Tornano da te", "They come back"),
       when: t("Per non perdere revisioni, tagliandi e cambi gomme.", "So you don’t lose inspections, services and tyre changes."),
       items: [
-        { icon: "bell", name: t("Promemoria delle scadenze", "Due-date reminders"), detail: t("Revisione, tagliando e gomme, a chi ti ha detto sì", "Inspection, service and tyres, to customers who said yes"), to: DESK("officina") },
+        { icon: "bell", name: t("Promemoria delle scadenze", "Due-date reminders"), detail: t("Revisione, tagliando e gomme, a chi ti ha detto sì", "Inspection, service and tyres, to customers who said yes"), to: TRY("officina", "clienti") },
         { icon: "calendar", name: t("Richieste di appuntamento", "Booking requests"), detail: t("Giorno, ora e modello, su WhatsApp", "Day, time and model, on WhatsApp") },
-        { icon: "mobile", name: t("Libretto nel telefono", "Service book on the phone"), detail: t("I lavori fatti e il prossimo, sempre con il cliente", "Work done and what’s next, always with the customer"), todo: true },
-        COUNT,
+        { icon: "mobile", name: t("Libretto nel telefono", "Service book on the phone"), detail: t("I lavori fatti e il prossimo, sempre con il cliente", "Work done and what’s next, always with the customer"), to: TRY("officina", "libretto") },
+        COUNT("officina"),
       ],
     },
     {
@@ -625,10 +629,10 @@ const gym: Trade = {
       name: t("Restano", "They stay"),
       when: t("Per accorgerti di chi sta per smettere, prima che disdica.", "To notice who’s about to quit, before they cancel."),
       items: [
-        { icon: "chat", name: t("“Ci manchi”", "“We miss you”"), detail: t("Un messaggio a chi non viene da due settimane", "A message to people who haven’t come for two weeks"), to: DESK("palestra") },
-        { icon: "mobile", name: t("Tessera nel telefono", "Card on the phone"), detail: t("Ingressi contati e il premio che scegli tu", "Visits counted, with the reward you choose"), todo: true },
-        { icon: "bell", name: t("Messaggi per i posti liberi", "Messages about free spots"), detail: t("A chi ti ha detto sì", "To people who said yes"), to: DESK("palestra") },
-        COUNT,
+        { icon: "chat", name: t("“Ci manchi”", "“We miss you”"), detail: t("Un messaggio a chi non viene da due settimane", "A message to people who haven’t come for two weeks"), to: TRY("palestra", "clienti") },
+        { icon: "mobile", name: t("Tessera nel telefono", "Card on the phone"), detail: t("Ogni ingresso conta: alla fine, per esempio, una settimana in più", "Every visit counts towards a reward, such as an extra week"), to: TRY("palestra", "tessera") },
+        { icon: "bell", name: t("Messaggi per i posti liberi", "Messages about free spots"), detail: t("A chi ti ha detto sì", "To people who said yes"), to: TRY("palestra", "clienti") },
+        COUNT("palestra"),
       ],
     },
     {
@@ -784,10 +788,10 @@ const hotel: Trade = {
       name: t("Tornano da te", "They come back"),
       when: t("Per far prenotare da te chi ha già dormito da te.", "To get past guests to book with you directly."),
       items: [
-        { icon: "chat", name: t("Messaggi prima dell’arrivo", "Messages before arrival"), detail: t("Strada, check-in e consigli, in quattro lingue", "Directions, check-in and tips, in four languages"), to: DESK("hotel") },
-        { icon: "bell", name: t("Messaggi dopo la partenza", "Messages after they leave"), detail: t("Un grazie, il link per la recensione e il tuo sito", "A thank-you, the review link and your website"), to: DESK("hotel") },
-        { icon: "mobile", name: t("Tessera dell’ospite", "Guest card"), detail: t("Nel telefono, con il vantaggio che scegli tu per chi torna", "On their phone, with the returning-guest perk you choose"), todo: true },
-        COUNT,
+        { icon: "chat", name: t("Messaggi prima dell’arrivo", "Messages before arrival"), detail: t("Strada, check-in e consigli, in quattro lingue", "Directions, check-in and tips, in four languages"), to: TRY("hotel", "clienti") },
+        { icon: "bell", name: t("Messaggi dopo la partenza", "Messages after they leave"), detail: t("Un grazie, il link per la recensione e il tuo sito", "A thank-you, the review link and your website"), to: TRY("hotel", "clienti") },
+        { icon: "mobile", name: t("Tessera dell’ospite", "Guest card"), detail: t("Nel telefono, con il vantaggio che scegli tu per chi torna", "On their phone, with the returning-guest perk you choose"), to: TRY("hotel", "tessera") },
+        COUNT("hotel"),
       ],
     },
     {

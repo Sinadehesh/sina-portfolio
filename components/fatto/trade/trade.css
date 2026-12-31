@@ -450,8 +450,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-inside li { display: flex; gap: .8rem; line-height: 1.35; font-size: 1rem; }
 .is-open .tr-inside li { animation: tr-pop .5s var(--spring) calc(.2s + var(--k) * 70ms) backwards; }
 .tr-inside strong { display: block; font-size: 1.08rem; }
-.tr-inside em { display: inline-block; vertical-align: .05em; font-style: normal; font-size: .8rem; font-weight: 700; border: 1.5px dashed; border-radius: .4rem; padding: 0 .4rem; }
-/* What can already be tried on the example website. */
+/* What can be tried on the example website. */
 .tr-inside li a { display: inline-block; padding-block: .15rem; font-weight: 700; text-decoration: underline 2px; text-underline-offset: .2em; }
 .tr-inside li a:hover { text-decoration-thickness: 3px; }
 .tr-tile { flex: none; width: 2.9rem; height: 2.9rem; display: grid; place-items: center; background: #fff; color: var(--ink); border-radius: .9rem; font-size: 1.35rem; }

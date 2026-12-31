@@ -6,14 +6,12 @@ import type { Said, Trade, tradeUi } from "@/lib/fatto-trades";
 import { Icon } from "./icons";
 
 /** Three packages, one open at a time, so there is only ever one list to read. Names and prices never hide. */
-export default function Packages({ copy, prices, extra, ui, todo, lang }: {
+export default function Packages({ copy, prices, extra, ui, lang }: {
   copy: Said<Trade["packs"]>;
   prices: readonly { setup: number; monthly: number }[];
   /** One more line under each price (hotels: how many direct nights cover it). */
   extra?: string[];
   ui: Said<(typeof tradeUi)["packs"]>;
-  /** Shown on what isn't built yet, while the page is a draft. */
-  todo: string | null;
   lang: FattoLang;
 }) {
   const [open, setOpen] = useState(1);
@@ -41,7 +39,7 @@ export default function Packages({ copy, prices, extra, ui, todo, lang }: {
                 {p.items.map((item, k) => (
                   <li key={item.name} style={{ "--k": k } as CSSProperties}>
                     <span className="tr-tile"><Icon name={item.icon} /></span>
-                    <span><strong>{item.name}</strong> {item.detail}{item.to && <> <a href={item.to} aria-label={`${ui.trial}: ${item.name}`}>{ui.trial}</a></>}{item.todo && todo && <> <em>{todo}</em></>}</span>
+                    <span><strong>{item.name}</strong> {item.detail}{item.to && <> <a href={item.to} aria-label={`${ui.trial}: ${item.name}`}>{ui.trial}</a></>}</span>
                   </li>
                 ))}
               </ul>

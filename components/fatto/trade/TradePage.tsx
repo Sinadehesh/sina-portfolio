@@ -174,7 +174,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
             <h2 id="price-heading" className="fp-title fp-h2">{ui.packs.title}</h2>
             <p>{ui.packs.lede}</p>
           </div>
-          <Packages copy={copy.packs} prices={tradePrices[id]} extra={nights} ui={ui.packs} todo={tradeDraft ? ui.todo : null} lang={lang} />
+          <Packages copy={copy.packs} prices={tradePrices[id]} extra={nights} ui={ui.packs} lang={lang} />
           <p className="tr-small">{copy.packsNote} {ui.packs.extras}</p>
         </div>
       </section>

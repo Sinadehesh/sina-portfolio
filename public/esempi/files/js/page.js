@@ -1,10 +1,11 @@
 // The small program behind a trade site: open or closed now, the map, the
 // request forms and the moving picture beside them, and the gym's timetable.
 // It never sends or saves what a visitor writes: the forms only open the
-// visitor's own WhatsApp or email.
+// visitor's own WhatsApp or email. Where the monthly count is switched on it
+// tells the site which button was tapped, and nothing about who tapped it.
 
 import { romeNow, openState, askDays, askTimes, firstFree, isFull, takenNight, nights, plusDays, weekday, weekOf, toMinutes } from "./when.js";
-import { compose, whatsapp, email, dayName, timeName, fill } from "./message.js";
+import { compose, whatsapp, email, tapOf, dayName, timeName, fill } from "./message.js";
 import { lessonsHtml, dayLabel, nextHtml, openingDay } from "./board.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -42,19 +43,48 @@ for (const box of $$("[data-map]")) {
 }
 
 // ---------- Example sites: a tap that would ring someone shows a note ----------
+let example = () => {};
 if (cfg.demo) {
   let timer;
   const note = make("p", { className: "toast", role: "status", hidden: true });
   document.body.append(note);
+  example = (what) => {
+    note.textContent = cfg.demo[what];
+    note.hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => (note.hidden = true), 4000);
+  };
   document.addEventListener("click", (e) => {
     const el = e.target.closest("[data-demo]");
     if (!el) return;
     e.preventDefault();
-    note.textContent = cfg.demo[el.dataset.demo];
-    note.hidden = false;
-    clearTimeout(timer);
-    timer = setTimeout(() => (note.hidden = true), 4000);
+    example(el.dataset.demo);
   });
+}
+
+// ---------- The monthly count: which button was tapped, never by whom ----------
+// Each button counts once for every page opened, so two taps on the same one
+// are still one request. Nothing is kept in the visitor's browser.
+const counted = new Set();
+// The example of the count (count-try.js) shows this page on a phone: there a tap stays in that window and opens nothing.
+const inTryOut = Boolean(cfg.demo) && self !== top && self.name === "fatto-conto";
+function tap(kind) {
+  const again = counted.has(kind);
+  counted.add(kind);
+  if (inTryOut) parent.postMessage({ tap: kind, again }, location.origin);
+  else if (cfg.count && !again) navigator.sendBeacon("/api/conta", kind);
+}
+if (cfg.count || inTryOut) {
+  document.addEventListener("click", (e) => {
+    // Taps by a program don't count.
+    const a = e.isTrusted && e.target.closest("a[href]");
+    const kind = a && (a.dataset.tap || tapOf(a.href, cfg.online));
+    if (!kind) return;
+    tap(kind);
+    if (!inTryOut || a.dataset.demo) return;
+    e.preventDefault();
+    example(kind);
+  }, true);
 }
 
 // The bar at the bottom of a phone steps aside while the form itself is on screen.
@@ -329,10 +359,12 @@ for (const form of $$("form.ask")) {
     const url = mail ? email(cfg.mail || "", form.dataset.helloIt, text)
       : way === "online" ? fill(cfg.online, Object.assign({}, ...parts.map((p) => p.values)))
       : whatsapp(cfg.wa, text);
+    tap(mail ? "mail" : way === "online" ? "book" : "chat");
+    scene?.classList.add("sent");
+    if (inTryOut) return example(mail ? "mail" : "chat");
     if (mail) location.href = url;
     else window.open(url, "_blank", "noopener");
     show(done, way === "online" ? "" : `${mail ? w.mailOpen : w.open} `, make("a", { href: url, target: mail ? "" : "_blank", rel: "noopener", textContent: w.again }));
-    scene?.classList.add("sent");
   });
 }
 
