@@ -62,6 +62,8 @@ export interface Trade {
   };
   /** The section that shows how it works. Hotels go straight from the bill to the map. */
   scene?: { title: Text; lede: Text };
+  /** The example website of this trade, tried inside a phone. Pages: public/esempi, written by tools/demo.mjs in the venue-kit repository. */
+  play: { title: Text; lede: Text; alt: Text; picks: { icon: IconName; name: Text; to: Text }[] };
   chat: { rows: { label: Text; value: Text }[]; asks: { say: Text; confirm: Text; row: number; value: Text }[] };
   week: { name: Text; hours: Text; services: Text[]; button: Text };
   packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; todo?: boolean }[] }[];
@@ -108,6 +110,11 @@ export const tradeUi = {
     yes: t("SÌ", "YES"),
     site: t("Il tuo sito", "Your website"),
     fresh: t("Aggiornato adesso", "Updated just now"),
+  },
+  play: {
+    tap: t("Tocca il telefono per provare il sito", "Tap the phone to try the website"),
+    note: t("Nomi, prezzi e persone sono inventati. Se mandi un messaggio, arriva a Fatto!", "Names, prices and people are made up. If you send a message, it comes to Fatto!"),
+    full: t("Aprilo a tutto schermo", "Open it full screen"),
   },
   week: {
     title: t("Una foto oggi.\nOnline tra 7 giorni.", "One photo today.\nOnline in 7 days."),
@@ -171,7 +178,6 @@ const BRANCHES = {
   icon: "building" as const,
   name: t("Fino a 3 sedi", "Up to 3 locations"),
   detail: t("Un sito e una scheda Google per ognuna", "A website and a Google listing for each one"),
-  todo: true,
 };
 const CLOCK = t("Oggi", "Today");
 const NOBODY = t("non si sa", "unknown");
@@ -236,6 +242,16 @@ const dentist: Trade = {
     title: t("Il sito risponde\nprima del telefono.", "Your website answers\nbefore the phone does."),
     lede: t("Tocca le domande che ti fanno ogni giorno.", "Tap the questions you get every day."),
   },
+  play: {
+    title: t("Fai il paziente\nper un minuto.", "Be the patient\nfor a minute."),
+    lede: t("Lo studio è inventato, il sito funziona davvero. Toccalo.", "The practice is made up, the website really works. Tap it."),
+    alt: t("Il sito d’esempio di uno studio dentistico, sul telefono", "An example dental website on a phone"),
+    picks: [
+      { icon: "calendar", name: t("Chiedi un appuntamento", "Ask for an appointment"), to: t("/esempi/dentista/", "/esempi/dentista/en/") },
+      { icon: "tooth", name: t("Leggi come si fa un impianto", "Read how an implant is done"), to: t("/esempi/dentista/cure/impianto/", "/esempi/dentista/en/treatments/implant/") },
+      { icon: "globe", name: t("Leggilo in arabo", "Read it in Arabic"), to: t("/esempi/dentista/ar/", "/esempi/dentista/ar/") },
+    ],
+  },
   chat: {
     rows: [
       { label: t("Lunedì", "Monday"), value: t("dalle 9 alle 19", "9 am to 7 pm") },
@@ -260,7 +276,7 @@ const dentist: Trade = {
       when: t("Per farti trovare con le informazioni giuste.", "To be found with the right information."),
       items: [
         { icon: "globe", name: t("Sito informativo", "Informative website"), detail: t("Orari, persone, cure e come arrivare, in italiano e inglese", "Hours, people, treatments and directions, in Italian and English") },
-        { icon: "page", name: t("Una pagina per ogni cura", "A page for each treatment"), detail: t("In parole semplici, approvata da te", "In plain words, approved by you"), todo: true },
+        { icon: "page", name: t("Una pagina per ogni cura", "A page for each treatment"), detail: t("In parole semplici, approvata da te", "In plain words, approved by you") },
         GOOGLE,
         { icon: "chat", name: t("Orari con un messaggio", "Hours by message"), detail: t("Chiusure e ferie, cambiate da te in un minuto", "Closures and holidays, changed by you in a minute") },
         { icon: "card", name: t("3 card per le recensioni", "3 review cards"), detail: t("Lo stesso invito per tutti, senza premi", "The same invitation for everyone, with no rewards") },
@@ -270,9 +286,9 @@ const dentist: Trade = {
       name: t("Ti scrivono", "They write to you"),
       when: t("Per ricevere richieste anche a studio chiuso.", "To get requests even when you’re closed."),
       items: [
-        { icon: "calendar", name: t("Richieste di appuntamento", "Appointment requests"), detail: t("Nome, giorno e ora. Nessun dato sulla salute", "Name, day and time. No health details"), todo: true },
+        { icon: "calendar", name: t("Richieste di appuntamento", "Appointment requests"), detail: t("Nome, giorno e ora. Nessun dato sulla salute", "Name, day and time. No health details") },
         { icon: "bell", name: t("Promemoria il giorno prima", "A reminder the day before"), detail: t("Il paziente conferma o sposta con un tocco", "Patients confirm or move it with one tap"), todo: true },
-        { icon: "globe", name: t("Due lingue in più", "Two more languages"), detail: t("Quelle che parlano i tuoi pazienti", "The ones your patients speak"), todo: true },
+        { icon: "globe", name: t("Due lingue in più", "Two more languages"), detail: t("Quelle che parlano i tuoi pazienti", "The ones your patients speak") },
         COUNT,
       ],
     },
@@ -281,7 +297,7 @@ const dentist: Trade = {
       when: t("Per chi ha più sedi o vuole farsi conoscere nel quartiere.", "For several locations, or to become known in your area."),
       items: [
         { icon: "post", name: t("Tre post a settimana", "Three posts a week"), detail: t("Spiegano le cure, senza offerte. Li approvi tu", "They explain treatments, with no offers. You approve them") },
-        { icon: "people", name: t("I volti dello studio", "The faces of the practice"), detail: t("Una pagina e un breve video per ogni persona", "A page and a short video for each person"), todo: true },
+        { icon: "people", name: t("I volti dello studio", "The faces of the practice"), detail: t("Una pagina e un breve video per ogni persona", "A page and a short video for each person") },
         BRANCHES,
       ],
     },
@@ -386,6 +402,16 @@ const garage: Trade = {
     title: t("Il cliente se ne dimentica.\nIl messaggio no.", "Your customer forgets.\nThe message doesn’t."),
     lede: t("La revisione si rifà ogni due anni. Fai passare i mesi e guarda cosa succede.", "In Italy the car inspection is due every two years. Let the months go by and see what happens."),
   },
+  play: {
+    title: t("Fai il cliente\nper un minuto.", "Be the customer\nfor a minute."),
+    lede: t("L’officina è inventata, il sito funziona davvero. Toccalo.", "The garage is made up, the website really works. Tap it."),
+    alt: t("Il sito d’esempio di un’officina, sul telefono", "An example garage website on a phone"),
+    picks: [
+      { icon: "camera", name: t("Manda la foto di un guasto", "Send a photo of a fault"), to: t("/esempi/officina/", "/esempi/officina/en/") },
+      { icon: "wrench", name: t("Prenota i freni", "Book the brakes"), to: t("/esempi/officina/lavori/freni/", "/esempi/officina/en/jobs/brakes/") },
+      { icon: "car", name: t("Guarda un’auto in vendita", "Look at a car for sale"), to: t("/esempi/officina/auto/yaris-ibrida-2021/", "/esempi/officina/en/cars/yaris-hybrid-2021/") },
+    ],
+  },
   chat: {
     rows: [
       { label: t("Sabato", "Saturday"), value: t("chiuso", "closed") },
@@ -410,8 +436,8 @@ const garage: Trade = {
       when: t("Per farti trovare da chi ha bisogno adesso.", "To be found by drivers who need you now."),
       items: [
         { icon: "globe", name: t("Sito dell’officina", "Garage website"), detail: t("Orari, servizi, marche e prezzi di partenza", "Hours, services, makes and starting prices") },
-        { icon: "page", name: t("Una pagina per ogni lavoro", "A page for each job"), detail: t("Tagliando, gomme, freni, revisione: cosa fai e da quanto", "Servicing, tyres, brakes, inspections: what you do and from how much"), todo: true },
-        { icon: "chat", name: t("Preventivo con una foto", "A quote from a photo"), detail: t("Il cliente manda marca, problema e foto su WhatsApp", "Customers send make, problem and photo on WhatsApp"), todo: true },
+        { icon: "page", name: t("Una pagina per ogni lavoro", "A page for each job"), detail: t("Tagliando, gomme, freni, revisione: cosa fai e da quanto", "Servicing, tyres, brakes, inspections: what you do and from how much") },
+        { icon: "chat", name: t("Preventivo con una foto", "A quote from a photo"), detail: t("Il cliente manda marca, problema e foto su WhatsApp", "Customers send make, problem and photo on WhatsApp") },
         GOOGLE,
         { icon: "card", name: t("3 card al banco", "3 cards for the counter"), detail: t("Contatti e recensioni con un tocco, lo stesso invito per tutti", "Contacts and reviews in one tap, the same invitation for everyone") },
       ],
@@ -421,7 +447,7 @@ const garage: Trade = {
       when: t("Per non perdere revisioni, tagliandi e cambi gomme.", "So you don’t lose inspections, services and tyre changes."),
       items: [
         { icon: "bell", name: t("Promemoria delle scadenze", "Due-date reminders"), detail: t("Revisione, tagliando e gomme, a chi ti ha detto sì", "Inspection, service and tyres, to customers who said yes"), todo: true },
-        { icon: "calendar", name: t("Richieste di appuntamento", "Booking requests"), detail: t("Giorno, ora e modello, su WhatsApp", "Day, time and model, on WhatsApp"), todo: true },
+        { icon: "calendar", name: t("Richieste di appuntamento", "Booking requests"), detail: t("Giorno, ora e modello, su WhatsApp", "Day, time and model, on WhatsApp") },
         { icon: "mobile", name: t("Libretto nel telefono", "Service book on the phone"), detail: t("I lavori fatti e il prossimo, sempre con il cliente", "Work done and what’s next, always with the customer"), todo: true },
         COUNT,
       ],
@@ -541,6 +567,16 @@ const gym: Trade = {
       "Two weeks without a visit and the name lights up. One message, and they know you’re expecting them.",
     ),
   },
+  play: {
+    title: t("Fai il nuovo iscritto\nper un minuto.", "Be the new member\nfor a minute."),
+    lede: t("La palestra è inventata, il sito funziona davvero. Toccalo.", "The gym is made up, the website really works. Tap it."),
+    alt: t("Il sito d’esempio di una palestra, sul telefono", "An example gym website on a phone"),
+    picks: [
+      { icon: "calendar", name: t("Prova una lezione", "Try a class"), to: t("/esempi/palestra/", "/esempi/palestra/en/") },
+      { icon: "dumbbell", name: t("Guarda la boxe", "Look at boxing"), to: t("/esempi/palestra/corsi/boxe/", "/esempi/palestra/en/classes/boxing/") },
+      { icon: "page", name: t("Apri la pagina di gennaio", "Open the January page"), to: t("/esempi/palestra/gennaio/", "/esempi/palestra/en/january/") },
+    ],
+  },
   chat: {
     rows: [
       { label: t("Yoga", "Yoga"), value: t("giovedì 19:00", "Thursday 7 pm") },
@@ -566,7 +602,7 @@ const gym: Trade = {
       items: [
         { icon: "globe", name: t("Sito della palestra", "Gym website"), detail: t("Corsi, istruttori, prezzi e foto vere", "Classes, trainers, prices and real photos") },
         { icon: "calendar", name: t("Orario dei corsi", "Class timetable"), detail: t("Sempre quello di oggi. Lo cambi con un messaggio", "Always today’s. You change it with a message"), todo: true },
-        { icon: "ticket", name: t("Prova con un tocco", "Trial in one tap"), detail: t("Corso e giorno già scritti, su WhatsApp", "Class and day already filled in, on WhatsApp"), todo: true },
+        { icon: "ticket", name: t("Prova con un tocco", "Trial in one tap"), detail: t("Corso e giorno già scritti, su WhatsApp", "Class and day already filled in, on WhatsApp") },
         GOOGLE,
         { icon: "card", name: t("3 card all’ingresso", "3 cards at the door"), detail: t("Iscrizioni e recensioni con un tocco, lo stesso invito per tutti", "Sign-ups and reviews in one tap, the same invitation for everyone") },
       ],
@@ -586,7 +622,7 @@ const gym: Trade = {
       when: t("Per chi ha più sedi o vuole farsi vedere ogni giorno.", "For several locations, or to be seen every day."),
       items: [
         { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Corsi, istruttori e vita in palestra su Instagram, TikTok e Facebook", "Classes, trainers and gym life on Instagram, TikTok and Facebook") },
-        { icon: "page", name: t("Pagine per gennaio e settembre", "Pages for January and September"), detail: t("Quando tutti vogliono iniziare", "When everyone wants to start"), todo: true },
+        { icon: "page", name: t("Pagine per gennaio e settembre", "Pages for January and September"), detail: t("Quando tutti vogliono iniziare", "When everyone wants to start") },
         BRANCHES,
       ],
     },
@@ -689,6 +725,16 @@ const hotel: Trade = {
     ],
     verdict: t("Hai scelto come sceglie un ospite.", "You just chose the way a guest does."),
   },
+  play: {
+    title: t("Fai l’ospite\nper un minuto.", "Be the guest\nfor a minute."),
+    lede: t("L’hotel è inventato, il sito funziona davvero. Toccalo.", "The hotel is made up, the website really works. Tap it."),
+    alt: t("Il sito d’esempio di un hotel, sul telefono", "An example hotel website on a phone"),
+    picks: [
+      { icon: "calendar", name: t("Chiedi due notti", "Ask for two nights"), to: t("/esempi/hotel/", "/esempi/hotel/en/") },
+      { icon: "bed", name: t("Guarda una camera", "Look at a room"), to: t("/esempi/hotel/camere/matrimoniale/", "/esempi/hotel/en/rooms/double/") },
+      { icon: "globe", name: t("Leggilo in tedesco", "Read it in German"), to: t("/esempi/hotel/de/", "/esempi/hotel/de/") },
+    ],
+  },
   chat: {
     rows: [
       { label: t("Camera verde", "Green room"), value: t("€105 a notte", "€105 a night") },
@@ -712,9 +758,9 @@ const hotel: Trade = {
       name: t("Ti prenotano", "They book you"),
       when: t("Per ricevere richieste dal tuo sito, senza un portale in mezzo.", "To get requests from your own website, with no booking site in between."),
       items: [
-        { icon: "globe", name: t("Sito in 4 lingue", "Website in 4 languages"), detail: t("Italiano, inglese, francese e tedesco", "Italian, English, French and German"), todo: true },
-        { icon: "bed", name: t("Una pagina per ogni camera", "A page for every room"), detail: t("Foto, servizi, prezzo di partenza e il tuo CIN", "Photos, services, starting price and your CIN code"), todo: true },
-        { icon: "calendar", name: t("Richieste di prenotazione", "Booking requests"), detail: t("Camera e date già scritte, su WhatsApp o via email", "Room and dates already filled in, on WhatsApp or by email"), todo: true },
+        { icon: "globe", name: t("Sito in 4 lingue", "Website in 4 languages"), detail: t("Italiano, inglese, francese e tedesco", "Italian, English, French and German") },
+        { icon: "bed", name: t("Una pagina per ogni camera", "A page for every room"), detail: t("Foto, servizi, prezzo di partenza e il tuo CIN", "Photos, services, starting price and your CIN code") },
+        { icon: "calendar", name: t("Richieste di prenotazione", "Booking requests"), detail: t("Camera e date già scritte, su WhatsApp o via email", "Room and dates already filled in, on WhatsApp or by email") },
         GOOGLE,
         { icon: "card", name: t("3 card NFC", "3 NFC cards"), detail: t("In reception e a colazione: recensioni e informazioni utili", "At reception and breakfast: reviews and useful information") },
       ],
@@ -734,8 +780,8 @@ const hotel: Trade = {
       when: t("Per più strutture o molte camere vuote fuori stagione.", "For several properties, or many empty rooms out of season."),
       items: [
         { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Su Instagram, TikTok e Facebook, in italiano e inglese", "On Instagram, TikTok and Facebook, in Italian and English") },
-        { icon: "page", name: t("Pagine per i periodi vuoti", "Pages for quiet periods"), detail: t("Fiere, concerti e weekend, con le tue offerte", "Trade fairs, concerts and weekends, with your offers"), todo: true },
-        { icon: "building", name: t("Fino a 3 strutture", "Up to 3 properties"), detail: t("Un sito e una scheda Google per ognuna", "A website and a Google listing for each one"), todo: true },
+        { icon: "page", name: t("Pagine per i periodi vuoti", "Pages for quiet periods"), detail: t("Fiere, concerti e weekend, con le tue offerte", "Trade fairs, concerts and weekends, with your offers") },
+        { icon: "building", name: t("Fino a 3 strutture", "Up to 3 properties"), detail: t("Un sito e una scheda Google per ognuna", "A website and a Google listing for each one") },
       ],
     },
   ],

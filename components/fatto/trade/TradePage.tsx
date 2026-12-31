@@ -10,6 +10,7 @@ import Packages from "./Packages";
 import ServiceGauge from "./ServiceGauge";
 import SevenDays from "./SevenDays";
 import Sign from "./Sign";
+import TryIt from "./TryIt";
 import VisitBoard from "./VisitBoard";
 import WhoStays from "./WhoStays";
 import YearBill from "./YearBill";
@@ -145,6 +146,12 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
           </div>
         </section>
       )}
+
+      <section id="try" aria-labelledby="try-heading" className={`tr-stage tr-play ${copy.scene && copy.map.title ? "tr-top" : "tr-white"}`}>
+        <div className="fp-wrap">
+          <TryIt copy={copy.play} ui={ui.play} picture={`/images/fatto/esempi/${id}-${lang}.webp`} />
+        </div>
+      </section>
 
       <section aria-labelledby="chat-heading" className="tr-stage tr-pale">
         <div className="fp-wrap">

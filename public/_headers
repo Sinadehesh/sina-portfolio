@@ -5,6 +5,10 @@
   Content-Type: image/png
 /insights/feed.xml
   Content-Type: application/rss+xml; charset=utf-8
+# Example websites for hotels, dentists, garages and gyms (invented names), made by tools/demo.mjs
+# in the venue-kit repository: shown on the Fatto! pages, kept out of search results.
+/esempi/*
+  X-Robots-Tag: noindex
 # Documents linked from Sina's CV (public/docs): reachable by their direct link, never linked
 # from the site and kept out of search results. Never remove, rename or move them.
 /docs/*

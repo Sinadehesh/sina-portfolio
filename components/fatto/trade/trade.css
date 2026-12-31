@@ -279,6 +279,24 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-slot b { display: block; font: 600 1.25rem/1.1 var(--font-fredoka); }
 .tr-service .tr-fine strong { font-size: 1.7rem; animation: tr-pop .5s var(--spring); display: block; }
 
+/* ---- The example website, working inside a phone ---- */
+.tr-try { display: grid; grid-template-columns: minmax(0, 1fr) min(24.4rem, 40vw); align-items: center; gap: clamp(2rem, 7vw, 7rem); max-width: 68rem; margin-inline: auto; }
+.tr-try h2 + p { margin-top: 1.2rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: pretty; }
+.tr-picks { display: grid; gap: .75rem; margin-top: 1.9rem; max-width: 31rem; }
+.tr-picks a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; min-height: 4.1rem; padding: .7rem 1.25rem; background: #fff; color: var(--ink); border: var(--line); border-radius: 1.4rem; font: 600 clamp(1.2rem, 1.6vw, 1.4rem)/1.15 var(--font-fredoka); text-decoration: none; text-wrap: balance; transition: background-color .2s, color .2s; }
+.tr-picks a:hover { background: var(--pale); }
+.tr-picks a[aria-current] { background: var(--ink); color: #fff; }
+.tr-top .tr-picks a { border-color: #fff; }
+.tr-top .tr-picks a[aria-current] { background: var(--btn); }
+.tr-try-note { margin-top: 1.3rem; max-width: 31rem; font-size: .97rem; text-wrap: pretty; }
+.tr-try .fp-link { display: inline-block; padding-block: .7rem; }
+.tr-phone { position: relative; height: clamp(33rem, 100svh - 12rem, 44rem); }
+.tr-glass { position: absolute; inset: 0; overflow: hidden; background: var(--ink); border: 7px solid var(--ink); border-radius: 2.8rem; }
+.tr-top .tr-glass { border-color: #fff; background: linear-gradient(var(--ink) 50%, #fff 0); }
+.tr-glass :is(img, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 2.35rem; object-fit: cover; object-position: top; }
+.tr-wake { position: absolute; inset: 0; z-index: 2; width: 100%; background: none; border-radius: 2.8rem; }
+.tr-try-arm { --turn: 97deg; --x: 71%; --y: 92%; }
+
 /* ---- 3. The website you change by message ---- */
 .tr-tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem) 4rem minmax(0, 20rem); align-items: center; }
 .tr-say-head { padding-right: clamp(1.5rem, 3vw, 3rem); }
@@ -485,6 +503,16 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-flag span { font-size: 1rem; padding: .3rem .8rem; border-radius: 1rem; max-width: 7.6rem; }
   .tr-deep .tr-chat { min-height: 9.5rem; }
   .tr-class .tr-chat { min-height: 13.4rem; }
+
+  /* The phone rises from the bottom edge of its section. */
+  .tr-stage.tr-play { padding-bottom: 0; }
+  .tr-try { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .tr-picks { margin-top: 1.4rem; max-width: none; }
+  .tr-phone { width: min(100%, 21rem); height: 27rem; margin-inline: auto; }
+  .tr-glass { border-bottom: 0; border-radius: 2.4rem 2.4rem 0 0; }
+  .tr-wake { border-radius: 2.4rem 2.4rem 0 0; }
+  .tr-glass :is(img, iframe) { border-radius: 1.95rem 1.95rem 0 0; }
+  .tr-try-arm { --turn: 78deg; --x: 72%; --y: 84%; }
 
   .tr-tool { grid-template-columns: minmax(0, 24rem); justify-content: center; }
   .tr-say-head { padding: 0 0 1.4rem; text-align: center; }
