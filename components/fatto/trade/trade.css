@@ -13,6 +13,7 @@
   --btn: #ffd100; --on-btn: #0f2442; --pop: #ffd100; --on-pop: #0f2442; --yes: #ffd100; --on-yes: #0f2442; --water: #6ea5e0; --leaf: #bcd6f1; }
 
 .fp.tr-dentist { --h1: clamp(3rem, 6.2vw, 6rem); }
+.fp.tr-hotel { --h1: clamp(2.7rem, 4.45vw, 4.25rem); }
 .fp.tr { --coal: var(--ink); --line: 3px solid var(--ink); --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --out: cubic-bezier(.2,.8,.2,1); --spring: cubic-bezier(.34,1.5,.64,1); background: var(--main); color: var(--ink); }
 @supports (transition-timing-function: linear(0, 1)) {
@@ -41,7 +42,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-note { background: #fff; color: var(--ink); text-align: center; font-weight: 600; font-size: .92rem; padding: .5rem 1.25rem; }
 
 /* ---- Sections ---- */
-.tr-stage { position: relative; overflow: clip; padding-block: clamp(3.5rem, 7vw, 6rem); }
+.tr-stage { position: relative; overflow: clip; padding-block: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: -.25rem; }
 .tr-deep { background: var(--deep); color: #fff; }
 .tr-pale { background: var(--pale); }
 .tr-white { background: #fff; }
@@ -50,7 +51,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .fp.tr .fp-h2 { white-space: pre-line; font-size: clamp(2.3rem, 5.2vw, 4.1rem); line-height: 1.02; letter-spacing: -.02em; }
 .tr-head p { margin: 1rem auto 0; max-width: 42em; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: balance; }
 .tr-small { margin: 1.8rem auto 0; max-width: 46rem; text-align: center; font-size: .97rem; }
-@media (max-width: 799px) { .tr-mark-logo { width: 5.8rem; } }
+@media (max-width: 799px) { .tr-mark-logo { width: 5.8rem; } .tr-stage { scroll-margin-top: -1.05rem; } }
 @media (min-width: 900px) and (min-height: 700px) {
   .tr-stage { min-height: min(100svh, 56rem); display: grid; align-content: center; padding-block: clamp(2.6rem, 6svh, 5rem); }
   .tr-head { margin-bottom: clamp(1.4rem, 4svh, 2.8rem); }
@@ -124,6 +125,78 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-outcome .fp-btn { margin-top: 1.1rem; }
 .tr-call .tr-thumb { position: absolute; width: 9.5rem; right: -3.2rem; top: -8.6rem; pointer-events: none; }
 
+/* ---- 1. Hotels and gyms open with what the problem costs in a year ---- */
+.tr-lead { grid-column: 3 / -1; min-width: 0; display: grid; align-content: center; justify-items: center; gap: 1.15rem; overflow: clip; background: var(--pale); color: var(--ink);
+  min-height: max(35rem, min(50rem, calc(100svh - 7.5rem))); padding: 1.5rem clamp(1.25rem, 3vw, 3rem); --fill: var(--mid); --rest: color-mix(in srgb, var(--ink) 20%, var(--pale)); }
+.tr-lead > * { width: 100%; max-width: 35rem; }
+.tr-source { font-size: .82rem; line-height: 1.4; color: color-mix(in srgb, var(--ink) 82%, var(--pale)); text-wrap: pretty; }
+.tr-digit { display: inline-flex; justify-content: center; align-items: flex-start; height: 1em; line-height: 1; overflow: hidden; vertical-align: baseline; transition: width .4s var(--out); }
+.tr-digit > span { flex: none; transition: transform .6s var(--out); }
+.tr-digit b { display: block; height: 1em; font-weight: inherit; text-align: center; }
+.tr-knobs { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: .4rem clamp(1.2rem, 2.6vw, 2.4rem); }
+.tr-knobs > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 .8rem; }
+.tr-knobs label { font-weight: 650; font-size: 1rem; line-height: 1.2; }
+.tr-knobs output { font-size: 1.55rem; }
+.tr-knobs input { grid-column: 1 / -1; appearance: none; width: 100%; height: 44px; margin: 0; background: none; border-radius: 99px; touch-action: pan-y; cursor: grab; }
+.tr-knobs input::-webkit-slider-runnable-track { height: .7rem; border-radius: 1rem; background: linear-gradient(90deg, var(--fill) var(--p), var(--rest) 0); }
+.tr-knobs input::-moz-range-track { height: .7rem; border-radius: 1rem; background: linear-gradient(90deg, var(--fill) var(--p), var(--rest) 0); }
+.tr-knobs input::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; margin-top: -.65rem; border-radius: 50%; background: #fff; border: 6px solid var(--fill); }
+.tr-knobs input::-moz-range-thumb { box-sizing: border-box; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; border: 6px solid var(--fill); }
+.tr-knobs input:focus-visible { outline: none; }
+.tr-knobs input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--pale), 0 0 0 7px var(--ink); }
+.tr-knobs input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--pale), 0 0 0 7px var(--ink); }
+
+/* The bill: names on the left, euros on the right, the total on a dark stub with a torn edge. */
+.tr-kinds { display: flex; justify-content: center; gap: .55rem; }
+.tr-kinds label { position: relative; }
+.tr-kinds input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.tr-kinds span { display: block; padding: .55rem 1.25rem; border: var(--line); border-radius: 99px; background: #fff; font: 600 1.15rem/1.2 var(--font-fredoka); transition: background-color .2s, color .2s; }
+.tr-kinds label:hover span { background: var(--leaf); }
+.tr-kinds input:checked + span { background: var(--ink); color: #fff; }
+.tr-kinds input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.tr-printer { position: relative; overflow: clip; overflow-clip-margin: 0; padding: .4rem .9rem 0; }
+.tr-printer::before { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: .85rem; border-radius: 1rem; background: var(--ink); }
+.tr-bill { background: #fff; border-inline: var(--line); padding-top: 1.35rem; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 1.3rem 100%; }
+.tr-bill-head { padding-inline: 1.5rem; font-weight: 700; }
+.tr-bill ul { padding: .35rem 1.5rem 1.1rem; }
+.tr-bill li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .3rem 1rem; padding-top: .8rem; font: 700 clamp(1.6rem, 2.3vw, 2.05rem)/1 var(--font-fredoka); }
+.tr-bill li > b { font-weight: 700; font-size: 1.16em; }
+.tr-bill li i { grid-column: 1 / -1; height: .75rem; border-radius: 1rem; background: var(--main); transform-origin: 0 50%; width: calc(var(--w) * 100%); min-width: .75rem; transition: width .5s var(--out); }
+.tr-bill-total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .1rem 1rem; margin-inline: -3px; padding: 1.05rem 1.65rem 1.9rem; background: var(--mid); color: #fff; font: 600 1.25rem/1.15 var(--font-fredoka); }
+.tr-bill-total > b { font-size: clamp(2.9rem, 5vw, 4.1rem); line-height: 1; }
+
+/* A hundred people. The ones who leave turn red and walk out to the right; their place stays empty. */
+@property --gone { syntax: "<integer>"; inherits: true; initial-value: 0; }
+.tr-left { display: flex; align-items: center; gap: 1rem; font: 600 clamp(1.4rem, 2.2vw, 1.85rem)/1.1 var(--font-fredoka); text-wrap: balance; }
+.tr-left b { flex: none; min-width: 1.22em; font-size: clamp(4.4rem, 7.4vw, 6.4rem); line-height: .82; color: var(--btn); transition: --gone .9s linear; }
+.tr-left b::after { counter-reset: gone var(--gone); content: counter(gone); }
+.tr-crowd { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: .45rem .3rem; }
+.tr-crowd li { position: relative; }
+.tr-crowd svg { display: block; width: 100%; max-height: clamp(2.4rem, 6.4svh, 3.7rem); fill: var(--ink); }
+.tr-crowd :is(.is-out, .is-in) svg:first-child { fill: color-mix(in srgb, var(--ink) 15%, var(--pale)); }
+.tr-crowd .tr-walker { position: absolute; inset: 0; height: 100%; fill: var(--btn); }
+.tr-crowd .tr-walker { transition: transform .9s cubic-bezier(.45,0,.8,.55) calc(var(--k) * 14ms), visibility 0s calc(.9s + var(--k) * 14ms); }
+.tr-crowd .is-in .tr-walker { fill: var(--ink); transition: transform .6s var(--out) calc((46 - var(--k)) * 9ms), visibility 0s; }
+.tr-crowd .is-out .tr-walker { transform: translateX(64rem); visibility: hidden; }
+.tr-year-line { position: relative; height: 3.5rem; }
+.tr-year-line i { position: absolute; left: 0; right: 0; top: .55rem; height: .7rem; border-radius: 1rem; overflow: hidden; background: var(--rest); }
+.tr-year-line i::before { content: ""; position: absolute; inset: 0; background: var(--btn); transform-origin: 0 50%; scale: var(--part) 1; transition: scale .7s var(--out); }
+.tr-year-line label { position: absolute; top: 0; left: calc(var(--at) * 100%); translate: calc(var(--at) * -100%) 0; min-width: 44px; height: 100%; font-weight: 700; }
+.tr-year-line input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.tr-year-line span { display: block; padding-top: 1.85rem; }
+.tr-year-line span::before { content: ""; position: absolute; top: .05rem; left: calc(var(--at) * 100%); translate: calc(var(--at) * -100%) 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #fff; border: 5px solid var(--ink); transition: background-color .2s; }
+.tr-year-line input:checked + span::before { background: var(--btn); }
+.tr-year-line input:focus-visible + span::before { outline: 3px solid var(--ink); outline-offset: 3px; }
+.tr-toll { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem; background: var(--ink); color: #fff; border-radius: 1.4rem; padding: .9rem 1.4rem; font: 600 1.2rem/1.15 var(--font-fredoka); }
+.tr-toll > b { font-size: clamp(2.7rem, 4.6vw, 3.7rem); line-height: 1; }
+.tr-toll > span { flex: 1 1 11rem; text-wrap: balance; }
+
+/* The map as a section of its own, in a frame. */
+.tr-mapstage .fp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 41rem); align-items: center; gap: clamp(1.6rem, 4vw, 4rem); }
+.tr-mapstage h2 + p { margin-top: 1.2rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: pretty; }
+.fp.tr .tr-mapstage .fp-h2 { font-size: clamp(2.3rem, 4.1vw, 3.5rem); }
+.tr-mapstage .tr-map { grid-column: auto; border: var(--line); border-radius: 2rem; min-height: min(43rem, max(35rem, 100svh - 9rem)); }
+
 /* ---- 2. Dentists: the phone that calms down ---- */
 .tr-calm { display: grid; grid-template-columns: 1fr min(25rem, 33vw, 42svh) 1fr; align-items: center; gap: 1.5rem clamp(1rem, 3vw, 3rem); }
 .tr-desk { grid-column: 2; grid-row: 1; text-align: center; }
@@ -154,63 +227,32 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-ask-arm { --turn: -58deg; --x: 86%; --y: 60%; }
 .tr-desk .fp-link { position: absolute; bottom: 0; left: 50%; translate: -50% 0; padding: .6rem; }
 
-/* ---- 2. Hotels: one night is a coin ---- */
-.tr-digit { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: -.12em; }
-.tr-digit > span { display: block; transition: transform .6s var(--out); }
-.tr-digit b { display: block; height: 1em; font-weight: inherit; text-align: center; }
-.tr-fine { grid-column: 1 / -1; text-align: center; font-size: .97rem; max-width: 40rem; justify-self: center; text-wrap: balance; min-height: 1.6em; }
-.tr-night { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 30rem); justify-content: space-between; align-items: center; gap: 1.6rem clamp(2rem, 6vw, 6rem); max-width: 64rem; margin-inline: auto; }
-.tr-knobs { display: grid; gap: 1.1rem; align-self: end; }
-.tr-knobs > div { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 1rem; }
-.tr-knobs label { font-weight: 600; font-size: 1.1rem; }
-.tr-knobs output { font-size: 2.1rem; }
-.tr-knobs input { grid-column: 1 / -1; appearance: none; width: 100%; height: 44px; margin: 0; background: none; border-radius: 99px; touch-action: pan-y; }
-.tr-knobs input::-webkit-slider-runnable-track { height: .9rem; border-radius: 1rem; background: linear-gradient(90deg, var(--main) var(--p), #ffffff3b 0); }
-.tr-knobs input::-moz-range-track { height: .9rem; border-radius: 1rem; background: linear-gradient(90deg, var(--main) var(--p), #ffffff3b 0); }
-.tr-knobs input::-webkit-slider-thumb { appearance: none; width: 2.3rem; height: 2.3rem; margin-top: -.7rem; border-radius: 50%; background: #fff; border: 6px solid var(--main); }
-.tr-knobs input::-moz-range-thumb { box-sizing: border-box; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: #fff; border: 6px solid var(--main); }
-.tr-night-arm { --turn: -86deg; --x: calc(52% - 1.1rem); --y: calc(100% - 22px); }
-.tr-knobs input:focus-visible { outline: none; }
-.tr-knobs input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--ink), 0 0 0 8px #fff; }
-.tr-knobs input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--ink), 0 0 0 8px #fff; }
-.tr-coin { grid-column: 2; grid-row: 1 / 3; }
-.tr-coin svg { display: block; width: 100%; overflow: visible; }
-.tr-coin-mine path { fill: var(--main); }
-.tr-coin-mine .tr-coin-rim { fill: none; stroke: color-mix(in srgb, var(--main) 72%, var(--ink)); stroke-width: 7; stroke-linejoin: round; }
-.tr-coin-slice { fill: var(--pale); }
-.tr-coin text { font: 700 34px var(--font-fredoka); text-anchor: middle; fill: var(--ink); }
-.tr-coin .tr-coin-big { font-size: 96px; letter-spacing: -.02em; }
-.tr-coin .tr-coin-mid { font-size: 46px; fill: #fff; }
-.tr-coin .tr-coin-tag .tr-coin-word { font-size: 25px; font-weight: 600; fill: #fff; }
-.tr-coin-tag { opacity: 0; transition: opacity .4s .8s; }
-.tr-coin-tag.is-on { opacity: 1; }
-.tr-coin-tag text { text-anchor: start; }
-.tr-year { align-self: start; font-weight: 600; font-size: 1.1rem; }
-.tr-year strong { display: block; font-size: clamp(3rem, 5.4vw, 4.4rem); color: var(--main); }
-
-/* ---- 2. Gyms: tonight's class from above ---- */
+/* ---- 2. Gyms: who came, week by week ---- */
+.tr-fine { grid-column: 1 / -1; text-align: center; font-size: .97rem; max-width: 44rem; justify-self: center; text-wrap: balance; min-height: 1.6em; }
 .tr-class, .tr-service { display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 20rem); justify-content: center; align-items: center; gap: 1.6rem clamp(2rem, 5vw, 5rem); }
+.tr-quiet { grid-template-columns: minmax(0, 40rem) minmax(0, 20rem); }
 .tr-deep .tr-handy { color: var(--ink); }
 .tr-deep .tr-handy .fp-btn { --btn: var(--yes); --on-btn: var(--on-yes); }
 .tr-room { background: var(--pale); color: var(--ink); border: 5px solid var(--ink); border-radius: 1.8rem; padding: 1.1rem 1.25rem 1.3rem; }
-.tr-room > p { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 700; }
-.tr-room > p b { font-size: 1.9rem; white-space: nowrap; }
-.tr-room ul { margin-top: .9rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
-.tr-mat { display: grid; place-items: center; width: 100%; height: clamp(3.1rem, 7.6svh, 4.8rem); border-radius: .9rem; border: 3px dashed color-mix(in srgb, var(--ink) 55%, var(--pale)); transition: background-color .2s; }
-.tr-mat:hover:not(:disabled) { background: #fff; }
-.tr-mat.is-taken { background: var(--ink); border: 3px solid var(--ink); }
-.tr-mat.is-new { background: var(--yes); border-color: var(--yes); }
-.tr-mat:disabled { cursor: default; }
-.tr-mat svg { height: 66%; }
-.tr-mat.is-new svg { animation: tr-pop .5s var(--spring); }
-.tr-mat path { fill: none; stroke: #fff; stroke-linecap: round; }
-.tr-mat circle { fill: #fff; }
+.tr-room table { width: 100%; border-collapse: separate; border-spacing: 0 .55rem; table-layout: fixed; }
+.tr-room thead th { font: 600 1.2rem/1 var(--font-fredoka); text-align: center; padding-bottom: .1rem; }
+.tr-room thead th:first-child { width: 25%; padding-left: 1.1rem; text-align: left; font: 650 1rem/1 var(--font-sans); }
+.tr-room tbody :is(th, td) { height: clamp(3.3rem, 8svh, 4.5rem); background: #fff; transition: background-color .35s; }
+.tr-room tbody th { padding-left: 1.1rem; text-align: left; font: 600 1.35rem/1 var(--font-fredoka); border-radius: 1rem 0 0 1rem; }
+.tr-room tbody tr td:nth-child(5) { border-radius: 0 1rem 1rem 0; }
+.tr-visits { display: flex; justify-content: center; gap: .3rem; }
+.tr-visits i { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8rem; }
+.tr-visits .tr-icon { stroke-width: 4; }
+.tr-room .is-quiet :is(th, td) { background: var(--ink); color: #fff; }
+.tr-room .is-quiet .tr-visits i { background: #fff; color: var(--ink); }
+.tr-room tbody td.tr-flag { border-radius: 0 1rem 1rem 0; text-align: center; }
+.tr-flag span { display: inline-block; background: var(--yes); color: var(--on-yes); border-radius: 1.4rem; padding: .5rem 1.1rem; font: 600 1.2rem/1.02 var(--font-fredoka); text-wrap: balance; }
+.tr-room .is-back :is(th, td) { background: #fff; }
+.tr-room .is-back td:nth-child(5) i { background: var(--yes); animation: tr-pop .6s var(--spring); }
 .tr-chat > p { max-width: 90%; width: fit-content; border-radius: 1.15rem 1.15rem 1.15rem .3rem; background: var(--pale); padding: .7rem 1rem; font-weight: 550; line-height: 1.35; animation: tr-say .45s var(--spring); transform-origin: 0 100%; }
 .tr-chat > p.is-mine { background: var(--mid); color: #fff; border-radius: 1.15rem 1.15rem .3rem 1.15rem; }
 .tr-chat > p.tr-soft { background: none; padding: 0 .3rem; color: color-mix(in srgb, var(--ink) 74%, #fff); }
-.tr-chat > p.tr-yeses { background: none; padding: 0; max-width: 100%; display: flex; flex-wrap: wrap; gap: .4rem; animation: none; }
-.tr-yeses span { display: inline-flex; align-items: center; gap: .3rem; background: var(--pale); border-radius: 99px; padding: .15rem .6rem .15rem .4rem; font-size: .93rem; font-weight: 650; animation: tr-pop .45s var(--spring); }
-.tr-class .tr-chat { min-height: 15rem; }
+.tr-class .tr-chat { min-height: 15.5rem; }
 .tr-chat > p.tr-full { background: none; padding: 0; font-size: 1.9rem; margin-top: auto; font-weight: 700; }
 .tr-reply { position: relative; }
 .tr-class-arm { --turn: 62deg; --x: 78%; --y: 46%; }
@@ -275,7 +317,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-site dd.is-new { background: var(--yes); color: var(--on-yes); border-radius: .6rem; padding: .25rem .7rem; animation: tr-flap .6s var(--spring); }
 
 /* ---- 4. Seven days ---- */
-.tr-stage.tr-days { padding-block: 2.6rem 9.5rem; }
+.tr-stage.tr-days { padding-block: clamp(2.6rem, 6svh, 5rem) 3.4rem; }
 .tr-week { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 0 clamp(2rem, 5vw, 5rem); align-items: center; }
 .tr-plan > p { margin-top: 1rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); }
 .tr-steps { display: grid; margin-top: 2.4rem; }
@@ -308,20 +350,20 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-sent span { display: block; padding: .4em .3em .1em; }
 .tr-badge { position: absolute; z-index: 3; right: -1.5em; top: 2.8em; font: 700 1.5em/1 var(--font-fredoka); background: #fff; color: var(--ink); border: var(--line); border-radius: .8em; padding: .5em .8em; rotate: 9deg; scale: 0; transition: scale .5s var(--spring); }
 .tr-badge.is-on { scale: 1; }
-.tr-track { grid-column: 1 / -1; position: relative; height: 5.2rem; margin-top: 1rem; container-type: inline-size; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.tr-track { grid-column: 1 / -1; position: relative; height: 5.9rem; margin-top: 1rem; container-type: inline-size; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .tr-track input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .tr-line { position: absolute; left: 4%; right: 4%; bottom: 1rem; height: .9rem; border-radius: 1rem; background: #fff; border: var(--line); overflow: hidden; }
 .tr-gym .tr-line { border-color: #fff; background: #4b4b4b; }
 .tr-line i { position: absolute; inset: 0; background: var(--mid); transform-origin: 0 50%; scale: var(--part) 1; transition: scale .9s var(--out); }
 .tr-gym .tr-line i { background: #dc2434; }
-.tr-stop { position: absolute; bottom: 2.9rem; left: calc(4% + 92% * var(--at)); translate: -50% 0; font: 600 1.2rem/1 var(--font-fredoka); white-space: nowrap; opacity: .62; transition: opacity .2s; }
+.tr-stop { position: absolute; bottom: 3.6rem; left: calc(4% + 92% * var(--at)); translate: -50% 0; font: 600 1.2rem/1 var(--font-fredoka); white-space: nowrap; opacity: .62; transition: opacity .2s; }
 .tr-stop.is-on { opacity: 1; }
 .tr-stop.is-first { translate: -18% 0; }
 .tr-stop.is-last { translate: -82% 0; }
 .tr-knob { position: absolute; left: 4%; bottom: 1.45rem; width: 0; height: 0; translate: calc(92cqw * var(--part)) 0; transition: translate .9s var(--out); }
-.tr-knob::before { content: ""; position: absolute; width: 2.3rem; height: 2.3rem; margin: -1.15rem; border-radius: 50%; background: #fff; border: 5px solid var(--ink); }
+.tr-knob::before { content: "\2194"; position: absolute; width: 3.4rem; height: 3.4rem; margin: -1.7rem; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--ink); border: 5px solid var(--ink); font: 700 1.5rem/1 var(--font-sans); }
+.tr-gym .tr-knob::before { background: #dc2434; color: #fff; border-color: #fff; }
 .is-held .tr-knob, .is-held .tr-line i { transition: none; }
-.tr-knob .tr-arm { --w: 6rem; --wait: 0s; }
 .tr-week:has(input:focus-visible) .tr-knob::before { outline: 4px solid currentColor; outline-offset: 3px; }
 
 /* ---- 5. Packages ---- */
@@ -420,7 +462,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-kicker { margin-bottom: .6rem; font-size: 1rem; }
   .tr-hero h1 { font-size: clamp(2.35rem, var(--h1-phone, 11.4vw), 5rem); }
   .tr-dentist .tr-hero h1 { --h1-phone: 13.8vw; }
-  .tr-map { min-height: 34rem; --x1: 64%; --y1: 30%; --x2: 18%; --y2: 28.5%; --x3: 41%; --y3: 39%; }
+  .tr-map { min-height: 34rem; --x1: 64%; --y1: 33.5%; --x2: 18%; --y2: 32%; --x3: 41%; --y3: 42%; }
   .tr-map-arm { --w: 5rem; --turn: 56deg; --x: calc(var(--x1) + 1.5rem); --y: calc(var(--y1) - 2.1rem); }
   .tr-offer { order: 2; margin: 0; padding: 1.8rem var(--gutter) 2.4rem; }
   .tr-search { top: 1rem; left: 1rem; max-width: calc(100% - 2rem); }
@@ -438,15 +480,32 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-ask > span:first-child::after { display: none; }
   .tr-ask-arm { --turn: 78deg; --x: 82%; --y: 55%; }
 
-  .tr-night { grid-template-columns: minmax(0, 27rem); justify-content: center; gap: 1rem; }
-  .tr-coin { grid-column: 1; grid-row: 1; width: min(19rem, 78vw); margin-inline: auto; }
-  .tr-year { grid-row: 2; text-align: center; }
-  .tr-knobs { gap: .5rem; }
-  .tr-knobs output { font-size: 1.7rem; }
+  .tr-lead { min-height: 0; gap: .95rem; padding: 1.1rem 1rem 1.3rem; }
+  .tr-hotel .tr-hero h1 { --h1-phone: 10.4vw; }
+  .tr-knobs { grid-template-columns: minmax(0, 1fr); gap: .2rem; margin-top: .3rem; }
+  .tr-kinds span { padding: .5rem 1.05rem; font-size: 1.05rem; }
+  .tr-bill { padding-top: 1.1rem; }
+  .tr-bill-head { padding-inline: 1.05rem; font-size: .95rem; }
+  .tr-bill ul { padding: .1rem 1.05rem .9rem; }
+  .tr-bill li { font-size: clamp(1.25rem, 5.7vw, 1.8rem); padding-top: .65rem; }
+  .tr-bill li i { height: .6rem; }
+  .tr-bill-total { padding: .8rem 1.2rem 1.5rem; font-size: 1.05rem; }
+  .tr-bill-total > b { font-size: clamp(2.3rem, 11vw, 3.4rem); }
+  .tr-crowd { gap: .35rem .16rem; }
+  .tr-toll { padding: .75rem 1.1rem; font-size: 1.05rem; gap: 0 .9rem; }
+  .tr-mapstage .fp-wrap { grid-template-columns: minmax(0, 1fr); }
+  .tr-mapstage .tr-map { min-height: 34rem; }
   .tr-class, .tr-service { grid-template-columns: minmax(0, 25rem); gap: 1.2rem; }
-  .tr-room { padding: .8rem .9rem 1rem; }
-  .tr-room ul { gap: .5rem; }
-  .tr-mat { height: 2.75rem; border-radius: .7rem; }
+  .tr-quiet { grid-template-columns: minmax(0, 30rem); }
+  .tr-room { padding: .6rem .7rem .4rem; }
+  .tr-room table { border-spacing: 0 .35rem; }
+  .tr-room thead th { font-size: 1.05rem; }
+  .tr-room thead th:first-child { font-size: .82rem; padding-left: .2rem; }
+  .tr-room tbody :is(th, td) { height: 2.7rem; }
+  .tr-room tbody th { font-size: 1.1rem; padding-left: .7rem; }
+  .tr-visits { gap: .12rem; }
+  .tr-visits i { width: 1.15rem; height: 1.15rem; font-size: .6rem; }
+  .tr-flag span { font-size: 1rem; padding: .3rem .8rem; border-radius: 1rem; max-width: 7.6rem; }
   .tr-deep .tr-chat { min-height: 9.5rem; }
   .tr-class .tr-chat { min-height: 13.4rem; }
 
@@ -459,7 +518,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-wire i { left: 50%; top: 0; }
   .is-yes .tr-wire i { animation-name: tr-wire-down; }
 
-  .tr-stage.tr-days { padding-block: 2.8rem 8.6rem; }
+  .tr-stage.tr-days { padding-block: 2.8rem 2.6rem; }
   .tr-week { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
   .tr-steps { margin-top: 1.1rem; }
   .tr-steps .fp-title { font-size: 1.5rem; }
@@ -505,7 +564,14 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-prompt { animation: tr-pop .6s var(--spring) 1.75s backwards; }
   .tr-call-in { animation: tr-in .3s ease-out; }
   .tr-call .tr-thumb { animation: tr-thumb .7s var(--spring) .1s backwards; }
-  .tr-night-arm:not(.is-gone) svg { animation: tr-arm-in .75s var(--out) .9s backwards, tr-arm-tap .5s ease-in-out 1.75s 3, tr-arm-out .55s cubic-bezier(.6,0,.9,.5) 4s forwards; }
+  .tr-bill { animation: tr-print 1.15s steps(16) .25s backwards; }
+  .tr-bill li i { animation: tr-grow .8s var(--out) 1s backwards; }
+  .tr-bill .tr-digit > span { animation: tr-roll 1.2s var(--out) .75s backwards; }
+  .tr-toll .tr-digit > span { animation: tr-roll 3.6s cubic-bezier(.1,.6,.4,1) .9s backwards; }
+  /* The year plays once: 300 ms for each month, people leaving when the study says they do. */
+  .tr-stays:not(.is-played) .tr-left b { animation: tr-gone 3.6s linear .9s backwards; }
+  .tr-stays:not(.is-played) .tr-year-line i::before { animation: tr-grow 3.6s linear .9s backwards; }
+  .tr-stays:not(.is-played) .is-out .tr-walker { animation: tr-walk 1.1s cubic-bezier(.45,0,.8,.55) calc(.9s + var(--m) * .3s) backwards; }
   .tr-service.is-seen:not(.is-touched) .tr-needle { animation: tr-sweep 1.5s ease-in-out .1s; }
   .tr-calm.is-seen:not(.is-calm) .tr-handset { animation: tr-ring .56s linear 3; }
   .tr-calm.is-seen:not(.is-calm) .tr-rings { animation: tr-waves .56s ease-out 3; }
@@ -513,6 +579,11 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 @keyframes tr-tap-dot { from { transform: translateY(-320px); } 45% { transform: translateY(16px); } 62% { transform: translateY(-34px); } 80% { transform: translateY(12px); } }
 @keyframes tr-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes tr-fall { from { translate: 0 -45rem; } 62% { translate: 0 0; } 78% { translate: 0 -.9rem; } }
+@keyframes tr-print { from { transform: translateY(-103%); } }
+@keyframes tr-grow { from { scale: 0 1; } }
+@keyframes tr-roll { from { transform: translateY(0); } }
+@keyframes tr-gone { 0% { --gone: 0; } 25% { --gone: 22; } 50% { --gone: 34; } 100% { --gone: 46; } }
+@keyframes tr-walk { from { transform: none; visibility: visible; } to { visibility: visible; } }
 @keyframes tr-buzz { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
 @keyframes tr-in { from { opacity: 0; translate: 0 .5rem; } }
 @keyframes tr-pop { from { scale: .6; opacity: 0; } }
@@ -527,5 +598,4 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 @keyframes tr-wire-down { 0% { top: 0; scale: 0; } 20% { scale: 1; } 85% { scale: 1; } 100% { top: 100%; scale: 0; } }
 @keyframes tr-flap { from { transform: rotateX(-95deg); } }
 @keyframes tr-swing { 0% { rotate: 0deg; } 20% { rotate: 4deg; } 45% { rotate: -3deg; } 70% { rotate: 1.4deg; } 100% { rotate: 0deg; } }
-/* Without motion this hand would stay in front of a label. */
-@media (prefers-reduced-motion: reduce) { .tr-night-arm { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tr-crowd .tr-walker { transition: none !important; } }

@@ -3,9 +3,10 @@
  * Every page has the same sections (components/fatto/trade/TradePage.tsx); the words, colours, prices and
  * one graphic of its own come from here. Each text is written once in both languages with `t(italian, english)`.
  *
- * DRAFT: Sina approved the colours (Dec 31, 2026), not yet the prices, times or package contents.
+ * DRAFT: Sina approved the colours and the prices (Dec 31, 2026). Publishing still needs a yes.
  * While `tradeDraft` is true the pages carry a notice, mark what is not built yet, stay out of search engines
  * and are linked from nowhere. Anything identical to the bar offer has to cost the same there and here.
+ * Sina, Dec 31: a page opens with what the problem costs in a year, readable in one glance, never as a percentage.
  *
  * Rules for the words: "tu", never "Lei"; no first-place, "guaranteed" or "most popular"; no rewards for reviews;
  * for dentists only information, never offers or promises (L. 145/2018, art. 1, c. 525).
@@ -53,8 +54,14 @@ export interface Trade {
   description: Text;
   moment: { time: string; need: Text; seek: Text };
   hero: { title: [Text, Text]; lede: Text };
-  map: { query: Text; prompt: Text; names: [Text, Text, Text]; places: [Place, Place, Place]; verdict: Text };
-  scene: { title: Text; lede: Text };
+  map: {
+    /** Only when the map isn't the first thing on the page (hotels, gyms). */
+    title?: Text;
+    lede?: Text;
+    query: Text; prompt: Text; names: [Text, Text, Text]; places: [Place, Place, Place]; verdict: Text;
+  };
+  /** The section that shows how it works. Hotels go straight from the bill to the map. */
+  scene?: { title: Text; lede: Text };
   chat: { rows: { label: Text; value: Text }[]; asks: { say: Text; confirm: Text; row: number; value: Text }[] };
   week: { name: Text; hours: Text; services: Text[]; button: Text };
   packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; todo?: boolean }[] }[];
@@ -64,7 +71,7 @@ export interface Trade {
   faqs: { question: Text; answer: Text }[];
 }
 
-/** PROPOSED prices in euros, from Sina's brief of Dec 23, 2026. Not confirmed for these pages. */
+/** Prices in euros. Sina said yes to them for these four trades on Dec 31, 2026; bars keep their own. */
 export const tradePrices: Record<TradeId, readonly { setup: number; monthly: number }[]> = {
   dentist: [{ setup: 590, monthly: 149 }, { setup: 1490, monthly: 490 }, { setup: 2900, monthly: 990 }],
   garage: [{ setup: 590, monthly: 149 }, { setup: 1490, monthly: 490 }, { setup: 2900, monthly: 990 }],
@@ -74,8 +81,8 @@ export const tradePrices: Record<TradeId, readonly { setup: number; monthly: num
 
 export const tradeUi = {
   draft: t(
-    "Anteprima per Sina: prezzi e tempi sono da confermare.",
-    "Preview for Sina: prices and times still need a yes.",
+    "Anteprima per Sina: non è ancora online.",
+    "Preview for Sina: not public yet.",
   ),
   todo: t("Da costruire", "To build"),
   example: t("Esempio", "Example"),
@@ -104,7 +111,7 @@ export const tradeUi = {
   },
   week: {
     title: t("Una foto oggi.\nOnline tra 7 giorni.", "One photo today.\nOnline in 7 days."),
-    lede: t("Trascina la mano e guarda il tuo sito che si monta.", "Drag the hand and watch your website come together."),
+    lede: t("Trascina il cerchio e guarda il tuo sito che si monta.", "Drag the circle and watch your website come together."),
     slider: t("Giorni", "Days"),
     stops: [t("Oggi", "Today"), t("48 ore", "48 hours"), t("7 giorni", "7 days")],
     steps: [
@@ -471,20 +478,25 @@ const gym: Trade = {
   path: t("/it/fatto/palestre", "/fatto/gyms"),
   short: t("Palestre", "Gyms"),
   kicker: t("Per palestre e studi", "For gyms and studios"),
-  title: t("Fatto! per palestre: corsi, prove e Google Maps", "Fatto! for gyms: classes, trials and Google Maps"),
+  title: t("Fatto! per palestre: farsi trovare e non perdere iscritti", "Fatto! for gyms: be found, and keep your members"),
   description: t(
-    "Sito con i corsi di oggi, scheda Google curata e prove prenotate con un tocco. Per palestre e studi. Demo gratuita.",
-    "A website with today’s classes, a well-kept Google listing and trials booked in one tap. For gyms and studios in Italy. Free demo.",
+    "Prove prenotate con un tocco, corsi sempre aggiornati e un messaggio a chi non viene da due settimane. Per palestre e studi. Demo gratuita.",
+    "Trials booked in one tap, classes always up to date and a message to people who haven’t come for two weeks. For gyms and studios in Italy. Free demo.",
   ),
   moment: { time: "19:00", need: t("“Da lunedì mi alleno.”", "“I’ll start on Monday.”"), seek: t("Cerca una palestra vicino.", "Looking for a gym nearby.") },
   hero: {
-    title: [t("“Da lunedì mi alleno.”", "“I’ll start on Monday.”"), t("Sì, ma dove?", "Sure, but where?")],
+    title: [t("Gennaio riempie.", "January fills your gym."), t("Marzo svuota.", "March empties it.")],
     lede: t(
-      "Chi vuole iniziare cerca corsi, orari e prezzi. Se non li trova, rimanda. Faccio in modo che li trovi subito, sul tuo sito e su Google.",
-      "People who want to start look for classes, times and prices. If they can’t find them, they put it off. I make sure they find them at once, on your website and on Google.",
+      "Prima smettono di venire, poi disdicono. Io faccio due cose: ti aiuto a trovare persone nuove e a non perdere quelle che hai già.",
+      "First they stop coming, then they cancel. I do two things: help new people find you, and help you keep the ones you have.",
     ),
   },
   map: {
+    title: t("“Da lunedì mi alleno.”\nSì, ma dove?", "“I’ll start on Monday.”\nSure, but where?"),
+    lede: t(
+      "Chi vuole iniziare cerca corsi, orari e prezzi. Se non li trova, rimanda. Tocca le tre palestre, come farebbe lui.",
+      "People who want to start look for classes, times and prices. If they can’t find them, they put it off. Tap the three gyms, the way they would.",
+    ),
     query: t("palestra vicino a me", "gym near me"),
     prompt: t("Vuoi iniziare. Tocca una palestra.", "You want to start. Tap a gym."),
     names: [t("Palestra 1", "Gym 1"), t("Palestra 2", "Gym 2"), t("La tua palestra", "Your gym")],
@@ -523,8 +535,11 @@ const gym: Trade = {
     verdict: t("Hai scelto come sceglie chi inizia.", "You just chose the way a beginner does."),
   },
   scene: {
-    title: t("Cinque posti vuoti.\nUn messaggio.", "Five empty spots.\nOne message."),
-    lede: t("Tocca i tappetini per liberare o occupare un posto. Poi manda il messaggio.", "Tap the mats to free or take a spot. Then send the message."),
+    title: t("Chi sta per smettere\nsi vede prima.", "You can see who’s\nabout to quit."),
+    lede: t(
+      "Due settimane senza una visita e il nome si accende. Un messaggio, e la persona sa che l’aspetti.",
+      "Two weeks without a visit and the name lights up. One message, and they know you’re expecting them.",
+    ),
   },
   chat: {
     rows: [
@@ -558,11 +573,11 @@ const gym: Trade = {
     },
     {
       name: t("Restano", "They stay"),
-      when: t("Per i posti vuoti e per chi salta due settimane.", "For empty spots and people who skip two weeks."),
+      when: t("Per accorgerti di chi sta per smettere, prima che disdica.", "To notice who’s about to quit, before they cancel."),
       items: [
+        { icon: "chat", name: t("“Ci manchi”", "“We miss you”"), detail: t("Un messaggio a chi non viene da due settimane", "A message to people who haven’t come for two weeks"), todo: true },
         { icon: "mobile", name: t("Tessera nel telefono", "Card on the phone"), detail: t("Ingressi contati e il premio che scegli tu", "Visits counted, with the reward you choose"), todo: true },
         { icon: "bell", name: t("Messaggi per i posti liberi", "Messages about free spots"), detail: t("A chi ha salvato la tua tessera", "To people who saved your card"), todo: true },
-        { icon: "chat", name: t("“Ci manchi”", "“We miss you”"), detail: t("Un messaggio a chi non viene da due settimane", "A message to people who haven’t come for two weeks"), todo: true },
         COUNT,
       ],
     },
@@ -616,22 +631,27 @@ const hotel: Trade = {
   icon: "bed",
   theme: "#e2936f",
   path: t("/it/fatto/hotel", "/fatto/hotels"),
-  short: t("Hotel e B&B", "Hotels and B&Bs"),
-  kicker: t("Per hotel e B&B", "For hotels and B&Bs"),
-  title: t("Fatto! per hotel e B&B: più richieste dirette", "Fatto! for hotels and B&Bs: more direct requests"),
+  short: t("Hotel, B&B e ostelli", "Hotels, B&Bs and hostels"),
+  kicker: t("Per hotel, B&B e ostelli", "For hotels, B&Bs and hostels"),
+  title: t("Fatto! per hotel, B&B e ostelli: prenotazioni dirette", "Fatto! for hotels, B&Bs and hostels: direct bookings"),
   description: t(
-    "Un sito in quattro lingue con una pagina per ogni camera, la scheda Google curata e le richieste che arrivano a te. Per hotel e B&B. Demo gratuita.",
-    "A website in four languages with a page for every room, a well-kept Google listing and requests that come straight to you. For hotels and B&Bs in Italy. Free demo.",
+    "Un sito in quattro lingue con una pagina per ogni camera, la scheda Google curata e le richieste che arrivano a te. Per hotel, B&B e ostelli. Demo gratuita.",
+    "A website in four languages with a page for every room, a well-kept Google listing and requests that come straight to you. For hotels, B&Bs and hostels in Italy. Free demo.",
   ),
   moment: { time: "22:00", need: t("Due notti a Torino.", "Two nights in Torino."), seek: t("Cerca una stanza in centro.", "Looking for a room in the centre.") },
   hero: {
-    title: [t("Due notti a Torino.", "Two nights in Torino."), t("Dove prenoti?", "Where do you book?")],
+    title: [t("La stanza è tua.", "It’s your room."), t("Anche la prenotazione.", "Make it your booking.")],
     lede: t(
-      "Chi ti trova su un portale può cercare anche il tuo nome su Google. Faccio in modo che trovi il tuo sito, nella sua lingua, e che scriva a te per prenotare.",
-      "Guests who find you on a booking site may look up your name on Google too. I make sure they find your own website, in their language, and write to you to book.",
+      "I portali ti portano ospiti, e su ogni notte tengono una parte. Con un sito tuo, chi ti ha già trovato può prenotare da te.",
+      "Booking sites bring you guests, and keep a part of every night. With your own website, people who already found you can book with you.",
     ),
   },
   map: {
+    title: t("Due notti a Torino.\nDove prenoti?", "Two nights in Torino.\nWhere do you book?"),
+    lede: t(
+      "Chi ti vede su un portale può cercare il tuo nome su Google. Faccio in modo che trovi il tuo sito, nella sua lingua. Adesso l’ospite sei tu: tocca i tre B&B.",
+      "People who see you on a booking site may look your name up on Google. I make sure they find your own website, in their language. Now you’re the guest: tap the three B&Bs.",
+    ),
     query: t("b&b centro torino", "b&b central torino"),
     prompt: t("Cerchi una stanza. Tocca un B&B.", "You need a room. Tap a B&B."),
     names: [t("B&B 1", "B&B 1"), t("B&B 2", "B&B 2"), t("Il tuo B&B", "Your B&B")],
@@ -654,7 +674,7 @@ const hotel: Trade = {
         ],
         act: t("Prenota", "Book"),
         wait: t("Paghi il portale…", "Paying the booking site…"),
-        out: [t("€22 vanno al portale.", "€22 goes to the booking site."), t("Con il 18% di commissione, al B&B restano €98.", "With an 18% commission, the B&B keeps €98.")],
+        out: [t("€18 vanno al portale.", "€18 goes to the booking site."), t("Con il 15% di commissione, al B&B restano €102.", "With a 15% commission, the B&B keeps €102.")],
       },
       {
         rows: [
@@ -668,10 +688,6 @@ const hotel: Trade = {
       },
     ],
     verdict: t("Hai scelto come sceglie un ospite.", "You just chose the way a guest does."),
-  },
-  scene: {
-    title: t("La stanza è tua.\nAnche la prenotazione.", "It’s your room.\nMake it your booking."),
-    lede: t("Metti i tuoi numeri e guarda quanta parte di ogni notte va al portale.", "Put in your numbers and see how much of each night goes to the booking site."),
   },
   chat: {
     rows: [
@@ -724,8 +740,8 @@ const hotel: Trade = {
     },
   ],
   packsNote: t(
-    "Le notti sono un calcolo con €120 a notte e il 18% di commissione, non una promessa.",
-    "The nights are a sum based on €120 a night and an 18% commission, not a promise.",
+    "Le notti sono un calcolo con €120 a notte e il 15% di commissione, non una promessa.",
+    "The nights are a sum based on €120 a night and a 15% commission, not a promise.",
   ),
   first: t("Il primo hotel puoi essere tu.", "You could be the first hotel."),
   form: {
@@ -784,39 +800,85 @@ export const calmPhone = {
   again: t("Ricomincia", "Start again"),
 };
 
-export const nightCoin = {
-  fields: {
-    rate: t("Prezzo di una notte", "Price of a night"),
-    commission: t("Commissione che paghi", "Commission you pay"),
-    nights: t("Notti al mese dai portali", "Nights a month from booking sites"),
-  },
-  portal: t("al portale", "booking site"),
-  you: t("a te", "you"),
-  year: t("In un anno, ai portali", "To booking sites, in a year"),
-  cover: t("Si ripaga con {n} notti dirette al mese", "Pays for itself with {n} direct nights a month"),
+/** What a direct night saves, in euros: the hotel packages say how many of them cover the price. */
+export const nightSaved = 120 * 0.15;
+export const nightCover = t("Si ripaga con {n} notti dirette al mese", "Pays for itself with {n} direct nights a month");
+
+/**
+ * Hotels: a year of commission, by name. Rates in percent, checked on Dec 31, 2026:
+ * Booking.com 15 = its base rate in Italy (AGCM, case A558, par. 11: 18 for preferred partners and in Rome or Florence);
+ * Expedia 18 = inside the 15 to 20 range TeamSystem gives for hotels in Italy; Airbnb 15.5 = its own help page, hotels;
+ * Hostelworld 15 = its 2025 annual report. The nights are examples: Italian hotels sell 21% of their nights through
+ * booking sites (HOTREC 2026), about 70% of those through Booking.com. The names are written, never shown as logos.
+ */
+export const yearBill = {
+  kind: t("Che struttura hai?", "What do you run?"),
+  head: t("Le commissioni di un anno", "A year of commission"),
+  total: t("Totale in un anno", "Total in a year"),
+  kinds: [
+    {
+      name: t("Hotel", "Hotel"),
+      priceLabel: t("Prezzo di una notte", "Price of a night"),
+      nights: { start: 110, min: 10, max: 600, step: 10 },
+      price: { start: 120, min: 40, max: 400, step: 5 },
+      sites: [{ name: "Booking.com", part: 80, rate: 15 }, { name: "Expedia", part: 20, rate: 18 }, { name: "Airbnb", part: 10, rate: 15.5 }],
+    },
+    {
+      name: t("B&B", "B&B"),
+      priceLabel: t("Prezzo di una notte", "Price of a night"),
+      nights: { start: 50, min: 5, max: 200, step: 5 },
+      price: { start: 85, min: 30, max: 250, step: 5 },
+      sites: [{ name: "Booking.com", part: 31, rate: 15 }, { name: "Airbnb", part: 15, rate: 15.5 }, { name: "Expedia", part: 4, rate: 18 }],
+    },
+    {
+      name: t("Ostello", "Hostel"),
+      priceLabel: t("Prezzo di un letto", "Price of a bed"),
+      nights: { start: 500, min: 50, max: 2000, step: 50 },
+      price: { start: 28, min: 12, max: 80, step: 1 },
+      sites: [{ name: "Booking.com", part: 26, rate: 15 }, { name: "Hostelworld", part: 22, rate: 15 }, { name: "Expedia", part: 2, rate: 18 }],
+    },
+  ],
+  nights: t("Notti al mese dai portali", "Nights a month from booking sites"),
   note: t(
-    "È un calcolo, non una promessa. La tua commissione è scritta nel tuo contratto.",
-    "This is a sum, not a promise. Your commission is in your contract.",
+    "Un esempio, non una promessa: muovi i numeri e metti i tuoi. Commissioni usate: {rates}. La tua è nel tuo contratto. Fatto! non è legato a questi siti.",
+    "An example, not a promise: move the numbers and put in your own. Commission used: {rates}. Yours is in your contract. Fatto! isn’t connected to these sites.",
   ),
 };
 
-export const classRoom = {
-  name: t("Funzionale, stasera 19:30", "Functional, tonight 7:30 pm"),
-  phone: t("Ai tuoi iscritti", "To your members"),
-  mat: t("Tappetino", "Mat"),
-  taken: t("occupato", "taken"),
-  free: t("libero", "free"),
-  message: t("Stasera alle 19:30 {n} per Funzionale. Vieni?", "{n} for Functional tonight at 7:30. Coming?"),
-  one: t("c’è 1 posto", "1 spot left"),
-  many: t("ci sono {n} posti", "{n} spots left"),
-  send: t("Manda il messaggio", "Send the message"),
-  sending: t("Stanno rispondendo…", "They’re replying…"),
-  full: t("Corso pieno.", "Class full."),
-  again: t("Ricomincia", "Start again"),
-  names: ["Giulia", "Marco", "Sara", "Omar", "Elena", "Luca", "Anna", "Paolo", "Chiara", "Davide", "Marta", "Leo", "Nadia", "Pietro", "Irene", "Tommaso"],
+/**
+ * Gyms: who is still there after 3, 6 and 12 months. 78.2%, 66.2% and 54.4% of 12.4 million memberships in 38 countries
+ * (Health & Fitness Association, 2026 Global Retention Report, in Health Club Management, Dec 2026).
+ */
+export const whoStays = {
+  left: t("su 100 se ne vanno entro un anno.", "out of 100 leave within a year."),
+  when: t("Guarda in quale mese", "Choose the month"),
+  months: [t("Gennaio", "January"), t("Marzo", "March"), t("Giugno", "June"), t("Dicembre", "December")],
+  toll: t("di quote all’anno se ne vanno con loro", "a year in fees leaves with them"),
+  knobs: { joined: t("Nuovi iscritti in un anno", "New members in a year"), fee: t("Quota al mese", "Monthly fee") },
   note: t(
-    "Esempio. Il messaggio arriva solo a chi ha salvato la tua tessera, e quanti vengono dipende da loro.",
-    "Example. The message only reaches people who saved your card, and how many come is up to them.",
+    "Dati: Health & Fitness Association, 2026, 12,4 milioni di iscrizioni in 38 Paesi. La tua palestra può andare meglio o peggio: metti i tuoi numeri.",
+    "Data: Health & Fitness Association, 2026, 12.4 million memberships in 38 countries. Your gym may do better or worse: put in your own numbers.",
+  ),
+};
+
+/** Gyms: the people who come, and the one who has stopped. */
+export const visitBoard = {
+  names: ["Giulia", "Omar", "Marco", "Sara", "Elena"],
+  week: t("Settimana", "Week"),
+  flag: t("Manca da 14 giorni", "Away for 14 days"),
+  phone: t("Messaggio a Marco", "Message to Marco"),
+  message: t(
+    "Ciao Marco, non ti vediamo da due settimane. Giovedì alle 19 c’è Funzionale: ti tengo un posto?",
+    "Hi Marco, we haven’t seen you for two weeks. Functional is on Thursday at 7 pm: shall I keep you a spot?",
+  ),
+  send: t("Scrivi a Marco", "Write to Marco"),
+  waiting: t("Sta leggendo…", "Reading…"),
+  yes: t("Sì, ci sono!", "Yes, I’m in!"),
+  back: t("Marco è tornato.", "Marco is back."),
+  again: t("Ricomincia", "Start again"),
+  note: t(
+    "Chi viene due volte a settimana resta iscritto quasi il doppio: 22 mesi invece di 11. Esempio: il messaggio arriva solo a chi ti ha detto sì, e tornare dipende da loro.",
+    "People who come twice a week stay almost twice as long: 22 months instead of 11. This is an example: the message only goes to people who said yes, and coming back is up to them.",
   ),
 };
 

@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { Said, Trade, tradeUi } from "@/lib/fatto-trades";
-import { Arm } from "./Arm";
 import { useDrag, useSeen, useTimers } from "./hooks";
 import { Icon, type IconName } from "./icons";
 
@@ -10,7 +9,7 @@ const DAYS = 7;
 /** Which text belongs to each moment of the week. The three dates on the line are 0, 2 (48 hours) and 7. */
 const stepAt = (day: number) => (day < 1.4 ? 0 : day < 3.2 ? 1 : day < 6.7 ? 2 : 3);
 
-/** Drag the hand along the week: the website in the phone puts itself together. */
+/** Drag the circle along the week: the website in the phone puts itself together. */
 export default function SevenDays({ copy, ui, icon, children }: {
   copy: Said<Trade["week"]>;
   ui: Said<(typeof tradeUi)["week"]>;
@@ -27,7 +26,7 @@ export default function SevenDays({ copy, ui, icon, children }: {
   const step = stepAt(day);
   const on = (at: number) => (day >= at ? "is-on" : "");
 
-  // Shows how it works once: the hand slides to "48 hours" and stops there.
+  // Shows how it works once: the circle slides to "48 hours" and stops there.
   useEffect(() => {
     if (seen) after(500, () => setDay((d) => d || 2));
   }, [seen, after]);
@@ -72,7 +71,7 @@ export default function SevenDays({ copy, ui, icon, children }: {
         {ui.stops.map((s, i) => (
           <span key={s} className={`tr-stop ${["is-first", "", "is-last"][i]} ${day >= [0, 2, 7][i] ? "is-on" : ""}`} style={{ "--at": [0, 2, 7][i] / DAYS } as CSSProperties}>{s}</span>
         ))}
-        <span className={`tr-knob ${touched ? "" : "is-new"}`}><Arm turn={176} /></span>
+        <span className={`tr-knob ${touched ? "" : "is-new"}`} />
       </div>
     </div>
   );
