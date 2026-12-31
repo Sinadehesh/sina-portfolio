@@ -9,7 +9,7 @@ import DemoForm, { WhatsAppLink } from "./DemoForm";
 import { FattoMark, FattoOpening, Hand } from "./Logo";
 import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
-import { fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
+import { fattoAddress, fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
 import { absoluteUrl, breadcrumbNode, caseStudyPath, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 const fredoka = localFont({
@@ -39,13 +39,13 @@ export function fattoMetadata(copy: FattoCopy): Metadata {
     title: copy.title,
     description: copy.description,
     alternates: {
-      canonical: copy.path,
-      languages: { en: fattoPaths.en, it: fattoPaths.it, "x-default": fattoPaths.en },
+      canonical: fattoAddress[copy.lang],
+      languages: { en: fattoAddress.en, it: fattoAddress.it, "x-default": fattoAddress.en },
     },
     openGraph: {
       title: copy.title,
       description: copy.description,
-      url: copy.path,
+      url: fattoAddress[copy.lang],
       locale: copy.lang === "it" ? "it_IT" : "en_US",
       alternateLocale: copy.lang === "it" ? ["en_US"] : ["it_IT"],
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: copy.name }],

@@ -3,7 +3,7 @@ import { articlePath, articlesIn, getArticles, topicPath, topics } from "@/lib/a
 import { publishedCaseStudies } from "@/lib/content";
 import { expertise } from "@/lib/expertise";
 import { italianCaseStudyPaths } from "@/lib/case-studies-it";
-import { fattoPaths } from "@/lib/fatto";
+import { fattoAddress, fattoPaths } from "@/lib/fatto";
 import { playableGames, playPath } from "@/lib/play";
 import { absoluteUrl, caseStudyPath } from "@/lib/schema";
 
@@ -13,12 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
     { url: absoluteUrl("/"), lastModified, priority: 1 },
-    ...[fattoPaths.en, fattoPaths.it].map((path) => ({
-      url: absoluteUrl(path),
+    // The Italian Fatto! page has its own address, so only the English one is listed here.
+    {
+      url: absoluteUrl(fattoPaths.en),
       lastModified,
       priority: 1,
-      alternates: { languages: { en: absoluteUrl(fattoPaths.en), it: absoluteUrl(fattoPaths.it) } },
-    })),
+      alternates: { languages: { en: absoluteUrl(fattoPaths.en), it: fattoAddress.it } },
+    },
     { url: absoluteUrl("/consumer-psychology"), lastModified, priority: 1 },
     ...expertise.map((e) => ({ url: absoluteUrl(e.path), lastModified, priority: 0.9 })),
     { url: absoluteUrl("/work"), lastModified, priority: 0.9 },
