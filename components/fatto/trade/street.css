@@ -1,95 +1,78 @@
-/* The street where visitors choose their trade: white sky, five shops in their own colours. */
-.fp.tr-hub { background: #fff; color: #202020; }
-.st { flex: 1; display: grid; grid-template-rows: auto 1fr; overflow-x: clip; --shop: clamp(19rem, 100svh - 32.4rem, 27rem); }
-.st-head { text-align: center; padding: 0 var(--gutter); }
-.st-head h1 { font-size: clamp(3rem, 6.4vw, 5.6rem); letter-spacing: -.03em; line-height: 1; }
-.st-head p { margin-top: .35rem; font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 600; }
-.st-street { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; padding-top: 9.4rem; border-bottom: 1.6rem solid #202020; }
-.st-shop { --up: 2.2rem; --in: calc(.35s + var(--i) * .17s); position: relative; color: var(--on-main); }
-.st-shop:nth-child(2) { --up: 4.2rem; } .st-shop:nth-child(3) { --up: 1.2rem; } .st-shop:nth-child(4) { --up: 3.2rem; } .st-shop:nth-child(5) { --up: 5.2rem; }
-.st-shop a { position: relative; display: flex; flex-direction: column; height: calc(var(--shop) + var(--up)); background: var(--main); border: 5px solid var(--ink); border-bottom: 0; margin-left: -5px; }
-.st-shop:last-child a { margin-right: -5px; }
-.st-object { position: absolute; bottom: 100%; left: 50%; width: min(11.6rem, 74%); translate: -50% 0; z-index: 4; overflow: visible; transform-origin: 50% 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.st-shop .k { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
-.st-object .st-loop { stroke-width: 11; }
-.st-steam { stroke: var(--ink); stroke-width: 7; fill: none; stroke-linecap: round; }
-.st-shine { stroke: var(--ink); stroke-width: 7; fill: none; stroke-linecap: round; opacity: .28; }
-.st-star { transform-box: fill-box; transform-origin: center; transition: transform .6s var(--spring); }
-.st-wheel, .st-bell { transform-box: fill-box; transform-origin: 50% 50%; }
-.st-wheel { transition: transform .8s var(--out); }
-.st-ding { opacity: 0; transition: opacity .15s; }
-.st-wall { flex: 1; display: flex; align-items: center; justify-content: center; gap: 12%; overflow: hidden; }
-.st-wall i { width: 15%; height: min(58%, 3.4rem); border: 4px solid var(--ink); border-radius: 99px 99px 0 0; background: #fff; }
-.st-shop:nth-child(3) .st-wall i, .st-shop:nth-child(1) .st-wall i { border-radius: 99px; height: min(40%, 1rem); }
-.tr-gym .st-wall i { border-color: #fff; background: var(--btn); }
-.st-sign { display: grid; justify-items: center; align-content: center; gap: .1rem; min-height: 5.4rem; background: #fff; color: var(--ink); border-block: 5px solid var(--ink); }
-.st-sign b { font: 700 clamp(1.7rem, 2.75vw, 2.6rem)/1 var(--font-fredoka); letter-spacing: -.01em; }
-.st-sign small { font-size: .98rem; font-weight: 600; line-height: 1.2; }
-.st-front { position: relative; flex: none; height: calc(var(--shop) - 9rem); margin: 1.1rem 13% 0; border: 5px solid var(--ink); border-bottom: 0; border-radius: 99rem 99rem 0 0; overflow: hidden; background: var(--pale); }
-.tr-gym .st-front { border-color: #fff; }
-.st-inside { position: absolute; inset: auto 0 0; width: 100%; height: 88%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.st-beam { opacity: .55; transition: opacity .25s; }
-.st-lift, .st-press { transition: transform .7s var(--out); }
-.st-chair { transform-origin: 100px 158px; transition: transform .7s var(--out); }
-.st-shutter { position: absolute; inset: -2px; translate: 0 -101%; border-bottom: 9px solid var(--ink); background: repeating-linear-gradient(var(--mid) 0 .8rem, color-mix(in srgb, var(--mid) 72%, #000) .8rem .95rem); }
-.tr-gym .st-shutter { background: repeating-linear-gradient(#3a3a3a 0 .8rem, #1c1c1c .8rem .95rem); border-color: #fff; }
-.st-enter { position: absolute; left: 50%; bottom: .9rem; translate: -50% 4rem; padding: .55rem 1.3rem; background: var(--btn); color: var(--on-btn); border: 3px solid #fff; border-radius: 99px; font: 600 1.25rem/1.1 var(--font-fredoka); white-space: nowrap; transition: translate .45s var(--spring); }
+/* The street where visitors choose their trade. Names can be read and tapped from the first moment: only the owners move. */
+.fp.tr-hub { background: #fff; color: #202020; --note: 0rem; }
+.tr-hub:has(.tr-note) { --note: 2.45rem; }
+.st { flex: 1; display: flex; flex-direction: column; overflow-x: clip; }
+.st-head { position: relative; z-index: 9; text-align: center; padding: 0 var(--gutter); pointer-events: none; }
+.st-head h1 { letter-spacing: -.03em; line-height: 1; }
+.st-head p { font-weight: 600; text-wrap: balance; }
+.st-head b { font-weight: 800; }
+.st-street { position: relative; flex: 1; display: grid; }
+.st-shop { position: relative; z-index: calc(var(--i) + 1); color: var(--on-main); }
+.st-shop a { position: relative; display: block; background: var(--main); }
+/* Only the drawing itself can be tapped, not the empty corners around it. */
+.st-giant { position: absolute; bottom: 0; height: auto; pointer-events: none; clip-path: inset(-100% -100% 0); }
+.st-giant > g:not(.g-halo) { pointer-events: visiblePainted; }
+.st-name { position: relative; z-index: 2; display: block; pointer-events: none; }
+.st-name b { display: block; font: 700 1em/.95 var(--font-fredoka); letter-spacing: -.02em; }
+.st-name small { display: block; font-weight: 600; }
+.fp.tr .st-shop a:focus-visible { outline: 5px solid var(--on-main); outline-offset: -12px; }
 
-/* The shop you point at comes alive. */
-.st-shop :is(a:hover, a:focus-visible) .st-enter { translate: -50% 0; }
-.st-shop :is(a:hover, a:focus-visible) .st-beam { opacity: 1; }
-.st-shop :is(a:hover, a:focus-visible) .st-wheel { transform: rotate(144deg); }
-.st-shop :is(a:hover, a:focus-visible) .st-star { transform: rotate(90deg) scale(1.35); }
-.st-shop :is(a:hover, a:focus-visible) .st-ding { opacity: 1; }
-.st-shop :is(a:hover, a:focus-visible) .st-lift { transform: translateY(-46px); }
-.st-shop :is(a:hover, a:focus-visible) .st-press { transform: translateY(-34px); }
-.st-shop :is(a:hover, a:focus-visible) .st-chair { transform: rotate(-14deg); }
-.fp.tr .st-shop a:focus-visible { outline: 5px solid var(--ink); outline-offset: -14px; }
-
-/* Small laptops: a lower street, so the doors stay on the screen. */
-@media (min-width: 900px) and (max-height: 820px) {
-  .st { --shop: clamp(17.6rem, 100svh - 25.2rem, 27rem); }
-  .st-front { height: calc(var(--shop) - 7.4rem); }
-  .st-sign { min-height: 4.6rem; }
-  .st-head h1 { font-size: clamp(3rem, 5.2vw, 4rem); }
-  .st-street { padding-top: 6.8rem; border-bottom-width: 1rem; }
-  .st-shop { --up: 1.5rem; }
-  .st-shop:nth-child(2) { --up: 2.7rem; } .st-shop:nth-child(3) { --up: .9rem; } .st-shop:nth-child(4) { --up: 2.1rem; } .st-shop:nth-child(5) { --up: 3.4rem; }
-  .st-object { width: 8.3rem; }
-}
-
+/* A phone: five rows, all on the first screen. */
 @media (max-width: 899px) {
-  .st { --row: max(6.4rem, (100svh - 12.9rem) / 5); }
-  .st-head { padding-block: .1rem .8rem; }
-  .st-head h1 { font-size: clamp(1.8rem, 9.6vw, 4.4rem); }
-  .st-head p { margin-top: .15rem; }
-  .st-street { grid-template-columns: minmax(0, 1fr); padding-top: 0; border: 0; border-top: 5px solid #202020; align-content: start; }
-  .st-shop { --in: calc(var(--i) * .12s - .05s); }
-  .st-shop a { height: var(--row); display: block; overflow: clip; margin: 0; border: 0; border-bottom: 5px solid var(--ink); }
-  .st-shop:last-child a { margin: 0; }
-  .st-wall, .st-inside, .st-enter { display: none; }
-  .st-object { z-index: auto; left: auto; right: clamp(1.1rem, 6vw, 3rem); bottom: 0; translate: none; width: auto; height: min(88%, 7.6rem); }
-  .st-sign { position: absolute; inset: 0 40% 0 0; background: none; color: inherit; border: 0; min-height: 0; justify-items: start; padding-left: var(--gutter); }
-  .st-sign b { font-size: clamp(2.1rem, 10.4vw, 3.4rem); }
-  .st-front { position: absolute; inset: 0; margin: 0; height: auto; border: 0; border-radius: 0; background: none; pointer-events: none; }
-  .st-shop .k { stroke-width: 8; }
-  .tr-gym .st-object .k { stroke: #fff; }
-  .tr-gym .st-object .k[fill="#fff"] { fill: #141414; }
+  .st { --row: max(5.4rem, (100svh - 11.9rem - var(--note)) / 5); }
+  .st-head { padding-block: .1rem 1.5rem; }
+  .st-head h1 { font-size: clamp(2rem, 10vw, 4.4rem); }
+  .st-head p { margin-top: .4rem; font-size: clamp(1rem, 4.3vw, 1.4rem); line-height: 1.3; }
+  .st-street { align-content: start; }
+  .st-shop a { height: var(--row); border-bottom: 6px solid var(--ink); }
+  .st-front { display: none; }
+  .st-giant { --w: min(44.5vw, (var(--row) - 6px) * 1.33); width: calc(var(--w) * var(--k, 1)); right: calc(var(--w) * var(--r, 0)); }
+  .tr-bar { --r: .01; } .tr-dentist { --k: .99; --r: .15; } .tr-garage { --k: 1.03; --r: -.07; } .tr-gym { --k: 1.03; --r: .03; } .tr-hotel { --r: -.02; }
+  .st-name { position: absolute; left: var(--gutter); bottom: calc((var(--row) - 6px) * .16); }
+  .st-name b { font-size: min(13vw, var(--row) * .39, 5rem); }
+  .tr-hub:lang(it) .st-name b { font-size: min(11.3vw, var(--row) * .39, 5rem); }
+  .st-name small { margin-top: .1rem; font-size: clamp(.95rem, 4.1vw, 1.35rem); line-height: 1.2; }
+  .g-halo { display: inline; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .st-shutter { animation: st-roll .75s cubic-bezier(.5,0,.2,1) calc(var(--in) + .52s) backwards; }
-  .st-object { animation: st-land .9s linear var(--in) backwards; }
-  .st-shop a { animation: st-thud .3s ease-out calc(var(--in) + .44s) backwards; }
-  .st-object .st-steam:not(.st-ding) { animation: st-steam 2.4s ease-in-out 1.6s 3; }
-  .st-shop :is(a:hover, a:focus-visible) .st-bell { animation: st-ring .5s linear 2; }
-  @media (max-width: 899px) { .st-object { animation: st-rise .7s var(--spring) calc(var(--in) + .85s) backwards; } .st-shop a { animation: none; } }
-  .st-shop :is(a:hover, a:focus-visible) .st-steam:not(.st-ding) { animation: st-steam 1.2s ease-in-out infinite; }
+/* A computer: five houses as tall as the screen, each under its own sky. */
+@media (min-width: 900px) {
+  .tr-hub .fp-bar { position: absolute; inset: calc(var(--note)) 0 auto; z-index: 10; }
+  .st { --giant: min(21.8vw, 34.5svh); --wall: clamp(14rem, 41svh, 32rem); }
+  .st-head { position: absolute; inset: calc(3.6rem + var(--note)) 0 auto; }
+  .st-head h1 { font-size: min(6.4vw, 10.4svh); }
+  .st-head p { margin-top: .5rem; font-size: clamp(1.1rem, 2.5svh, 1.5rem); }
+  .st-street { grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1.5rem solid #202020; min-height: calc(100svh - var(--note));
+    background: linear-gradient(90deg, #ffee32 20%, #dcf0e0 0 40%, #e2edf9 0 60%, #f1efee 0 80%, #fdeee2 0); }
+  .st-shop { display: flex; align-items: end; --sky: var(--pale); }
+  .tr-dentist { z-index: 1; } .tr-bar { z-index: 2; }
+  .st-shop a { container-type: inline-size; flex: 1; height: calc(var(--wall) + var(--roof, 0rem)); margin-inline: -4px; border: 8px solid var(--ink); border-bottom: 0; text-align: center; }
+  .tr-dentist, .tr-gym { --roof: -1.4rem; } .tr-garage { --roof: -2.4rem; }
+  .st-giant { bottom: calc(100% + 5px); left: 50%; width: calc(var(--giant) * var(--k, 1)); translate: calc(-50% + var(--x, 0px)) 0; clip-path: inset(-100% -100% -3px); --up: .62; }
+  .tr-dentist { --k: .97; } .tr-garage { --k: .97; --x: -6px; } .tr-gym { --k: 1.01; } .tr-bar { --x: 6px; } .tr-hotel { --x: -6px; }
+  .g-halo { display: none; }
+  .st-name { margin-top: calc((var(--wall) - 12rem) * .1); }
+  .st-name b { font-size: calc(var(--size) * 1cqw); }
+  .st-name small { margin-top: .5rem; font-size: clamp(.95rem, 1.2vw, 1.1rem); }
+  .st-front { position: absolute; left: 18%; right: 18%; bottom: 0; height: 47%; border: 8px solid var(--ink); border-bottom: 0; border-radius: 99rem 99rem 0 0; overflow: hidden; background: var(--pale); }
+  .tr-gym .st-front { border-color: #fff; }
+  .st-inside { position: absolute; inset: auto 0 0; width: 100%; height: 88%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .st-inside .k { stroke: var(--ink); stroke-width: 7; }
+  .st-steam { stroke: var(--ink); stroke-width: 7; fill: none; }
+  .st-beam { opacity: .55; }
+  .st-shutter { position: absolute; inset: -2px; border-bottom: 9px solid var(--ink); background: repeating-linear-gradient(var(--mid) 0 1rem, color-mix(in srgb, var(--mid) 70%, #000) 1rem 1.2rem); transition: translate .45s cubic-bezier(.5,0,.2,1); }
+  .tr-gym .st-shutter { background: repeating-linear-gradient(#3a3a3a 0 1rem, #1c1c1c 1rem 1.2rem); border-color: #fff; }
+  .st-enter { position: absolute; left: 50%; bottom: .9rem; translate: -50% 4rem; padding: .55rem 1.3rem; background: var(--btn); color: var(--on-btn); border: 3px solid #fff; border-radius: 99px; font: 600 1.25rem/1.1 var(--font-fredoka); white-space: nowrap; transition: translate .45s var(--spring) .1s; }
+  .st-shop a:is(:hover, :focus-visible, :active, [data-turn]) .st-shutter { translate: 0 -101%; }
+  .st-shop a:is(:hover, :focus-visible, :active, [data-turn]) .st-enter { translate: -50% 0; }
 }
-@keyframes st-land { 0% { transform: translateY(-70vh) rotate(-9deg); animation-timing-function: cubic-bezier(.5,0,.9,.6); } 52% { transform: translateY(0) scale(1.14, .8); animation-timing-function: ease-out; } 70% { transform: translateY(-1.4rem) scale(.96, 1.06); animation-timing-function: ease-in; } 88% { transform: translateY(0) scale(1.05, .95); } }
-@keyframes st-rise { from { transform: translateY(104%); } }
-@keyframes st-thud { 40% { transform: translateY(.5rem); } }
-@keyframes st-roll { from { translate: 0 0; } }
-@keyframes st-steam { 0%, 100% { transform: none; opacity: 1; } 50% { transform: translateY(-6px); opacity: .45; } }
-@keyframes st-ring { 0%, 100% { transform: none; } 25% { transform: rotate(5deg); } 75% { transform: rotate(-5deg); } }
+
+/* Once, and short: the owners come up one after the other and blink. */
+@media (prefers-reduced-motion: no-preference) {
+  .st-giant .g-who { animation: st-up .42s var(--spring) calc(var(--i) * 75ms) backwards; }
+  .gi-garage.st-giant .g-who { animation-name: st-out; transform-origin: 148px 130px; }
+  .st-giant .g-eyes { animation: g-blink .15s linear calc(.5s + var(--i) * 75ms); }
+}
+@keyframes st-up { from { translate: 0 80px; } }
+@keyframes st-out { from { scale: .3; } }
 @media (prefers-reduced-motion: reduce) { .st * { transition-duration: .01s !important; } }

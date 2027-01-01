@@ -1,55 +1,8 @@
 import type { ReactNode } from "react";
 import type { Said, hub } from "@/lib/fatto-trades";
+import Giant from "./Giants";
 
 type Id = keyof typeof hub.street.signs;
-
-/* What stands on each roof: 200 by 160, standing on y = 160. Class "k" draws the thick outline. */
-const ON_ROOF: Record<Id, ReactNode> = {
-  bar: (
-    <>
-      <path className="st-steam" d="M66 46c-10-9 9-17 0-30M92 46c-10-9 9-17 0-30M118 46c-10-9 9-17 0-30" />
-      <path className="k st-loop" d="M146 76h10a20 20 0 0 1 0 40h-14" />
-      <path className="k" d="M34 62h116v36a42 42 0 0 1-42 42H76a42 42 0 0 1-42-42Z" fill="#fff" />
-      <path d="M38 66h108v12H38Z" fill="var(--ink)" />
-      <path className="k" d="M12 142h160c-5 11-15 16-30 16H42c-15 0-25-5-30-16Z" fill="#fff" />
-    </>
-  ),
-  dentist: (
-    <>
-      <path className="k" d="M100 28C87 19 75 12 62 12 42 12 30 28 30 50c0 22 9 33 13 50 4 20 6 58 20 58 17 0 14-46 37-46s20 46 37 46c14 0 16-38 20-58 4-17 13-28 13-50 0-22-12-38-32-38-13 0-25 7-38 16Z" fill="#fff" />
-      <path className="st-shine" d="M50 52c0-10 5-17 13-19" />
-      <path className="st-star" d="M178 6l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="var(--ink)" />
-    </>
-  ),
-  garage: (
-    <g className="st-wheel">
-      <circle className="k" cx="100" cy="90" r="66" fill="var(--ink)" />
-      <circle cx="100" cy="90" r="47" fill="#fff" />
-      <path d="M100 90V48M100 90l40-13M100 90l25 34M100 90l-25 34M100 90l-40-13" stroke="var(--mid)" strokeWidth="15" />
-      <circle className="k" cx="100" cy="90" r="14" fill="var(--btn)" />
-    </g>
-  ),
-  gym: (
-    <>
-      <path className="k" d="M66 84h68v24H66Z" fill="#fff" />
-      <rect className="k" x="8" y="60" width="24" height="72" rx="9" fill="var(--btn)" />
-      <rect className="k" x="168" y="60" width="24" height="72" rx="9" fill="var(--btn)" />
-      <rect className="k" x="34" y="36" width="32" height="121" rx="11" fill="var(--btn)" />
-      <rect className="k" x="134" y="36" width="32" height="121" rx="11" fill="var(--btn)" />
-    </>
-  ),
-  hotel: (
-    <>
-      <path className="st-steam st-ding" d="M34 62 18 46M166 62l16-16M100 24V6" />
-      <g className="st-bell">
-        <rect className="k" x="91" y="40" width="18" height="22" rx="6" fill="var(--mid)" />
-        <path className="k" d="M38 126a62 66 0 0 1 124 0Z" fill="#fff" />
-        <path className="st-shine" d="M60 108c4-18 13-29 27-34" />
-      </g>
-      <rect className="k" x="20" y="128" width="160" height="28" rx="10" fill="var(--mid)" />
-    </>
-  ),
-};
 
 /* What you see when the shutter is up: 200 by 210. */
 const INSIDE: Record<Id, ReactNode> = {
@@ -115,34 +68,39 @@ const INSIDE: Record<Id, ReactNode> = {
   ),
 };
 
+/** How big each name can be on its wall, in hundredths of the wall's width. */
+const SIZE: Record<string, number> = { Bar: 38, Dentist: 24.5, Dentista: 21.6, Garage: 25.5, Officina: 23.4, Gym: 35, Palestra: 22.4, Hotel: 32.5 };
+
 export interface Door { id: Id; path: string }
 
 /**
- * A street with five shops. The giant objects land on the roofs, the shutters go up, and every
- * shop is one big link to its page. No scripts: the motion is all in the stylesheet.
+ * A street with five shops, each one a big link to its page. On every roof an owner is stuck in the giant
+ * object of their trade, and comes free when you touch the shop. No scripts: all of it is in the stylesheets.
  */
 export default function Street({ doors, copy }: { doors: Door[]; copy: Said<typeof hub.street> }) {
   return (
     <main className="st">
       <div className="st-head">
         <h1 className="fp-title">{copy.h1}</h1>
-        <p>{copy.lede}</p>
+        <p><b>{copy.tap}</b> {copy.lede}</p>
       </div>
-      <ul className="st-street">
-        {doors.map(({ id, path }, i) => (
-          <li key={id} className={`tr-${id} st-shop`} style={{ "--i": i } as React.CSSProperties}>
-            <a href={path}>
-              <svg className="st-object" viewBox="0 0 200 160" aria-hidden="true">{ON_ROOF[id]}</svg>
-              <span className="st-wall" aria-hidden="true"><i /><i /><i /></span>
-              <span className="st-sign"><b>{copy.signs[id][0]}</b> <small>{copy.signs[id][1]}</small></span>
-              <span className="st-front">
-                <svg className="st-inside" viewBox="0 0 200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{INSIDE[id]}</svg>
-                <span className="st-shutter" aria-hidden="true" />
-                <span className="st-enter">{copy.enter}</span>
-              </span>
-            </a>
-          </li>
-        ))}
+      <ul className="st-street" id="opening">
+        {doors.map(({ id, path }, i) => {
+          const [name, more] = copy.signs[id];
+          return (
+            <li key={id} className={`tr-${id} st-shop`} style={{ "--i": i, "--size": SIZE[name] } as React.CSSProperties}>
+              <a href={path} className="g-lift">
+                <span className="st-front" aria-hidden="true">
+                  <svg className="st-inside" viewBox="0 0 200 210" preserveAspectRatio="xMidYMax slice">{INSIDE[id]}</svg>
+                  <span className="st-shutter" />
+                  <span className="st-enter">{copy.enter}</span>
+                </span>
+                <Giant id={id} halo={id === "gym"} className="st-giant" />
+                <span className="st-name"><b>{name}</b> <small>{more}</small></span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

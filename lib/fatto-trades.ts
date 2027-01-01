@@ -880,6 +880,11 @@ export const dayBefore = {
 export const nightSaved = 120 * 0.15;
 export const nightCover = t("Si ripaga con {n} notti dirette al mese", "Pays for itself with {n} direct nights a month");
 
+/* The tops of the four pages: the owner carries what the problem costs in a year (components/fatto/trade/Load.tsx). */
+
+/** Written on the object itself, next to the number. */
+export const aYear = t("L’ANNO", "A YEAR");
+
 /**
  * Hotels: a year of commission, by name. Rates in percent, checked on Dec 31, 2026:
  * Booking.com 15 = its base rate in Italy (AGCM, case A558, par. 11: 18 for preferred partners and in Rome or Florence);
@@ -889,8 +894,7 @@ export const nightCover = t("Si ripaga con {n} notti dirette al mese", "Pays for
  */
 export const yearBill = {
   kind: t("Che struttura hai?", "What do you run?"),
-  head: t("Le commissioni di un anno", "A year of commission"),
-  total: t("Totale in un anno", "Total in a year"),
+  toll: t("in commissioni ai portali", "in commission to booking sites"),
   kinds: [
     {
       name: t("Hotel", "Hotel"),
@@ -922,14 +926,12 @@ export const yearBill = {
 };
 
 /**
- * Gyms: who is still there after 3, 6 and 12 months. 78.2%, 66.2% and 54.4% of 12.4 million memberships in 38 countries
+ * Gyms: 54.4% of 12.4 million memberships in 38 countries are still there after 12 months, so 46 out of 100 are gone
  * (Health & Fitness Association, 2026 Global Retention Report, in Health Club Management, Dec 2026).
  */
 export const whoStays = {
-  left: t("su 100 se ne vanno entro un anno.", "out of 100 leave within a year."),
-  when: t("Guarda in quale mese", "Choose the month"),
-  months: [t("Gennaio", "January"), t("Marzo", "March"), t("Giugno", "June"), t("Dicembre", "December")],
-  toll: t("di quote all’anno se ne vanno con loro", "a year in fees leaves with them"),
+  names: ["Marco", "Elena", "Luca", "Anna"],
+  toll: t("in quote: 46 nuovi iscritti su 100 se ne vanno entro un anno.", "in fees: 46 out of 100 new members leave within a year."),
   knobs: { joined: t("Nuovi iscritti in un anno", "New members in a year"), fee: t("Quota al mese", "Monthly fee") },
   note: t(
     "Dati: Health & Fitness Association, 2026, 12,4 milioni di iscrizioni in 38 Paesi. La tua palestra può andare meglio o peggio: metti i tuoi numeri.",
@@ -938,19 +940,13 @@ export const whoStays = {
 };
 
 /**
- * Dentists: a week in the appointment book, and what its empty chairs cost in a year of 44 working weeks.
+ * Dentists: ten people who booked, one empty chair, and what empty chairs cost in a year of 44 working weeks.
  * One in ten: 10.2% of dental appointments missed in Torino's public clinics, 2022 and 2023 (Healthcare 2025, 13(15), 1869).
  */
 export const emptyChairs = {
-  days: [t("Lun", "Mon"), t("Mar", "Tue"), t("Mer", "Wed"), t("Gio", "Thu"), t("Ven", "Fri")],
-  /** Made up: one for each place in the week. */
-  names: [
-    "Rossi", "Ferrero", "Greco", "Bruno", "Popescu", "Gallo", "Conti", "Hassan", "Costa", "Marino", "Russo", "Chen", "Fontana",
-    "Riva", "Amato", "Villa", "Moretti", "Testa", "Longo", "Serra", "Leone", "Fabbri", "Bianchi", "Ricci", "Romano", "Gatti",
-    "Ionescu", "Barbero", "Rizzo", "Sala", "Caruso", "Orlando", "Vitale", "Negri", "Ponzo", "Mancini", "Giraudo", "Silva", "Bosco",
-    "Palma", "Ferri", "Grasso", "Basso", "Colombo", "Martini", "Donati", "Parisi", "Salvi", "Neri", "Rinaldi",
-  ],
-  toll: t("l’anno in poltrone vuote", "a year in empty chairs"),
+  /** Made up. */
+  names: ["Rossi", "Ferrero", "Greco", "Bruno", "Popescu", "Gallo", "Conti", "Hassan", "Costa", "Marino"],
+  toll: t("in poltrone vuote", "in empty chairs"),
   knobs: { missed: t("Appuntamenti saltati in una settimana", "Missed appointments in a week"), worth: t("Valore di un appuntamento", "What an appointment is worth") },
   note: t(
     "Un esempio, non una promessa, con 44 settimane di lavoro. Negli ambulatori pubblici di Torino salta un appuntamento dal dentista su dieci. Il tuo studio può andare meglio: metti i tuoi numeri.",
@@ -959,15 +955,14 @@ export const emptyChairs = {
 };
 
 /**
- * Garages: what one car spends in a year, and what leaves with the customers who don't come back.
+ * Garages: what leaves with the customers who don't come back, at €800 a year for each car.
  * 2025: €26.8 billion on servicing and repairs, €7.8 billion on tyres, 41.8 million cars (ACI yearbook 2026).
  * Rounded to hundreds: the totals also hold a small share for motorcycles.
  */
 export const carYear = {
-  plate: t("L’ANNO", "A YEAR"),
-  service: t("Tagliandi e riparazioni", "Servicing and repairs"),
-  tyres: t("Gomme", "Tyres"),
-  toll: t("l’anno in clienti che non tornano", "a year in customers who don’t come back"),
+  names: ["Marco", "Elena", "Luca", "Sara"],
+  more: t("e altri {n}", "and {n} more"),
+  toll: t("in clienti che non tornano", "in customers who don’t come back"),
   knobs: { gone: t("Clienti che non tornano", "Customers who don’t come back"), each: t("Spesa di un’auto in un anno", "What a car spends in a year") },
   note: t(
     "Un esempio, non una promessa: muovi i numeri e metti i tuoi. €800 è la spesa media di un’auto in Italia, arrotondata (dati ACI, 2026).",
@@ -1028,10 +1023,11 @@ export const hub = {
     "Bars, dentists, garages, gyms and hotels: choose your trade and see what I do for you.",
   ),
   barPath: t("/it/fatto", "/fatto"),
-  /** A street with five doors. */
+  /** A street with five shops, and in each one an owner up to the neck in work. */
   street: {
     h1: t("Dove lavori?", "Where do you work?"),
-    lede: t("Tocca la tua porta.", "Tap your door."),
+    tap: t("Tocca la tua attività.", "Tap yours."),
+    lede: t("Ti faccio il\u00a0sito, tu lo cambi con un messaggio.", "I make your website, you change it with a message."),
     enter: t("Entra", "Come in"),
     signs: {
       bar: [t("Bar", "Bar"), t("e ristoranti", "and restaurants")],

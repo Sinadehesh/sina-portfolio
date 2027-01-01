@@ -7,6 +7,8 @@ import PhonePreview from "./PhonePreview";
 import "./fatto.css";
 import DemoForm, { WhatsAppLink } from "./DemoForm";
 import { FattoMark, FattoOpening, Hand } from "./Logo";
+import Turn from "./trade/Turn";
+import "./trade/turn.css";
 import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
 import { fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
@@ -145,6 +147,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
         ]}
       />
 
+      <Turn />
       <div className="fp-bar">
         <nav className="fp-wrap ft-nav" aria-label="Fatto!">
           <a href="#top"><FattoMark className="ft-logo" /></a>
@@ -158,7 +161,7 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
         </nav>
       </div>
 
-      <header>
+      <header id="opening" className="ft-opens">
         <div className="fp-counter ft-curtain">
           <FattoOpening className="ft-opening" />
           <button type="button" className="ft-replay ft-js" aria-label={it ? "Rivedi l’animazione" : "Replay animation"}>

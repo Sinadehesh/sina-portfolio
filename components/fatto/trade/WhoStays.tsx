@@ -1,74 +1,76 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { fattoEuro, type FattoLang } from "@/lib/fatto";
 import type { Said, whoStays } from "@/lib/fatto-trades";
-import Digits from "./Digits";
+import { Lifter } from "./Giants";
 import Knobs from "./Knobs";
+import { fit, Scene, weigh } from "./Load";
 
-/** How many of 100 have left at each stop: after 0, 3, 6 and 12 months (HFA Global Retention Report 2026). */
-const LEFT = [0, 22, 34, 46];
-const MONTHS = [0, 3, 6, 12];
-const ALL = LEFT[3];
+/** 46 out of 100 new members are gone after 12 months (HFA Global Retention Report 2026). */
+const GONE = 46;
 
-/** The order in which people leave, spread over the room. 37 and 100 share no factor, so every place comes up once. */
-const RANK = Array.from({ length: 100 }, (_, i) => (i * 37 + 11) % 100);
-/** The month in which the person with this rank walks out, along the measured curve. */
-const monthOf = (rank: number) => {
-  const i = LEFT.findIndex((n) => rank < n);
-  return MONTHS[i - 1] + ((rank - LEFT[i - 1]) / (LEFT[i] - LEFT[i - 1])) * (MONTHS[i] - MONTHS[i - 1]);
-};
-
-/**
- * Gyms: a hundred people join in January. The year goes by and almost half of them walk out.
- * It plays once by itself; after that the visitor can go back to any month.
- */
-export default function WhoStays({ copy, lang }: { copy: Said<typeof whoStays>; lang: FattoLang }) {
-  const [stop, setStop] = useState(3);
-  const [played, setPlayed] = useState(false);
-  const [v, setV] = useState({ joined: 100, fee: 45 });
-  const left = LEFT[stop];
-  const lost = Math.round((v.joined * ALL * v.fee * 12) / 10000) * 100;
+/** An iron weight with the name of somebody who left, and the year of fees that went with them. */
+function Iron({ x, y, turn, name, fee }: { x: number; y: number; turn: number; name: string; fee: string }) {
   return (
-    <div className={`tr-lead tr-stays ${played ? "is-played" : ""}`}>
-      <p className="tr-left" aria-live="polite">
-        <b className="fp-title" style={{ "--gone": left } as CSSProperties}><span className="sr-only">{left}</span></b>
-        <span>{copy.left}</span>
-      </p>
-      <ul className="tr-crowd" aria-hidden="true">
-        {RANK.map((rank, i) => (
-          <li key={i} className={rank < ALL ? (rank < left ? "is-out" : "is-in") : ""}
-            style={rank < ALL ? { "--k": rank, "--m": Number(monthOf(rank).toFixed(2)) } as CSSProperties : undefined}>
-            <svg viewBox="0 0 20 46"><use href="#tr-person" /></svg>
-            {rank < ALL && <svg viewBox="0 0 20 46" className="tr-walker"><use href="#tr-person" /></svg>}
-          </li>
-        ))}
-      </ul>
-      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
-        <symbol id="tr-person" viewBox="0 0 20 46">
-          <circle cx="10" cy="6" r="5.4" />
-          <path d="M10 13.4c4.6 0 7.6 2.6 7.6 7v7.4a2 2 0 0 1-4 0V44a2.2 2.2 0 0 1-2.2 2h-2.8a2.2 2.2 0 0 1-2.2-2V27.800a2 2 0 0 1-4 0v-7.400c0-4.400 3-7 7.600-7Z" />
-        </symbol>
-      </svg>
-      <fieldset className="tr-year-line" style={{ "--part": MONTHS[stop] / 12 } as CSSProperties}>
-        <legend className="sr-only">{copy.when}</legend>
-        <i />
-        {copy.months.map((m, i) => (
-          <label key={m} style={{ "--at": MONTHS[i] / 12 } as CSSProperties}>
-            <input type="radio" name="stays-month" checked={i === stop} onChange={() => { setPlayed(true); setStop(i); }} />
-            <span>{m}</span>
-          </label>
-        ))}
-      </fieldset>
-      <p className="tr-toll"><b className="fp-title"><Digits value={lost} lang={lang} euro /></b> <span>{copy.toll}</span></p>
-      <Knobs
-        knobs={[
-          { id: "joined", label: copy.knobs.joined, value: v.joined, shown: String(v.joined), min: 50, max: 1000, step: 50 },
-          { id: "fee", label: copy.knobs.fee, value: v.fee, shown: fattoEuro(v.fee, lang), min: 20, max: 150, step: 5 },
-        ]}
-        onChange={(id, value) => setV({ ...v, [id]: value })}
-      />
-      <p className="tr-source">{copy.note}</p>
+    <g transform={`translate(${x} ${y.toFixed(1)}) rotate(${turn})`}>
+      <rect x="-13" y="-14" width="26" height="34" rx="11" stroke="var(--ink)" strokeWidth="9" />
+      <path d="M-33 16H33L46 84H-46Z" fill="var(--ink)" stroke="var(--ink)" strokeWidth="9" />
+      <text x="0" y="49" textAnchor="middle" fontSize={name.length > 5 ? 22 : 25} style={{ fill: "#fff" }}>{name}</text>
+      <text x="0" y="75" textAnchor="middle" fontSize={fit(fee, 74, 22)} style={{ fill: "var(--pale)" }}>{fee}</text>
+    </g>
+  );
+}
+
+/** Gyms: a lifter under a bar that bends with the members who leave. The year's fees lie on top. */
+export default function WhoStays({ copy, plate, lang }: { copy: Said<typeof whoStays>; plate: string; lang: FattoLang }) {
+  const [v, setV] = useState({ joined: 100, fee: 45 });
+  const total = Math.round((v.joined * GONE * v.fee * 12) / 10000) * 100;
+  const sum = fattoEuro(total, lang);
+  const load = weigh(total, 4000, 300000);
+  /* The bar hangs from the head at y = 127; the ends drop as the weight grows. */
+  const drop = 34 + load * 36;
+  const at = (x: number, rise = 0) => 127 - rise + drop * ((x - 195) / 211) ** 2;
+  const curve = (from: number, to: number, rise = 0) => {
+    const middle = at(from, rise) + (drop * 2 * (from - 195) * (to - from)) / (2 * 211 * 211);
+    return `M${from} ${at(from, rise).toFixed(1)}Q${(from + to) / 2} ${middle.toFixed(1)} ${to} ${at(to, rise).toFixed(1)}`;
+  };
+  const fee = `−${fattoEuro(v.fee * 12, lang)}`;
+  return (
+    <div className="tr-lead">
+      <div className="tr-sky">
+        <Scene tall={392} load={load} front={
+          <>
+            <path d="M-900 384H1300V900H-900Z" fill="var(--ink)" />
+            <g className="tr-drop-in">
+              <path d={curve(-260, 650)} stroke="var(--ink)" strokeWidth="30" />
+              <path d={curve(-260, 650)} stroke="#fff" strokeWidth="10" />
+              {copy.names.map((name, i) => {
+                const x = i % 2 ? 342 : 48;
+                return <Iron key={name} x={x} y={at(x) + 10 + (i < 2 ? 0 : 103)} turn={[5, -5, -4, 4][i]} name={name} fee={fee} />;
+              })}
+              <path id="bar-line" d={curve(-10, 400, 25)} />
+              <text fontSize={fit(sum, 352, 104)} style={{ fill: "var(--btn)" }}><textPath href="#bar-line" startOffset="50%" textAnchor="middle">{sum}</textPath></text>
+            </g>
+          </>
+        }>
+          <svg className="gi gi-gym tr-giant" viewBox="0 0 260 230">
+            <Lifter><text x="130" y="187" textAnchor="middle" fontSize="27" style={{ fill: "#fff" }}>{plate}</text></Lifter>
+          </svg>
+        </Scene>
+      </div>
+      <div className="tr-ground">
+        <p className="tr-for" aria-hidden="true">{copy.toll}</p>
+        <p className="sr-only" aria-live="polite">{`${sum} ${plate.toLowerCase()} ${copy.toll}`}</p>
+        <Knobs
+          knobs={[
+            { id: "joined", label: copy.knobs.joined, value: v.joined, shown: String(v.joined), min: 50, max: 1000, step: 50 },
+            { id: "fee", label: copy.knobs.fee, value: v.fee, shown: fattoEuro(v.fee, lang), min: 20, max: 150, step: 5 },
+          ]}
+          onChange={(id, value) => setV({ ...v, [id]: value })}
+        />
+        <p className="tr-source">{copy.note}</p>
+      </div>
     </div>
   );
 }

@@ -13,14 +13,18 @@ import ServiceRoad from "./ServiceRoad";
 import SevenDays from "./SevenDays";
 import Sign from "./Sign";
 import TryIt from "./TryIt";
+import Turn from "./Turn";
 import VisitBoard from "./VisitBoard";
 import WhoStays from "./WhoStays";
 import YearBill from "./YearBill";
 import "../fatto.css";
 import "./trade.css";
+import "./giants.css";
+import "./load.css";
+import "./turn.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
-import { carYear, dayBefore, emptyChairs, hubPath, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitBoard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
+import { aYear, carYear, dayBefore, emptyChairs, hubPath, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitBoard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 export const tradeViewport = (id: TradeId): Viewport => ({ themeColor: trades[id].theme, colorScheme: "light" });
@@ -47,10 +51,11 @@ export function tradeMetadata(id: TradeId, lang: FattoLang): Metadata {
 
 /** Every page opens with what the problem costs in a year, in euros, readable in one glance. */
 function Lead({ id, lang }: { id: TradeId; lang: FattoLang }) {
-  if (id === "hotel") return <YearBill copy={say(yearBill, lang)} lang={lang} />;
-  if (id === "gym") return <WhoStays copy={say(whoStays, lang)} lang={lang} />;
-  if (id === "dentist") return <EmptyChairs copy={say(emptyChairs, lang)} lang={lang} />;
-  return <CarYear copy={say(carYear, lang)} lang={lang} />;
+  const shared = { lang, plate: say(aYear, lang) };
+  if (id === "hotel") return <YearBill copy={say(yearBill, lang)} {...shared} />;
+  if (id === "gym") return <WhoStays copy={say(whoStays, lang)} {...shared} />;
+  if (id === "dentist") return <EmptyChairs copy={say(emptyChairs, lang)} {...shared} />;
+  return <CarYear copy={say(carYear, lang)} {...shared} />;
 }
 
 /** How it works, in the one graphic that only this trade has. */
@@ -94,6 +99,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
           ]),
         ]}
       />
+      <Turn />
       {tradeDraft && <p className="tr-note">{ui.draft}</p>}
       <div className="fp-bar">
         <nav className="fp-wrap ft-nav" aria-label="Fatto!">
@@ -105,7 +111,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
         </nav>
       </div>
 
-      <header className="tr-hero">
+      <header className="tr-hero" id="opening">
         <div className="tr-pitch">
           <div className="tr-ask-line">
             <p className="tr-kicker">{copy.kicker}</p>
