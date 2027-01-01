@@ -31,6 +31,8 @@ const ICONS = {
   search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></>,
   unknown: <path d="M8.7 9a3.3 3.3 0 1 1 5.1 2.8c-1.2.8-1.8 1.4-1.8 2.9M12 18.4v.1" />,
   send: <path d="M4 12h15M13 6l6 6-6 6" />,
+  /* A code to point the phone at. */
+  scan: <path d="M3.5 8V5.5a2 2 0 0 1 2-2H8M16 3.5h2.5a2 2 0 0 1 2 2V8M20.500 16v2.500a2 2 0 0 1-2 2H16M8 20.500H5.500a2 2 0 0 1-2-2V16M8.500 8.500h2v2h-2ZM15.500 8.500v2M8.500 15.500h2M15 14v1.500h-1.500" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof ICONS;

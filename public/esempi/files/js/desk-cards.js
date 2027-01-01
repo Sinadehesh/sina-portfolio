@@ -8,9 +8,9 @@
 // card-desk-text.js. In the example (card-try.js) nobody has another phone, so
 // the buttons that need one are left out.
 
-import { plusDays } from "./when.js";
+import { plusDays, plusMonths } from "./when.js";
 import { dayName, fill } from "./message.js";
-import { JOBS, AGAIN, plusMonths } from "./card.js";
+import { JOBS, AGAIN } from "./card.js";
 import { cardWords } from "./card-text.js";
 import { cardDesk } from "./card-desk-text.js";
 import { $, $$, esc, cfg, trade, t, ICON, today, put, head, button, small, field, input, chips, value, none, some, say, qrPicture, copyLink, twice } from "./desk-kit.js";

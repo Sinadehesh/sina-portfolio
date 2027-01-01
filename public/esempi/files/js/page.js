@@ -406,6 +406,9 @@ if (board) {
   setInterval(() => !panel.contains(document.activeElement) && draw(), 60000);
 }
 
+// The next visit, saved in the visitor's own calendar: only on that page.
+if (cfg.recall) import("./recall-page.js").then((m) => m.start($("[data-recall]"), cfg.recall, example));
+
 // The next lessons on the page of a class or a trainer.
 for (const list of $$(".times")) {
   const rows = nextHtml({ ...cfg, w: cfg.board }, list.dataset, romeNow());

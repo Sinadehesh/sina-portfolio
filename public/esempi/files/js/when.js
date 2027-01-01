@@ -21,6 +21,12 @@ export function plusDays(date, n) {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
 }
 
+/** "2027-01" and 12 -> "2028-01" */
+export function plusMonths(month, n) {
+  const [y, m] = month.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
+}
+
 /** 0 = Monday ... 6 = Sunday. */
 export const weekday = (date) => (new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7;
 

@@ -4,11 +4,12 @@ import { useState, type CSSProperties } from "react";
 import type { Said, serviceRoad } from "@/lib/fatto-trades";
 import { useTween } from "./hooks";
 import { Icon } from "./icons";
+import Nudge from "./Nudge";
 
 const END = 24;
 const MILES = [0, 6, 12, 18, END];
 
-/** Garages: two years on the road. One tap, or a drag, and the car reaches the inspection; then the message goes out by itself. */
+/** Garages: two years on the road. One tap, or a drag, and the car reaches the inspection; then the customer's own calendar says so. */
 export default function ServiceRoad({ copy }: { copy: Said<typeof serviceRoad> }) {
   const [goal, setGoal] = useState({ month: 6, ms: 1 });
   const [booked, setBooked] = useState(false);
@@ -38,11 +39,13 @@ export default function ServiceRoad({ copy }: { copy: Said<typeof serviceRoad> }
       <div className="tr-handy">
         <p className="tr-label">{copy.phone}</p>
         <div className="tr-chat" aria-live="polite">
-          {due ? <p>{copy.message}</p> : <p className="tr-soft">{copy.wait}</p>}
-          {booked && <p className="is-mine">{copy.yes}</p>}
+          {due
+            ? <Nudge bell={copy.bell} title={copy.title} from={copy.from} />
+            : <><p className="tr-slot"><Icon name="calendar" /><span><b>{copy.saved}</b> {copy.place}</span></p><p className="tr-soft">{copy.wait}</p></>}
+          {booked && <p className="is-mine">{copy.message}</p>}
         </div>
         <div className="tr-reply">
-          {due && !booked && <button type="button" className="fp-btn" onClick={() => setBooked(true)}>{copy.yes}</button>}
+          {due && !booked && <button type="button" className="fp-btn" onClick={() => setBooked(true)}>{copy.write}</button>}
           {booked && <p className="tr-slot"><Icon name="calendar" /><span><b>{copy.booked}</b> {copy.who}</span></p>}
         </div>
       </div>

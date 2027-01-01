@@ -4,18 +4,18 @@ import DemoForm, { WhatsAppLink } from "../DemoForm";
 import { fredoka } from "../font";
 import { Mark } from "./Arm";
 import CarYear from "./CarYear";
-import DayBefore from "./DayBefore";
 import EmptyChairs from "./EmptyChairs";
 import Lifted from "./Lifted";
 import MapChoice from "./MapChoice";
 import MessageTool from "./MessageTool";
+import NextCheck from "./NextCheck";
 import Packages from "./Packages";
 import ServiceRoad from "./ServiceRoad";
 import SevenDays from "./SevenDays";
 import Sign from "./Sign";
 import TryIt from "./TryIt";
 import Turn from "./Turn";
-import VisitBoard from "./VisitBoard";
+import VisitCard from "./VisitCard";
 import WhoStays from "./WhoStays";
 import YearBill from "./YearBill";
 import "../fatto.css";
@@ -26,7 +26,7 @@ import "./front.css";
 import "./turn.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
-import { aYear, carYear, dayBefore, emptyChairs, hubPath, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitBoard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
+import { aYear, carYear, emptyChairs, hubPath, nextCheck, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitCard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 export const tradeViewport = (id: TradeId): Viewport => ({ themeColor: trades[id].theme, colorScheme: "light" });
@@ -62,9 +62,9 @@ function Lead({ id, lang }: { id: TradeId; lang: FattoLang }) {
 
 /** How it works, in the one graphic that only this trade has. */
 function Scene({ id, lang }: { id: TradeId; lang: FattoLang }) {
-  if (id === "dentist") return <DayBefore copy={say(dayBefore, lang)} />;
+  if (id === "dentist") return <NextCheck copy={say(nextCheck, lang)} lang={lang} />;
   if (id === "garage") return <ServiceRoad copy={say(serviceRoad, lang)} />;
-  if (id === "gym") return <VisitBoard copy={say(visitBoard, lang)} />;
+  if (id === "gym") return <VisitCard copy={say(visitCard, lang)} />;
   return null;
 }
 
@@ -78,7 +78,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
   const otherLabel = it ? "English" : "Italiano";
   // Hotels: how many nights must move to the hotel's own website to pay for each package in the first year.
   const nights = id === "hotel"
-    ? tradePrices.hotel.map((p) => say(nightCover, lang).replace("{n}", String(Math.ceil((p.monthly + p.setup / 12) / nightSaved))))
+    ? tradePrices.map((p) => say(nightCover, lang).replace("{n}", String(Math.ceil((p.monthly + p.setup / 12) / nightSaved))))
     : undefined;
   return (
     <div id="top" lang={lang} className={`fatto fp tr tr-${id} ${fredoka.variable}`}>
@@ -182,8 +182,9 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
             <h2 id="price-heading" className="fp-title fp-h2">{ui.packs.title}</h2>
             <p>{ui.packs.lede}</p>
           </div>
-          <Packages copy={copy.packs} prices={tradePrices[id]} extra={nights} ui={ui.packs} lang={lang} />
-          <p className="tr-small">{copy.packsNote} {ui.packs.extras}</p>
+          <Packages copy={copy.packs} prices={tradePrices} extra={nights} ui={ui.packs} lang={lang} />
+          <p className="tr-small">{copy.packsNote}</p>
+          <p className="tr-small">{ui.packs.care} {ui.packs.extras}</p>
         </div>
       </section>
 

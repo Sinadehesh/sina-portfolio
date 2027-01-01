@@ -3,11 +3,14 @@
  * Every page has the same sections (components/fatto/trade/TradePage.tsx); the words, colours, prices and
  * one graphic of its own come from here. Each text is written once in both languages with `t(italian, english)`.
  *
- * DRAFT: Sina approved the colours and the prices (Dec 31, 2026). Publishing still needs a yes.
+ * DRAFT: Sina approved the colours (Dec 31, 2026) and wants changes before anything goes public (Jan 1, 2027).
  * While `tradeDraft` is true the pages carry a notice, stay out of search engines and are linked from nowhere.
- * Everything in the packages exists (Jan 1, 2027): the parts with `to` can be tried on the example websites and are
- * switched on for each customer (venue-kit, docs/reminders.md, monthly-count.md, phone-cards.md).
- * Anything identical to the bar offer has to cost the same there and here.
+ *
+ * THE OFFER (Sina, Jan 1, 2027: "stick to the bar and restaurants first … provide similar things for the other ones
+ * … unless there is a clear thing that we can do"). Everybody gets the same three steps as a bar, under the same
+ * names; only the words change. Nothing the owner has to keep up to date by hand, no cameras, no messages to send.
+ * Something of its own only where the need is clear: the date of the next inspection or check-up, which customers
+ * save in the calendar of their own phone. Parts with `to` can be tried on the example websites (venue-kit).
  * Sina, Dec 31: a page opens with what the problem costs in a year, readable in one glance, never as a percentage.
  *
  * Rules for the words: "tu", never "Lei"; no first-place, "guaranteed" or "most popular"; no rewards for reviews;
@@ -15,7 +18,7 @@
  */
 
 import type { IconName } from "@/components/fatto/trade/icons";
-import { fatto, fattoIt, type FattoLang } from "./fatto";
+import { fatto, fattoIt, fattoPackages, type FattoLang } from "./fatto";
 
 export const tradeDraft = true;
 
@@ -47,6 +50,10 @@ export interface Place {
 /** What the owner writes, and what the robot reads back before it changes anything. Both work (venue-kit, docs/trade-sites.md). */
 interface Ask { say: Text; confirm: Text }
 
+interface Item { icon: IconName; name: Text; detail: Text; to?: Text }
+/** to: where the visitor can try it, on the example website. */
+interface Pack { name: Text; when: Text; items: Item[] }
+
 export interface Trade {
   id: TradeId;
   icon: IconName;
@@ -71,21 +78,21 @@ export interface Trade {
   /** One message that changes the website: the sign goes from `before` to `after`, and the second message brings it back. */
   chat: { label: Text; before: Text; after: Text; asks: [Ask, Ask] };
   week: { name: Text; hours: Text; services: Text[]; button: Text };
-  /** to: where the visitor can try it, on the example website. */
-  packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; to?: Text }[] }[];
+  packs: Pack[];
   packsNote: Text;
   first: Text;
   form: { subject: Text; intro: Text; placeholder: Text };
   faqs: { question: Text; answer: Text }[];
 }
 
-/** Prices in euros. Sina said yes to them for these four trades on Dec 31, 2026; bars keep their own. */
-export const tradePrices: Record<TradeId, readonly { setup: number; monthly: number }[]> = {
-  dentist: [{ setup: 590, monthly: 149 }, { setup: 1490, monthly: 490 }, { setup: 2900, monthly: 990 }],
-  garage: [{ setup: 590, monthly: 149 }, { setup: 1490, monthly: 490 }, { setup: 2900, monthly: 990 }],
-  gym: [{ setup: 590, monthly: 149 }, { setup: 1490, monthly: 490 }, { setup: 2900, monthly: 990 }],
-  hotel: [{ setup: 590, monthly: 149 }, { setup: 1490, monthly: 490 }, { setup: 2900, monthly: 990 }],
-};
+/** A bigger website than a bar's (a page for every room, class, job or treatment) costs this much more, once. */
+const BIGGER_SITE = 290;
+/**
+ * Prices in euros: a bar's, plus the bigger website. The months cost the same as for a bar.
+ * Proposed to Sina on Jan 1, 2027. The list of Dec 31 (€590, €1,490, €2,900 and €149, €490, €990 a month) was for work
+ * that is no longer in the packages.
+ */
+export const tradePrices = fattoPackages.map((p) => ({ setup: p.setup + BIGGER_SITE, monthly: p.monthly }));
 
 export const tradeUi = {
   draft: t(
@@ -106,8 +113,8 @@ export const tradeUi = {
   chat: {
     title: [t("Scrivi.", "Text it."), t("Rispondi SÌ.", "Reply YES."), t("Cambiato.", "Changed.")],
     lede: t(
-      "Orari, ferie, posti liberi: scrivi un messaggio e il sito cambia. Tocca SÌ.",
-      "Hours, holidays, free places: send a message and your website changes. Tap YES.",
+      "Orari, ferie, prezzi: scrivi un messaggio e il sito cambia. Tocca SÌ.",
+      "Hours, holidays, prices: send a message and your website changes. Tap YES.",
     ),
     yes: t("SÌ", "YES"),
     /** After the "Fatto!" that answers the YES. */
@@ -141,10 +148,9 @@ export const tradeUi = {
     open: t("Guarda cosa c’è", "See what’s inside"),
     trial: t("Provalo", "Try it"),
     choose: t("Prova la demo gratis", "Start with a free demo"),
-    extras: t(
-      "Inserzioni e costi dei messaggi WhatsApp si pagano a parte. Te li dico prima di iniziare.",
-      "Ads and WhatsApp message fees are paid separately. I tell you the cost before we start.",
-    ),
+    /** What the months pay for, and what is not in the price: the same words as for a bar. */
+    care: t(fattoIt.pricing.care, fatto.pricing.care),
+    extras: t(fattoIt.pricing.extras, fatto.pricing.extras),
   },
   proof: {
     body: t(
@@ -171,27 +177,48 @@ export const tradeUi = {
   hub: t("Tutte le attività", "All trades"),
 };
 
-const GOOGLE = {
-  icon: "pin" as const,
+/** Words that are the same for a bar, from the bar's own page. */
+const bar = (step: 0 | 1 | 2, what: "name" | "chooseIf") => t(fattoIt.pricing.packages[step][what], fatto.pricing.packages[step][what]);
+const GOOGLE: Item = {
+  icon: "pin",
   name: t("Google Maps", "Google Maps"),
   detail: t("La tua scheda corretta, completa e seguita", "Your listing corrected, complete and looked after"),
 };
+const REVIEWS: Item = {
+  icon: "card",
+  name: t("3 card per le recensioni", "3 review cards"),
+  detail: t("Un tocco con il telefono, lo stesso invito per tutti", "One tap with the phone, the same invitation for everyone"),
+};
+const MESSAGE = (detail: Text): Item => ({ icon: "chat", name: t("Aggiornamenti via WhatsApp", "WhatsApp updates"), detail });
 /**
- * The example websites' pages where one part can be tried, a customer's phone beside what the staff see (venue-kit,
- * tools/demo.mjs): clienti the messages, conto the monthly count, tessera and libretto the cards. They send nothing.
+ * The example websites' pages where one part can be tried (venue-kit, tools/demo.mjs): conto the monthly count,
+ * tessera the card of a gym or a hotel, promemoria the date that customers save in their calendar. They send nothing.
  */
-const TRY = (site: string, part: "clienti" | "conto" | "tessera" | "libretto") => t(`/esempi/${site}/${part}/`, `/esempi/${site}/en/${part}/`);
-const COUNT = (site: string) => ({
-  icon: "chart" as const,
+const TRY = (site: string, part: "conto" | "tessera" | "promemoria") => t(`/esempi/${site}/${part}/`, `/esempi/${site}/en/${part}/`);
+const COUNT = (site: string): Item => ({
+  icon: "chart",
   name: t("Il conto ogni mese", "The monthly count"),
   detail: t("Quante richieste sono arrivate dal sito", "How many requests came from the website"),
   to: TRY(site, "conto"),
 });
-const BRANCHES = {
-  icon: "building" as const,
-  name: t("Fino a 3 sedi", "Up to 3 locations"),
-  detail: t("Un sito e una scheda Google per ognuna", "A website and a Google listing for each one"),
-};
+const DAILY: Item[] = [
+  { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Su Instagram, TikTok e Facebook", "On Instagram, TikTok and Facebook") },
+  { icon: "check", name: t("Tutto automatico", "All automatic"), detail: t("I post vengono creati e pubblicati per te", "The posts are made and published for you") },
+];
+/** The bar's three steps: they find you, they come back, they see you every day. */
+const steps = (found: Item[], backWhen: Text, back: Item[], daily = DAILY): Pack[] => [
+  { name: bar(0, "name"), when: bar(0, "chooseIf"), items: found },
+  { name: bar(1, "name"), when: backWhen, items: back },
+  { name: bar(2, "name"), when: bar(2, "chooseIf"), items: daily },
+];
+const NO_UPKEEP = (answer: Text) => ({ question: t("Devo tenere aggiornato qualcosa?", "Do I have to keep anything up to date?"), answer });
+const WHY_MORE = (reason: Text) => ({
+  question: t("Perché costa più che per un bar?", "Why does it cost more than for a bar?"),
+  answer: t(
+    `Sono €${BIGGER_SITE} in più, una volta sola, perché il sito è più grande: ${reason.it}. Al mese paghi quanto un bar.`,
+    `It’s €${BIGGER_SITE} more, once, because the website is bigger: ${reason.en}. Each month you pay the same as a bar.`,
+  ),
+});
 const TODAY = t("Oggi", "Today");
 const NOBODY = t("non si sa", "unknown");
 const CALL = { act: t("Chiama", "Call"), wait: t("Squilla…", "Ringing…") };
@@ -209,10 +236,10 @@ const dentist: Trade = {
     "An informative website, a well-kept Google listing and opening hours you change with a message. For dental practices in Italy. Free demo.",
   ),
   hero: {
-    title: [t("Dieci prenotano.", "Ten book."), t("Nove vengono.", "Nine turn up.")],
+    title: [t("Dieci controlli.", "Ten check-ups."), t("Quattro saltati.", "Four skipped.")],
     lede: t(
-      "La poltrona resta vuota, le spese corrono. Io faccio due cose: ricordo l’appuntamento ai tuoi pazienti, e ti faccio trovare da chi cerca un dentista.",
-      "The chair sits empty, the bills keep coming. I do two things: remind your patients of their appointment, and help new ones find you.",
+      "Chi non torna si fa vivo solo quando ha male. Io faccio due cose: ti faccio trovare da chi cerca un dentista, e metto il prossimo controllo nel telefono dei tuoi pazienti.",
+      "People who don’t come back only call when it hurts. I do two things: help people who need a dentist find you, and put the next check-up on your patients’ phones.",
     ),
   },
   map: {
@@ -256,8 +283,11 @@ const dentist: Trade = {
     verdict: t("Hai scelto come sceglie un paziente.", "You just chose the way a patient does."),
   },
   scene: {
-    title: t("Chi viene domani?\nLo sai già oggi.", "Who’s coming tomorrow?\nYou know today."),
-    lede: t("Rispondi al messaggio di Giulia e guarda la poltrona.", "Answer Giulia’s message and watch the chair."),
+    title: t("Passano sei mesi.\nGiulia torna.", "Six months go by.\nGiulia comes back."),
+    lede: t(
+      "Prima di uscire inquadra il cartello in reception e sceglie quando tornare. Poi ci pensa il telefono. Prova: quando torna Giulia?",
+      "Before leaving, patients scan the sign at the desk and choose when to come back. Their phone does the rest. Try it: when will Giulia be back?",
+    ),
   },
   play: {
     title: t("Fai il paziente\nper un minuto.", "Be the patient\nfor a minute."),
@@ -266,7 +296,7 @@ const dentist: Trade = {
     picks: [
       { icon: "calendar", name: t("Chiedi un appuntamento", "Ask for an appointment"), to: t("/esempi/dentista/", "/esempi/dentista/en/") },
       { icon: "tooth", name: t("Leggi come si fa un impianto", "Read how an implant is done"), to: t("/esempi/dentista/cure/impianto/", "/esempi/dentista/en/treatments/implant/") },
-      { icon: "globe", name: t("Leggilo in arabo", "Read it in Arabic"), to: t("/esempi/dentista/ar/", "/esempi/dentista/ar/") },
+      { icon: "bell", name: t("Salva il prossimo controllo", "Save your next check-up"), to: TRY("dentista", "promemoria") },
     ],
   },
   chat: {
@@ -284,38 +314,26 @@ const dentist: Trade = {
     services: [t("Igiene", "Hygiene"), t("Urgenze", "Emergencies"), t("Bambini", "Children")],
     button: t("Chiama lo studio", "Call the practice"),
   },
-  packs: [
-    {
-      name: t("Ti trovano", "They find you"),
-      when: t("Per farti trovare con le informazioni giuste.", "To be found with the right information."),
-      items: [
-        { icon: "globe", name: t("Sito informativo", "Informative website"), detail: t("Orari, persone, cure e come arrivare, in italiano e inglese", "Hours, people, treatments and directions, in Italian and English") },
-        { icon: "page", name: t("Una pagina per ogni cura", "A page for each treatment"), detail: t("In parole semplici, approvata da te", "In plain words, approved by you") },
-        GOOGLE,
-        { icon: "chat", name: t("Orari con un messaggio", "Hours by message"), detail: t("Chiusure e ferie, cambiate da te in un minuto", "Closures and holidays, changed by you in a minute") },
-        { icon: "card", name: t("3 card per le recensioni", "3 review cards"), detail: t("Lo stesso invito per tutti, senza premi", "The same invitation for everyone, with no rewards") },
-      ],
-    },
-    {
-      name: t("Ti scrivono", "They write to you"),
-      when: t("Per ricevere richieste anche a studio chiuso.", "To get requests even when you’re closed."),
-      items: [
-        { icon: "calendar", name: t("Richieste di appuntamento", "Appointment requests"), detail: t("Nome, giorno e ora. Nessun dato sulla salute", "Name, day and time. No health details") },
-        { icon: "bell", name: t("Promemoria il giorno prima", "A reminder the day before"), detail: t("Il paziente conferma o sposta con un tocco", "Patients confirm or move it with one tap"), to: TRY("dentista", "clienti") },
-        { icon: "globe", name: t("Due lingue in più", "Two more languages"), detail: t("Quelle che parlano i tuoi pazienti", "The ones your patients speak") },
-        COUNT("dentista"),
-      ],
-    },
-    {
-      name: t("Ti conoscono", "They know you"),
-      when: t("Per chi ha più sedi o vuole farsi conoscere nel quartiere.", "For several locations, or to become known in your area."),
-      items: [
-        { icon: "post", name: t("Tre post a settimana", "Three posts a week"), detail: t("Spiegano le cure, senza offerte. Li approvi tu", "They explain treatments, with no offers. You approve them") },
-        { icon: "people", name: t("I volti dello studio", "The faces of the practice"), detail: t("Una pagina e un breve video per ogni persona", "A page and a short video for each person") },
-        BRANCHES,
-      ],
-    },
-  ],
+  packs: steps(
+    [
+      GOOGLE,
+      { icon: "globe", name: t("Sito web", "Website"), detail: t("In italiano e in inglese, con orari, persone e come arrivare", "In Italian and English, with hours, people and directions") },
+      { icon: "page", name: t("Una pagina per ogni cura", "A page for every treatment"), detail: t("In parole semplici, approvata da te", "In plain words, approved by you") },
+      { icon: "calendar", name: t("Richieste di appuntamento", "Appointment requests"), detail: t("Nome, giorno e ora, su WhatsApp. Nessun dato sulla salute", "Name, day and time, on WhatsApp. No health details") },
+      MESSAGE(t("Scrivi “ferie dal 9 al 20 agosto” e il sito cambia", "Write “closed 9 to 20 August” and your website changes")),
+      REVIEWS,
+    ],
+    t("Per non lasciare al caso il prossimo controllo.", "So the next check-up isn’t left to chance."),
+    [
+      { icon: "bell", name: t("Il prossimo controllo nel loro telefono", "The next check-up on their phone"), detail: t("Tra sei mesi o un anno, nel calendario del paziente, con il tuo nome", "In six months or a year, in the patient’s calendar, with your name"), to: TRY("dentista", "promemoria") },
+      { icon: "scan", name: t("Tu non scrivi niente", "Nothing for you to write"), detail: t("Il paziente inquadra il cartello in reception. Allo studio non arriva nessun dato", "Patients scan the sign at the desk. No data reaches the practice") },
+      COUNT("dentista"),
+    ],
+    [
+      { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Consigli e persone dello studio, mai offerte. Su Instagram, TikTok e Facebook", "Tips and the people of the practice, never offers. On Instagram, TikTok and Facebook") },
+      { icon: "check", name: t("Li vedi prima tu", "You see them first"), detail: t("Tutti quelli del mese insieme. Dici sì e li pubblico io", "The whole month’s posts together. You say yes and I publish them") },
+    ],
+  ),
   packsNote: t(
     "Solo informazioni, come chiede la legge per gli studi sanitari: niente sconti, premi o promesse.",
     "Information only, as Italian law requires for health practices: no discounts, rewards or promises.",
@@ -336,8 +354,15 @@ const dentist: Trade = {
     },
     {
       question: t("Dal sito arrivano dati sulla salute?", "Do health details come through the website?"),
-      answer: t("No. Partono solo nome, giorno e ora. Il resto lo raccontano a te.", "No. It only sends a name, a day and a time. The rest they tell you."),
+      answer: t(
+        "No. Partono solo nome, giorno e ora. E la data del prossimo controllo resta nel telefono del paziente: allo studio non arriva niente.",
+        "No. It only sends a name, a day and a time. And the date of the next check-up stays on the patient’s own phone: nothing reaches the practice.",
+      ),
     },
+    NO_UPKEEP(t(
+      "No. Scrivi solo quando cambia qualcosa davvero: un orario, le ferie. Le date dei controlli stanno nel telefono dei pazienti, e i post li preparo io.",
+      "No. You only write when something really changes: your hours or your holidays. The check-up dates live on your patients’ phones, and I prepare the posts.",
+    )),
     {
       question: t("Mi garantisci più pazienti?", "Do you guarantee more patients?"),
       answer: t(
@@ -345,13 +370,7 @@ const dentist: Trade = {
         "No, nobody can do that honestly. I can help people find the right information and make it easy to reach you.",
       ),
     },
-    {
-      question: t("Perché costa più che per un bar?", "Why does it cost more than for a bar?"),
-      answer: t(
-        "Perché il lavoro è di più: una pagina per ogni cura, testi da approvare e regole da rispettare. Se ti serve solo quello che ha un bar, paghi come un bar.",
-        "Because there’s more work: a page for each treatment, texts to approve and rules to follow. If you only need what a bar gets, you pay what a bar pays.",
-      ),
-    },
+    WHY_MORE(t("una pagina per ogni cura, con testi da approvare", "a page for every treatment, with texts you approve")),
   ],
 };
 
@@ -360,25 +379,25 @@ const garage: Trade = {
   icon: "wrench",
   theme: "#6ea5e0",
   path: t("/it/fatto/officine", "/fatto/garages"),
-  short: t("Officine e auto", "Garages and cars"),
-  kicker: t("Per officine e concessionarie", "For garages and car dealers"),
+  short: t("Officine", "Garages"),
+  kicker: t("Per officine e gommisti", "For garages and tyre shops"),
   title: t("Fatto! per officine: sito, Google Maps e scadenze", "Fatto! for garages: website, Google Maps and due dates"),
   description: t(
-    "Sito, scheda Google curata e prezzi che cambi con un messaggio. Per officine e concessionarie. Demo gratuita.",
-    "A website, a well-kept Google listing and prices you change with a message. For garages and car dealers in Italy. Free demo.",
+    "Sito, scheda Google curata e la data della revisione nel telefono dei tuoi clienti. Per officine e gommisti. Demo gratuita.",
+    "A website, a well-kept Google listing and the inspection date on your customers’ phones. For garages and tyre shops in Italy. Free demo.",
   ),
   hero: {
     title: [t("Un’auto spende €800 l’anno.", "A car spends €800 a year."), t("Da te?", "With you?")],
     lede: t(
-      "Se nessuno gli ricorda la scadenza, il cliente va dove capita. Io faccio due cose: gliela ricordo, e ti faccio trovare da chi ha un problema adesso.",
-      "If nobody reminds them, customers go wherever is handy. I do two things: remind them when something is due, and help drivers with a problem find you.",
+      "Se nessuno gli ricorda la scadenza, il cliente va dove capita. Io faccio due cose: ti faccio trovare da chi ha un problema adesso, e metto la scadenza nel telefono dei tuoi clienti, con il tuo nome accanto.",
+      "If nothing reminds them, customers go wherever is handy. I do two things: help drivers with a problem find you, and put the due date on your customers’ phones, with your name next to it.",
     ),
   },
   map: {
     title: t("Si accende una spia.\nA chi telefoni?", "A warning light.\nWho do you call?"),
     lede: t(
-      "Chi ha un problema con l’auto vuole sapere se sei aperto, se lavori sulla sua marca e quando può venire. Faccio in modo che lo trovi subito, sul tuo sito e su Google.",
-      "Drivers with a problem want to know if you’re open, if you work on their make and when they can come in. I make sure they find out at once, on your website and on Google.",
+      "Chi ha un problema con l’auto vuole sapere se sei aperto, se lavori sulla sua marca e quanto spende. Faccio in modo che lo trovi subito, sul tuo sito e su Google.",
+      "Drivers with a problem want to know if you’re open, if you work on their make and what it will cost. I make sure they find out at once, on your website and on Google.",
     ),
     query: t("officina aperta adesso", "garage open now"),
     prompt: t("Hai la spia accesa. Tocca un’officina.", "Your warning light is on. Tap a garage."),
@@ -388,7 +407,7 @@ const garage: Trade = {
         rows: [
           { icon: "sign", label: TODAY, value: t("orari non indicati", "no hours listed") },
           { icon: "wrench", label: t("Marche", "Makes"), value: NOBODY },
-          { icon: "calendar", label: t("Primo posto", "Next slot"), value: NOBODY },
+          { icon: "camera", label: t("Preventivo", "Quote"), value: NOBODY },
         ],
         ...CALL,
         out: [t("Squilla a vuoto.", "No answer."), t("Avevano chiuso alle 16.", "They closed at 4 pm.")],
@@ -406,7 +425,7 @@ const garage: Trade = {
         rows: [
           { icon: "sign", label: TODAY, value: t("aperta fino alle 18:30", "open until 6:30 pm"), ok: true },
           { icon: "wrench", label: t("Marche", "Makes"), value: t("tutte, anche ibride", "all, hybrids too"), ok: true },
-          { icon: "calendar", label: t("Primo posto", "Next slot"), value: t("oggi alle 17:30", "today at 5:30 pm"), ok: true },
+          { icon: "camera", label: t("Preventivo", "Quote"), value: t("con una foto", "from a photo"), ok: true },
         ],
         ...CALL,
         out: [t("“Passa pure adesso.”", "“Come over now.”"), t("Sapevi già che lavorano sulla tua marca.", "You already knew they work on your make.")],
@@ -415,8 +434,11 @@ const garage: Trade = {
     verdict: t("Hai scelto come sceglie chi guida.", "You just chose the way drivers do."),
   },
   scene: {
-    title: t("Il cliente se ne dimentica.\nIl messaggio no.", "Your customer forgets.\nThe message doesn’t."),
-    lede: t("La revisione si rifà ogni due anni. Fai passare i mesi e guarda cosa succede.", "In Italy the car inspection is due every two years. Let the months go by and see what happens."),
+    title: t("Il cliente se ne dimentica.\nIl suo telefono no.", "Your customer forgets.\nTheir phone doesn’t."),
+    lede: t(
+      "Quando ritira l’auto inquadra il cartello al banco, e la data della revisione va nel suo calendario. Fai passare i mesi.",
+      "When customers pick up the car, they scan the sign at your counter and the inspection date goes into their calendar. Let the months go by.",
+    ),
   },
   play: {
     title: t("Fai il cliente\nper un minuto.", "Be the customer\nfor a minute."),
@@ -425,16 +447,16 @@ const garage: Trade = {
     picks: [
       { icon: "camera", name: t("Manda la foto di un guasto", "Send a photo of a fault"), to: t("/esempi/officina/", "/esempi/officina/en/") },
       { icon: "wrench", name: t("Prenota i freni", "Book the brakes"), to: t("/esempi/officina/lavori/freni/", "/esempi/officina/en/jobs/brakes/") },
-      { icon: "car", name: t("Guarda un’auto in vendita", "Look at a car for sale"), to: t("/esempi/officina/auto/yaris-ibrida-2021/", "/esempi/officina/en/cars/yaris-hybrid-2021/") },
+      { icon: "bell", name: t("Salva la data della revisione", "Save your inspection date"), to: TRY("officina", "promemoria") },
     ],
   },
   chat: {
-    label: t("Primo posto libero", "Next free slot"),
-    before: t("Domani", "Tomorrow"),
-    after: t("Martedì", "Tuesday"),
+    label: t("Sabato", "Saturday"),
+    before: t("Chiuso", "Closed"),
+    after: t("Aperto", "Open"),
     asks: [
-      { say: t("Fino a lunedì siamo pieni", "We’re full until Monday"), confirm: t("Pieni fino a lunedì, primo posto martedì. Lo scrivo sul sito?", "Full until Monday, next slot Tuesday. Shall I put it on your website?") },
-      { say: t("Domani c’è di nuovo posto", "We have room again tomorrow"), confirm: t("Domani: di nuovo posto. Lo scrivo sul sito?", "Tomorrow: room again. Shall I put it on your website?") },
+      { say: t("Sabato siamo aperti", "We’re open this Saturday"), confirm: t("Questo sabato: aperto dalle 9 alle 13. Lo scrivo sul sito?", "This Saturday: open 9 am to 1 pm. Shall I put it on your website?") },
+      { say: t("Sabato restiamo chiusi", "We’re staying closed on Saturday"), confirm: t("Questo sabato: chiuso. Lo scrivo sul sito?", "This Saturday: closed. Shall I put it on your website?") },
     ],
   },
   week: {
@@ -443,40 +465,26 @@ const garage: Trade = {
     services: [t("Tagliandi", "Servicing"), t("Gomme", "Tyres"), t("Revisioni", "Inspections")],
     button: t("Chiama l’officina", "Call the garage"),
   },
-  packs: [
-    {
-      name: t("Ti chiamano", "They call you"),
-      when: t("Per farti trovare da chi ha bisogno adesso.", "To be found by drivers who need you now."),
-      items: [
-        { icon: "globe", name: t("Sito dell’officina", "Garage website"), detail: t("Orari, servizi, marche e prezzi di partenza", "Hours, services, makes and starting prices") },
-        { icon: "page", name: t("Una pagina per ogni lavoro", "A page for each job"), detail: t("Tagliando, gomme, freni, revisione: cosa fai e da quanto", "Servicing, tyres, brakes, inspections: what you do and from how much") },
-        { icon: "camera", name: t("Preventivo con una foto", "A quote from a photo"), detail: t("Il cliente manda marca, problema e foto su WhatsApp", "Customers send make, problem and photo on WhatsApp") },
-        { icon: "chat", name: t("Cambi con un messaggio", "Changes by message"), detail: t("Prezzi, orari e primo posto libero, in un minuto", "Prices, hours and next free slot, in a minute") },
-        GOOGLE,
-        { icon: "card", name: t("3 card al banco", "3 cards for the counter"), detail: t("Contatti e recensioni con un tocco, lo stesso invito per tutti", "Contacts and reviews in one tap, the same invitation for everyone") },
-      ],
-    },
-    {
-      name: t("Tornano da te", "They come back"),
-      when: t("Per non perdere revisioni, tagliandi e cambi gomme.", "So you don’t lose inspections, services and tyre changes."),
-      items: [
-        { icon: "bell", name: t("Promemoria delle scadenze", "Due-date reminders"), detail: t("Revisione, tagliando e gomme, a chi ti ha detto sì", "Inspection, service and tyres, to customers who said yes"), to: TRY("officina", "clienti") },
-        { icon: "calendar", name: t("Richieste di appuntamento", "Booking requests"), detail: t("Giorno, ora e modello, su WhatsApp", "Day, time and model, on WhatsApp") },
-        { icon: "mobile", name: t("Libretto nel telefono", "Service book on the phone"), detail: t("I lavori fatti e il prossimo, sempre con il cliente", "Work done and what’s next, always with the customer"), to: TRY("officina", "libretto") },
-        COUNT("officina"),
-      ],
-    },
-    {
-      name: t("Vendi anche le auto", "You sell cars too"),
-      when: t("Per concessionarie e officine con auto usate.", "For dealers and garages with used cars."),
-      items: [
-        { icon: "car", name: t("Una pagina per ogni auto", "A page for every car"), detail: t("Mandi foto, prezzo e km, la preparo io. Venduta? Basta un messaggio", "You send photos, price and mileage, I build it. Sold? One message is enough") },
-        { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Lavori, auto e consigli su Instagram, TikTok e Facebook", "Jobs, cars and tips on Instagram, TikTok and Facebook") },
-        BRANCHES,
-      ],
-    },
-  ],
-  packsNote: t("I promemoria arrivano solo ai clienti che hanno detto sì.", "Reminders only go to customers who said yes."),
+  packs: steps(
+    [
+      GOOGLE,
+      { icon: "globe", name: t("Sito web", "Website"), detail: t("In italiano e in inglese, con orari, marche e prezzi di partenza", "In Italian and English, with hours, makes and starting prices") },
+      { icon: "page", name: t("Una pagina per ogni lavoro", "A page for every job"), detail: t("Tagliando, gomme, freni, revisione: cosa fai e da quanto", "Servicing, tyres, brakes, inspections: what you do and from how much") },
+      { icon: "camera", name: t("Preventivo con una foto", "A quote from a photo"), detail: t("Il cliente manda modello, problema e foto su WhatsApp", "Customers send the model, the problem and a photo on WhatsApp") },
+      MESSAGE(t("Scrivi “cambio gomme 40” e il prezzo cambia sul sito", "Write “tyre change 40” and the price changes on your website")),
+      REVIEWS,
+    ],
+    t("Perché alla prossima scadenza vengano da te.", "So that the next due date brings them to you."),
+    [
+      { icon: "bell", name: t("La scadenza nel loro telefono", "The due date on their phone"), detail: t("Revisione, tagliando o gomme: nel calendario del cliente, con il tuo nome", "Inspection, service or tyres: in the customer’s calendar, with your name"), to: TRY("officina", "promemoria") },
+      { icon: "scan", name: t("Tu non scrivi niente", "Nothing for you to write"), detail: t("Il cliente inquadra il cartello al banco e sceglie la data", "Customers scan the sign at your counter and choose the date") },
+      COUNT("officina"),
+    ],
+  ),
+  packsNote: t(
+    "La data la salva il cliente nel suo telefono: nessuna lista da tenere e nessun messaggio da pagare.",
+    "Customers save the date on their own phone: no list to keep and no messages to pay for.",
+  ),
   first: t("La prima officina puoi essere tu.", "You could be the first garage."),
   form: {
     subject: t("Fatto! | Demo per officina", "Fatto! | Garage demo"),
@@ -489,9 +497,16 @@ const garage: Trade = {
       answer: t("No, decidi tu. Un prezzo di partenza aiuta chi confronta, e lo cambi con un messaggio.", "No, it’s up to you. A starting price helps people who compare, and you change it with a message."),
     },
     {
-      question: t("Posso mandare promemoria a tutti i clienti?", "Can I send reminders to every customer?"),
-      answer: t("Solo a chi ha detto sì. Lo chiedi quando lascia l’auto, e può smettere quando vuole.", "Only to those who said yes. You ask when they drop off the car, and they can stop whenever they like."),
+      question: t("Chi scrive le date delle revisioni?", "Who writes down the due dates?"),
+      answer: t(
+        "Nessuno di voi. Il cliente inquadra il cartello al banco, sceglie la data e la salva nel suo calendario. Quel giorno il suo telefono gli mostra il tuo nome e il tuo numero.",
+        "None of you. Customers scan the sign at your counter, choose the date and save it in their own calendar. On that day their phone shows them your name and your number.",
+      ),
     },
+    NO_UPKEEP(t(
+      "No. Scrivi solo quando cambia qualcosa davvero: un prezzo, un orario, le ferie. Le scadenze stanno nel telefono dei clienti, e i post li preparo io.",
+      "No. You only write when something really changes: a price, your hours or your holidays. The due dates live on your customers’ phones, and I prepare the posts.",
+    )),
     {
       question: t("Mi garantisci più lavoro?", "Do you guarantee more work?"),
       answer: t(
@@ -499,13 +514,7 @@ const garage: Trade = {
         "No, nobody can do that honestly. I can help people find the right information and make it easy to reach you.",
       ),
     },
-    {
-      question: t("Perché costa più che per un bar?", "Why does it cost more than for a bar?"),
-      answer: t(
-        "Perché il lavoro è di più: una pagina per ogni lavoro, le richieste con foto e le scadenze da seguire. Se ti serve solo quello che ha un bar, paghi come un bar.",
-        "Because there’s more work: a page for each job, requests with photos and due dates to follow. If you only need what a bar gets, you pay what a bar pays.",
-      ),
-    },
+    WHY_MORE(t("una pagina per ogni lavoro e i preventivi con la foto", "a page for every job and quotes from a photo")),
   ],
 };
 
@@ -518,14 +527,14 @@ const gym: Trade = {
   kicker: t("Per palestre e studi", "For gyms and studios"),
   title: t("Fatto! per palestre: farsi trovare e non perdere iscritti", "Fatto! for gyms: be found, and keep your members"),
   description: t(
-    "Prove prenotate con un tocco, corsi sempre aggiornati e un messaggio a chi non viene da due settimane. Per palestre e studi. Demo gratuita.",
-    "Trials booked in one tap, classes always up to date and a message to people who haven’t come for two weeks. For gyms and studios in Italy. Free demo.",
+    "Prove prenotate con un tocco, corsi e prezzi chiari e una tessera che si riempie a ogni ingresso. Per palestre e studi. Demo gratuita.",
+    "Trials booked in one tap, clear classes and prices, and a card that fills up with every visit. For gyms and studios in Italy. Free demo.",
   ),
   hero: {
     title: [t("Gennaio riempie.", "January fills your gym."), t("Marzo svuota.", "March empties it.")],
     lede: t(
-      "Prima smettono di venire, poi disdicono. Io faccio due cose: ti aiuto a trovare persone nuove e a non perdere quelle che hai già.",
-      "First they stop coming, then they cancel. I do two things: help new people find you, and help you keep the ones you have.",
+      "Prima smettono di venire, poi disdicono. Io faccio due cose: ti faccio trovare da chi vuole iniziare, e do a chi è già iscritto un motivo per tornare: ogni ingresso conta.",
+      "First they stop coming, then they cancel. I do two things: help people who want to start find you, and give your members a reason to come back: every visit counts.",
     ),
   },
   map: {
@@ -572,10 +581,10 @@ const gym: Trade = {
     verdict: t("Hai scelto come sceglie chi inizia.", "You just chose the way a beginner does."),
   },
   scene: {
-    title: t("Chi sta per smettere\nsi vede prima.", "You can see who’s\nabout to quit."),
+    title: t("Un ingresso, un disco.\nBilanciere pieno, premio.", "One visit, one plate.\nFull bar, reward."),
     lede: t(
-      "Due settimane senza una visita e il nome si accende. Un messaggio, e la persona sa che l’aspetti.",
-      "Two weeks without a visit and the name lights up. One message, and they know you’re expecting them.",
+      "Inquadrano il cartello all’ingresso con il loro telefono e la tessera si riempie da sola. Provaci: a Giulia mancano tre ingressi.",
+      "Members scan the sign at the door with their own phone, and the card fills itself. Try it: Giulia has three visits to go.",
     ),
   },
   play: {
@@ -585,16 +594,16 @@ const gym: Trade = {
     picks: [
       { icon: "calendar", name: t("Prova una lezione", "Try a class"), to: t("/esempi/palestra/", "/esempi/palestra/en/") },
       { icon: "dumbbell", name: t("Guarda la boxe", "Look at boxing"), to: t("/esempi/palestra/corsi/boxe/", "/esempi/palestra/en/classes/boxing/") },
-      { icon: "page", name: t("Apri la pagina di gennaio", "Open the January page"), to: t("/esempi/palestra/gennaio/", "/esempi/palestra/en/january/") },
+      { icon: "euro", name: t("Guarda i prezzi", "See the prices"), to: t("/esempi/palestra/#prices", "/esempi/palestra/en/#prices") },
     ],
   },
   chat: {
-    label: t("Spinning stasera", "Spinning tonight"),
-    before: t("C’è posto", "Bikes free"),
-    after: t("Al completo", "Full"),
+    label: t("Martedì, 18:00", "Tuesday, 6 pm"),
+    before: t("Nessun corso", "No class"),
+    after: t("Pilates", "Pilates"),
     asks: [
-      { say: t("Spinning stasera è pieno", "Spinning is full tonight"), confirm: t("Spinning stasera: al completo. Lo scrivo sul sito?", "Spinning tonight: full. Shall I put it on your website?") },
-      { say: t("A spinning c’è di nuovo posto", "Spinning has free bikes again"), confirm: t("Spinning stasera: di nuovo posto. Lo scrivo sul sito?", "Spinning tonight: free bikes again. Shall I put it on your website?") },
+      { say: t("Aggiungi pilates il martedì alle 18", "Add Pilates on Tuesdays at 6 pm"), confirm: t("Pilates, ogni martedì alle 18. Lo scrivo sul sito?", "Pilates, every Tuesday at 6 pm. Shall I put it on your website?") },
+      { say: t("Togli pilates dal martedì", "Take Pilates off Tuesdays"), confirm: t("Il martedì niente più pilates. Lo scrivo sul sito?", "No more Pilates on Tuesdays. Shall I put it on your website?") },
     ],
   },
   week: {
@@ -603,39 +612,23 @@ const gym: Trade = {
     services: [t("Funzionale", "Functional"), t("Yoga", "Yoga"), t("Spinning", "Spinning")],
     button: t("Prenota una prova", "Book a trial"),
   },
-  packs: [
-    {
-      name: t("Ti provano", "They try you"),
-      when: t("Per trasformare chi cerca in una prova prenotata.", "To turn a search into a booked trial."),
-      items: [
-        { icon: "globe", name: t("Sito della palestra", "Gym website"), detail: t("Corsi, istruttori, prezzi e foto vere", "Classes, trainers, prices and real photos") },
-        { icon: "calendar", name: t("Orario dei corsi", "Class timetable"), detail: t("Sempre quello di oggi. Lo cambi con un messaggio", "Always today’s. You change it with a message") },
-        { icon: "ticket", name: t("Prova con un tocco", "Trial in one tap"), detail: t("Corso e giorno già scritti, su WhatsApp", "Class and day already filled in, on WhatsApp") },
-        GOOGLE,
-        { icon: "card", name: t("3 card all’ingresso", "3 cards at the door"), detail: t("Iscrizioni e recensioni con un tocco, lo stesso invito per tutti", "Sign-ups and reviews in one tap, the same invitation for everyone") },
-      ],
-    },
-    {
-      name: t("Restano", "They stay"),
-      when: t("Per accorgerti di chi sta per smettere, prima che disdica.", "To notice who’s about to quit, before they cancel."),
-      items: [
-        { icon: "chat", name: t("“Ci manchi”", "“We miss you”"), detail: t("Un messaggio a chi non viene da due settimane", "A message to people who haven’t come for two weeks"), to: TRY("palestra", "clienti") },
-        { icon: "mobile", name: t("Tessera nel telefono", "Card on the phone"), detail: t("Ogni ingresso conta: alla fine, per esempio, una settimana in più", "Every visit counts towards a reward, such as an extra week"), to: TRY("palestra", "tessera") },
-        { icon: "bell", name: t("Messaggi per i posti liberi", "Messages about free spots"), detail: t("A chi ti ha detto sì", "To people who said yes"), to: TRY("palestra", "clienti") },
-        COUNT("palestra"),
-      ],
-    },
-    {
-      name: t("Ti seguono", "They follow you"),
-      when: t("Per chi ha più sedi o vuole farsi vedere ogni giorno.", "For several locations, or to be seen every day."),
-      items: [
-        { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Corsi, istruttori e vita in palestra su Instagram, TikTok e Facebook", "Classes, trainers and gym life on Instagram, TikTok and Facebook") },
-        { icon: "page", name: t("Pagine per gennaio e settembre", "Pages for January and September"), detail: t("Quando tutti vogliono iniziare", "When everyone wants to start") },
-        BRANCHES,
-      ],
-    },
-  ],
-  packsNote: t("I messaggi arrivano solo a chi ha detto sì.", "Messages only go to people who said yes."),
+  packs: steps(
+    [
+      GOOGLE,
+      { icon: "globe", name: t("Sito web", "Website"), detail: t("In italiano e in inglese, con prezzi, istruttori e foto vere", "In Italian and English, with prices, trainers and real photos") },
+      { icon: "calendar", name: t("Una pagina per ogni corso", "A page for every class"), detail: t("E l’orario della settimana, sempre in vista", "And the week’s timetable, always in sight") },
+      { icon: "ticket", name: t("Prova con un tocco", "Trial in one tap"), detail: t("Corso e giorno già scritti, su WhatsApp", "Class and day already filled in, on WhatsApp") },
+      MESSAGE(t("Scrivi “pilates anche il martedì alle 18” e l’orario cambia", "Write “Pilates on Tuesdays at 6 too” and the timetable changes")),
+      REVIEWS,
+    ],
+    t("Per dare a chi è iscritto un motivo per venire ancora.", "To give your members a reason to keep coming."),
+    [
+      { icon: "mobile", name: t("La tessera nel loro telefono", "The card on their phone"), detail: t("Ogni ingresso conta. Alla fine c’è un premio scelto da te, per esempio una settimana in più", "Every visit counts. At the end there’s a reward you choose, such as an extra week"), to: TRY("palestra", "tessera") },
+      { icon: "scan", name: t("Si riempie da sola", "It fills itself"), detail: t("Inquadrano il cartello all’ingresso, senza scaricare app", "They scan the sign at the door, with no app to download") },
+      COUNT("palestra"),
+    ],
+  ),
+  packsNote: t("La tessera la riempiono loro, un ingresso alla volta. Il premio lo scegli tu.", "Members fill the card themselves, one visit at a time. You choose the reward."),
   first: t("La prima palestra puoi essere tu.", "You could be the first gym."),
   form: {
     subject: t("Fatto! | Demo per palestra", "Fatto! | Gym demo"),
@@ -648,9 +641,16 @@ const gym: Trade = {
       answer: t("Sì. Il pulsante del sito può aprire quello che usi già per prenotare i corsi.", "Yes. The button on the website can open whatever you already use for class bookings."),
     },
     {
-      question: t("A chi arrivano i messaggi?", "Who gets the messages?"),
-      answer: t("Solo a chi ha detto sì. Lo chiedi quando si iscrive, e può smettere quando vuole.", "Only people who said yes. You ask when they sign up, and they can stop whenever they like."),
+      question: t("Chi segna gli ingressi?", "Who counts the visits?"),
+      answer: t(
+        "Il telefono di chi si allena. Inquadrano il cartello all’ingresso, e conta un ingresso al giorno. Quando la tessera è piena la mostrano in reception.",
+        "Their own phone. Members scan the sign at the door, and one visit a day counts. When the card is full, they show it at the desk.",
+      ),
     },
+    NO_UPKEEP(t(
+      "No. Scrivi solo quando cambia qualcosa davvero: un corso, un prezzo, le ferie. La tessera si riempie da sola, e i post li preparo io.",
+      "No. You only write when something really changes: a class, a price or your holidays. The card fills itself, and I prepare the posts.",
+    )),
     {
       question: t("Mi garantisci i corsi pieni?", "Do you guarantee full classes?"),
       answer: t(
@@ -658,13 +658,7 @@ const gym: Trade = {
         "No, nobody can do that honestly. I can help people find the right information and make it easy to book a trial.",
       ),
     },
-    {
-      question: t("Perché costa più che per un bar?", "Why does it cost more than for a bar?"),
-      answer: t(
-        "Perché il lavoro è di più: l’orario dei corsi, le prove da prenotare e i messaggi agli iscritti. Se ti serve solo quello che ha un bar, paghi come un bar.",
-        "Because there’s more work: the class timetable, trials to book and messages to members. If you only need what a bar gets, you pay what a bar pays.",
-      ),
-    },
+    WHY_MORE(t("una pagina per ogni corso e l’orario della settimana", "a page for every class and the week’s timetable")),
   ],
 };
 
@@ -741,12 +735,12 @@ const hotel: Trade = {
     ],
   },
   chat: {
-    label: t("Stanotte", "Tonight"),
-    before: t("C’è posto", "Rooms free"),
-    after: t("Al completo", "Full"),
+    label: t("Marzo", "March"),
+    before: t("Chiuso", "Closed"),
+    after: t("Aperto", "Open"),
     asks: [
-      { say: t("Stanotte siamo al completo", "We’re full tonight"), confirm: t("Stanotte: al completo. Lo scrivo sul sito?", "Tonight: full. Shall I put it on your website?") },
-      { say: t("Di nuovo posto stanotte", "Rooms free again tonight"), confirm: t("Stanotte: di nuovo posto. Lo scrivo sul sito?", "Tonight: rooms free again. Shall I put it on your website?") },
+      { say: t("Riapriamo il 1° marzo", "We reopen on 1 March"), confirm: t("Dal 1° marzo: aperto. Lo scrivo sul sito?", "Open from 1 March. Shall I put it on your website?") },
+      { say: t("Anzi, chiusi fino al 31 marzo", "Actually, closed until 31 March"), confirm: t("Fino al 31 marzo: chiuso. Lo scrivo sul sito?", "Closed until 31 March. Shall I put it on your website?") },
     ],
   },
   week: {
@@ -755,39 +749,22 @@ const hotel: Trade = {
     services: [t("Colazione", "Breakfast"), t("In centro", "Central"), t("Wi-Fi", "Wi-Fi")],
     button: t("Chiedi una camera", "Ask for a room"),
   },
-  packs: [
-    {
-      name: t("Ti prenotano", "They book you"),
-      when: t("Per ricevere richieste dal tuo sito, senza un portale in mezzo.", "To get requests from your own website, with no booking site in between."),
-      items: [
-        { icon: "globe", name: t("Sito in 4 lingue", "Website in 4 languages"), detail: t("Italiano, inglese, francese e tedesco", "Italian, English, French and German") },
-        { icon: "bed", name: t("Una pagina per ogni camera", "A page for every room"), detail: t("Foto, servizi, prezzo di partenza e il tuo CIN", "Photos, services, starting price and your CIN code") },
-        { icon: "calendar", name: t("Richieste di prenotazione", "Booking requests"), detail: t("Camera e date già scritte, su WhatsApp o via email", "Room and dates already filled in, on WhatsApp or by email") },
-        { icon: "chat", name: t("Cambi con un messaggio", "Changes by message"), detail: t("Prezzi, chiusure e notti al completo, in un minuto", "Prices, closures and full nights, in a minute") },
-        GOOGLE,
-        { icon: "card", name: t("3 card NFC", "3 NFC cards"), detail: t("In reception e a colazione: recensioni e informazioni utili", "At reception and breakfast: reviews and useful information") },
-      ],
-    },
-    {
-      name: t("Tornano da te", "They come back"),
-      when: t("Per far prenotare da te chi ha già dormito da te.", "To get past guests to book with you directly."),
-      items: [
-        { icon: "chat", name: t("Messaggi prima dell’arrivo", "Messages before arrival"), detail: t("Strada, check-in e consigli, in quattro lingue", "Directions, check-in and tips, in four languages"), to: TRY("hotel", "clienti") },
-        { icon: "bell", name: t("Messaggi dopo la partenza", "Messages after they leave"), detail: t("Un grazie, il link per la recensione e il tuo sito", "A thank-you, the review link and your website"), to: TRY("hotel", "clienti") },
-        { icon: "mobile", name: t("Tessera dell’ospite", "Guest card"), detail: t("Nel telefono, con il vantaggio che scegli tu per chi torna", "On their phone, with the returning-guest perk you choose"), to: TRY("hotel", "tessera") },
-        COUNT("hotel"),
-      ],
-    },
-    {
-      name: t("Anche fuori stagione", "Out of season too"),
-      when: t("Per più strutture o molte camere vuote fuori stagione.", "For several properties, or many empty rooms out of season."),
-      items: [
-        { icon: "post", name: t("Un post ogni giorno", "A post every day"), detail: t("Su Instagram, TikTok e Facebook, in italiano e inglese", "On Instagram, TikTok and Facebook, in Italian and English") },
-        { icon: "page", name: t("Pagine per i periodi vuoti", "Pages for quiet periods"), detail: t("Fiere, concerti e weekend, con le tue offerte", "Trade fairs, concerts and weekends, with your offers") },
-        { icon: "building", name: t("Fino a 3 strutture", "Up to 3 properties"), detail: t("Un sito e una scheda Google per ognuna", "A website and a Google listing for each one") },
-      ],
-    },
-  ],
+  packs: steps(
+    [
+      GOOGLE,
+      { icon: "globe", name: t("Sito in 4 lingue", "Website in 4 languages"), detail: t("Italiano, inglese, francese e tedesco", "Italian, English, French and German") },
+      { icon: "bed", name: t("Una pagina per ogni camera", "A page for every room"), detail: t("Foto, servizi, prezzo di partenza e il tuo CIN", "Photos, services, starting price and your CIN code") },
+      { icon: "calendar", name: t("Richieste di prenotazione", "Booking requests"), detail: t("Camera e date già scritte, su WhatsApp o via email. Senza commissioni", "Room and dates already filled in, on WhatsApp or by email. No commission") },
+      MESSAGE(t("Scrivi “doppia 99” e il prezzo cambia sul sito", "Write “double 99” and the price changes on your website")),
+      REVIEWS,
+    ],
+    t("Per far prenotare da te chi ha già dormito da te.", "To get past guests to book with you directly."),
+    [
+      { icon: "mobile", name: t("La tessera nel loro telefono", "The card on their phone"), detail: t("Un vantaggio scelto da te, per esempio €10 in meno a notte, per chi torna e prenota da te", "A perk you choose, such as €10 off a night, for guests who come back and book with you"), to: TRY("hotel", "tessera") },
+      { icon: "scan", name: t("Si fa da sola", "It makes itself"), detail: t("L’ospite inquadra il cartello in reception, senza scaricare app", "Guests scan the sign at reception, with no app to download") },
+      COUNT("hotel"),
+    ],
+  ),
   packsNote: t(
     "Le notti sono un calcolo con €120 a notte e il 15% di commissione, non una promessa.",
     "The nights are a sum based on €120 a night and a 15% commission, not a promise.",
@@ -813,6 +790,10 @@ const hotel: Trade = {
         "No. The website sends a request with the room and dates, and you confirm as you do today. If you already use booking software with online payment, the button can open that instead.",
       ),
     },
+    NO_UPKEEP(t(
+      "No. Scrivi solo quando cambia qualcosa davvero: un prezzo, una chiusura. Le notti libere le controlli tu quando rispondi a una richiesta, come fai oggi.",
+      "No. You only write when something really changes: a price or a closure. You check which nights are free when you answer a request, as you do today.",
+    )),
     {
       question: t("Mi garantisci più prenotazioni?", "Do you guarantee more bookings?"),
       answer: t(
@@ -820,13 +801,7 @@ const hotel: Trade = {
         "No, nobody can do that honestly. I can help people find the right information and make it easy to write to you.",
       ),
     },
-    {
-      question: t("Perché costa più che per un bar?", "Why does it cost more than for a bar?"),
-      answer: t(
-        "Perché il lavoro è di più: quattro lingue invece di due, una pagina per ogni camera e le richieste da seguire. Se ti serve solo quello che ha un bar, paghi come un bar.",
-        "Because there’s more work: four languages instead of two, a page for every room and requests to handle. If you only need what a bar gets, you pay what a bar pays.",
-      ),
-    },
+    WHY_MORE(t("quattro lingue invece di due e una pagina per ogni camera", "four languages instead of two and a page for every room")),
   ],
 };
 
@@ -834,27 +809,33 @@ export const trades: Record<TradeId, Trade> = { dentist, garage, gym, hotel };
 
 /* The one graphic that only that trade has. */
 
-/*
- * The three scenes with a message use the words the customer really gets (venue-kit, site/assets-trade/js/remind-text.js).
+/**
+ * Dentists: on the way out the patient scans the sign at the desk and saves the next check-up in their own calendar.
+ * Nothing reaches the practice, and nobody there writes anything. The names of the months come from the visitor's calendar.
  */
-
-/** The reminder never says what the appointment is for: that would be health data. */
-export const dayBefore = {
-  when: t("Domani, 15:00", "Tomorrow, 3 pm"),
-  asking: t("Giulia viene?", "Is Giulia coming?"),
-  coming: t("Giulia viene.", "Giulia is coming."),
-  free: t("Posto libero. Fai in tempo a chiamare Chen.", "A free place. There’s time to call Chen."),
-  taken: t("Viene Chen.", "Chen is coming."),
+export const nextCheck = {
+  today: t("Oggi", "Today"),
+  now: t("Giulia ha finito.", "Giulia is done."),
+  away: t("Giulia non ci pensa.", "Giulia isn’t thinking about it."),
+  due: t("È il momento.", "It’s time."),
+  back: t("Giulia è tornata.", "Giulia is back."),
   phone: t("Il telefono di Giulia", "Giulia’s phone"),
-  message: t("Ciao Giulia, ti aspettiamo domani alle\u00a015. Vieni? Rispondi con un tocco.", "Hi Giulia, we’re expecting you tomorrow at 3\u00a0pm. Are you coming? Just tap to answer."),
-  yes: t("Sì, vengo", "Yes, I’m coming"),
-  no: t("Non posso", "I can’t make it"),
-  offer: t("Nessun problema. Ti va bene giovedì alle\u00a010?", "No problem. Would Thursday at 10\u00a0am suit you?"),
-  agreed: t("Sì, va bene", "Yes, that’s fine"),
-  slots: [t("Domani 15:00", "Tomorrow 3 pm"), t("Giovedì 10:00", "Thursday 10 am")],
-  done: [t("Confermato, senza una telefonata.", "Confirmed, without a phone call."), t("Una poltrona che restava vuota.", "A chair that would have stayed empty.")],
-  again: t("Prova l’altra risposta", "Try the other answer"),
-  note: t("Esempio. Il promemoria arriva solo a chi lo vuole, e non dice mai per quale cura.", "Example. The reminder only goes to patients who want it, and never says what the visit is for."),
+  ask: t("Quando torni?", "When will you be back?"),
+  choices: [{ months: 6, name: t("Tra 6 mesi", "In 6 months") }, { months: 12, name: t("Tra un anno", "In a year") }],
+  saved: t("Controllo", "Check-up"),
+  place: t("Nel suo calendario", "In Giulia’s calendar"),
+  bell: t("Calendario, adesso", "Calendar, now"),
+  title: t("Prossimo controllo", "Next check-up"),
+  from: t("Il tuo studio", "Your practice"),
+  write: t("Scrivi allo studio", "Message the practice"),
+  message: t("Ciao, vorrei prenotare il controllo.", "Hi, I’d like to book my check-up."),
+  slot: t("Giovedì 15:00", "Thursday 3 pm"),
+  done: t("Una poltrona piena. E tu non hai scritto niente.", "A full chair. And you didn’t write a thing."),
+  again: t("Prova con l’altra data", "Try the other date"),
+  note: t(
+    "Esempio. La data la salva il paziente, nel suo telefono: allo studio non arriva nessun dato. Tornare dipende da lui.",
+    "Example. Patients save the date themselves, on their own phone: no data reaches the practice. Coming back is up to them.",
+  ),
 };
 
 /** What a direct night saves, in euros: the hotel packages say how many of them cover the price. */
@@ -921,17 +902,18 @@ export const whoStays = {
 };
 
 /**
- * Dentists: ten people who booked, one empty chair, and what empty chairs cost in a year of 44 working weeks.
- * One in ten: 10.2% of dental appointments missed in Torino's public clinics, 2022 and 2023 (Healthcare 2025, 13(15), 1869).
+ * Dentists: ten people, and the four who had no check-up in the last year. "Il 60% degli italiani abbia fatto un
+ * controllo nell'ultimo anno": OmniSalus, a survey by Key-Stone for DentalPro of 10,182 Italians over 20, from 2024 to
+ * spring 2025. 200 is four in ten of a practice with 500 patients; €80 is an example.
  */
 export const emptyChairs = {
   /** Made up. */
   names: ["Rossi", "Ferrero", "Greco", "Bruno", "Popescu", "Gallo", "Conti", "Hassan", "Costa", "Marino"],
-  toll: t("in poltrone vuote", "in empty chairs"),
-  knobs: { missed: t("Appuntamenti saltati in una settimana", "Missed appointments in a week"), worth: t("Valore di un appuntamento", "What an appointment is worth") },
+  toll: t("in controlli saltati", "in skipped check-ups"),
+  knobs: { missed: t("Pazienti che saltano il controllo", "Patients who skip their check-up"), worth: t("Valore di un controllo", "What a check-up is worth") },
   note: t(
-    "Un esempio, non una promessa, con 44 settimane di lavoro. Negli ambulatori pubblici di Torino salta un appuntamento dal dentista su dieci. Il tuo studio può andare meglio: metti i tuoi numeri.",
-    "An example, not a promise, with 44 working weeks. In Torino’s public clinics one dental appointment in ten is missed. Your practice may do better: put in your own numbers.",
+    "Un esempio, non una promessa. In Italia quattro persone su dieci non hanno fatto un controllo nell’ultimo anno (OmniSalus, 2025, 10.182 intervistati): su 500 pazienti sono 200. Metti i tuoi numeri.",
+    "An example, not a promise. In Italy four people in ten had no check-up in the last year (OmniSalus, 2025, 10,182 people asked): out of 500 patients, that’s 200. Put in your own numbers.",
   ),
 };
 
@@ -952,30 +934,28 @@ export const carYear = {
 };
 
 /**
- * Gyms: the people who come, and the one who has stopped. Two visits a week or more in the first 12 weeks: 21.9 months
- * (median), fewer than 0.8: 11.4 (the same HFA report as above).
+ * Gyms: a card that fills up with every visit, as in the example gym (venue-kit, clients/esempio-palestra): 20 visits, then
+ * an extra week. Why visits matter: two a week or more in the first 12 weeks, 21.9 months of membership (median); fewer
+ * than 0.8, 11.4 (the same HFA report as above).
  */
-export const visitBoard = {
-  names: ["Giulia", "Omar", "Marco", "Sara", "Elena"],
-  week: t("Settimana", "Week"),
-  flag: t("Manca da 14 giorni", "Away for 14 days"),
-  phone: t("Messaggio a Marco", "Message to Marco"),
-  message: t(
-    "Ciao Marco, non ti vediamo da due settimane. Ti teniamo un posto a Funzionale per giovedì alle\u00a019? Rispondi con un tocco.",
-    "Hi Marco, we haven’t seen you for two weeks. Shall we keep you a place in Functional for Thursday at 7\u00a0pm? Just tap to answer.",
-  ),
-  send: t("Scrivi a Marco", "Write to Marco"),
-  waiting: t("Sta leggendo…", "Reading…"),
-  yes: t("Sì, ci sono", "Yes, I’m in"),
-  back: t("Marco è tornato.", "Marco is back."),
+export const visitCard = {
+  of: t("di {n} ingressi", "of {n} visits"),
+  phone: t("Il telefono di Giulia", "Giulia’s phone"),
+  sign: t("Il cartello all’ingresso", "The sign at the door"),
+  scan: t("Inquadra il cartello", "Scan the sign"),
+  counted: t("Contato. Buon allenamento!", "Counted. Enjoy your workout!"),
+  more: t("Ancora {n} ingressi e hai una settimana in più.", "{n} more visits and you get an extra week."),
+  one: t("Ancora un ingresso e hai una settimana in più.", "One more visit and you get an extra week."),
+  full: t("Ce l’hai fatta!", "You did it!"),
+  gift: t("Una settimana in più di abbonamento.", "An extra week on your membership."),
   again: t("Ricomincia", "Start again"),
   note: t(
-    "Chi all’inizio viene almeno due volte a settimana resta iscritto circa 22 mesi, chi viene meno di una volta 11 (Health & Fitness Association, 2026). Esempio: il messaggio arriva solo a chi ti ha detto sì, e tornare dipende da loro.",
-    "Members who start with two visits a week or more stay about 22 months, those who come less than once a week 11 (Health & Fitness Association, 2026). Example: the message only goes to people who said yes, and coming back is up to them.",
+    "Chi all’inizio viene almeno due volte a settimana resta iscritto circa 22 mesi, chi viene meno di una volta 11 (Health & Fitness Association, 2026). La tessera è un esempio: il premio lo scegli tu.",
+    "Members who start with two visits a week or more stay about 22 months, those who come less than once a week 11 (Health & Fitness Association, 2026). The card is an example: you choose the reward.",
   ),
 };
 
-/** Garages: two years on the road. When the inspection is due, the message goes out. */
+/** Garages: two years on the road. The date is in the customer's own calendar, so when the inspection is due the phone says so. */
 export const serviceRoad = {
   slider: t("Mesi dall’ultima revisione", "Months since the last inspection"),
   since: t("dall’ultima revisione", "since the last inspection"),
@@ -984,17 +964,22 @@ export const serviceRoad = {
   sign: t("Revisione", "Inspection"),
   go: t("Fai passare i mesi", "Let the months go by"),
   phone: t("Il telefono di Marco", "Marco’s phone"),
-  wait: t("Marco non ci pensa.", "Marco isn’t thinking about it."),
-  message: t(
-    "Ciao Marco, la revisione della tua auto (Panda) scade a fine mese. Ti teniamo un posto giovedì alle\u00a09? Rispondi con un tocco.",
-    "Hi Marco, the inspection for your car (Panda) runs out at the end of the month. Shall we keep a slot for you on Thursday at 9\u00a0am? Just tap to answer.",
-  ),
-  yes: t("Sì, va bene", "Yes, that’s fine"),
+  saved: t("Revisione, tra due anni", "Inspection, in two years"),
+  place: t("Nel suo calendario", "In Marco’s calendar"),
+  wait: t("Marco non ci pensa più.", "Marco has stopped thinking about it."),
+  bell: t("Calendario, adesso", "Calendar, now"),
+  title: t("Revisione entro fine mese", "Inspection due this month"),
+  from: t("La tua officina", "Your garage"),
+  write: t("Scrivi all’officina", "Message the garage"),
+  message: t("Ciao, vorrei prenotare la revisione della Panda.", "Hi, I’d like to book the inspection for my Panda."),
   booked: t("Giovedì 9:00", "Thursday 9 am"),
   who: t("Marco, Panda, revisione", "Marco, Panda, inspection"),
   done: t("Un lavoro che stavi per perdere.", "A job you were about to lose."),
   again: t("Ricomincia", "Start again"),
-  note: t("Esempio. Il messaggio arriva solo a chi ti ha detto sì.", "Example. The message only goes to customers who said yes."),
+  note: t(
+    "Esempio. In Italia la revisione si rifà ogni due anni. La data la salva il cliente, nel suo telefono: tu non scrivi e non paghi niente.",
+    "Example. In Italy the inspection is due every two years. Customers save the date themselves, on their own phone: nothing for you to write or to pay.",
+  ),
 };
 
 /* The first screen: the visitor picks their trade. Sina chose the street on Jan 1, 2027. */

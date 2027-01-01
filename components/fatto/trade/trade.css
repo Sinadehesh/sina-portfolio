@@ -152,59 +152,73 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-mapstage h2 + p { margin-top: 1.2rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: pretty; }
 .fp.tr .tr-mapstage .fp-h2 { font-size: clamp(2.3rem, 4.1vw, 3.5rem); }
 
-/* ---- 2. Dentists: the chair and the day before ---- */
-.tr-chair { width: min(27rem, 88%, 46svh); overflow: visible; margin-top: 2.2rem; }
+/* ---- 2. Dentists: the chair, and the months on the wall ---- */
+.tr-chair { width: min(25rem, 84%, 42svh); overflow: visible; margin-top: 1.6rem; }
 .tr-chair :is(.tr-steel, .tr-cushion, .tr-armrest) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .tr-steel { stroke: var(--pale); }
 .tr-cushion { stroke: var(--main); }
 .tr-armrest { stroke: var(--main); stroke-width: 14; }
 .tr-lampshade { fill: #fff; stroke: #fff; stroke-width: 10; stroke-linejoin: round; }
 .tr-beam { fill: #fff; opacity: 0; transition: opacity .25s; }
-.tr-chair:is(.is-yes, .is-taken) .tr-beam { opacity: .16; transition-delay: .3s; }
-.tr-patient { fill: #fff; opacity: 0; translate: 0 -5rem; transform-box: fill-box; transform-origin: 50% 50%; }
+:is(.is-ask, .is-back) .tr-beam { opacity: .16; transition-delay: .3s; }
+.tr-patient { fill: #fff; opacity: 0; translate: 6rem 1rem; rotate: 12deg; transform-box: fill-box; transform-origin: 50% 50%; transition: translate .5s cubic-bezier(.5,0,.8,.5), rotate .5s, opacity .2s .3s; }
 .tr-patient text { font: 700 23px var(--font-fredoka); text-anchor: middle; }
 .tr-smile { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
-.is-ask .tr-giulia { opacity: 1; translate: 0 0; }
-.tr-chair:not(.is-yes) .tr-giulia > :is(path:first-child, circle) { fill: none; stroke: #fff; stroke-width: 3.5; stroke-dasharray: 9 8; stroke-linecap: round; }
-.tr-chair:not(.is-yes) .tr-giulia .tr-smile { visibility: hidden; }
-.tr-chair:is(.is-no, .is-offer, .is-moved, .is-taken) .tr-giulia { translate: 6rem 1rem; rotate: 12deg; transition: translate .6s cubic-bezier(.5,0,.8,.5), rotate .6s, opacity .25s .35s; }
-.is-yes .tr-giulia, .is-taken .tr-chen { opacity: 1; translate: 0 0; transition: translate .55s var(--spring), opacity .12s; }
-.is-yes .tr-giulia { animation: tr-sit .55s var(--spring); }
+:is(.is-ask, .is-back) > .tr-drive .tr-patient { opacity: 1; translate: 0 0; rotate: 0deg; transition: none; }
+.is-back > .tr-drive .tr-patient { animation: tr-sit .55s var(--spring); }
+/* The place that waits: only the outline. */
+.tr-empty { fill: none; stroke: #fff; stroke-width: 3.5; stroke-dasharray: 9 8; stroke-linecap: round; opacity: 0; transition: opacity .2s; }
+:is(.is-away, .is-due) > .tr-drive .tr-empty { opacity: 1; }
+/* The calendar on the wall: every month is a page that turns over. */
+.tr-wall { position: relative; width: min(100%, 17rem); margin-top: .8rem; perspective: 600px; }
+.tr-wall::before, .tr-wall::after { content: ""; position: absolute; z-index: 2; top: -.75rem; width: .6rem; height: 1.5rem; border-radius: 1rem; background: var(--main); border: 3px solid var(--ink); }
+.tr-wall::before { left: 22%; }
+.tr-wall::after { right: 22%; }
+.tr-wall b { display: block; padding: 1.15rem .6rem .85rem; background: #fff; color: var(--ink); border-top: .8rem solid var(--main); border-radius: 1rem; text-align: center; font-size: 2.6rem; line-height: 1; transform-origin: 50% 0; }
+.tr-says { font-weight: 650; font-size: 1.1rem; margin-top: .7rem; min-height: 1.5em; }
 .tr-two { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .tr-two .fp-btn { padding-inline: .5rem; text-wrap: balance; }
-.tr-before.is-waiting :is(.tr-chat > p, .fp-btn) { animation-play-state: paused; }
-.tr-before .tr-months { min-height: 5.6rem; }
 @keyframes tr-sit { from { translate: 0 -5rem; } }
 
-/* ---- 2. Gyms: who came, week by week ---- */
+/* ---- 2. A moving picture, and the customer's phone beside it ---- */
 .tr-fine { grid-column: 1 / -1; text-align: center; font-size: .97rem; max-width: 44rem; justify-self: center; text-wrap: balance; min-height: 1.6em; }
-.tr-class, .tr-service { display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 20rem); justify-content: center; align-items: center; gap: 1.6rem clamp(2rem, 5vw, 5rem); }
-.tr-quiet { grid-template-columns: minmax(0, 40rem) minmax(0, 20rem); }
+.tr-service { display: grid; grid-template-columns: minmax(0, 33rem) minmax(0, 20rem); justify-content: center; align-items: center; gap: 1.6rem clamp(2rem, 5vw, 5rem); }
 .tr-deep .tr-handy { color: var(--ink); }
 .tr-deep .tr-handy .fp-btn { --btn: var(--yes); --on-btn: var(--on-yes); }
-.tr-room { background: var(--pale); color: var(--ink); border: 5px solid var(--ink); border-radius: 1.8rem; padding: 1.1rem 1.25rem 1.3rem; }
-.tr-room table { width: 100%; border-collapse: separate; border-spacing: 0 .55rem; table-layout: fixed; }
-.tr-room thead th { font: 600 1.2rem/1 var(--font-fredoka); text-align: center; padding-bottom: .1rem; }
-.tr-room thead th:first-child { width: 25%; padding-left: 1.1rem; text-align: left; font: 650 1rem/1 var(--font-sans); }
-.tr-room tbody :is(th, td) { height: clamp(3.3rem, 8svh, 4.5rem); background: #fff; transition: background-color .35s; }
-.tr-room tbody th { padding-left: 1.1rem; text-align: left; font: 600 1.35rem/1 var(--font-fredoka); border-radius: 1rem 0 0 1rem; }
-.tr-room tbody tr td:nth-child(5) { border-radius: 0 1rem 1rem 0; }
-.tr-visits { display: flex; justify-content: center; gap: .3rem; }
-.tr-visits i { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8rem; }
-.tr-visits .tr-icon { stroke-width: 4; }
-.tr-room .is-quiet :is(th, td) { background: var(--ink); color: #fff; }
-.tr-room .is-quiet .tr-visits i { background: #fff; color: var(--ink); }
-.tr-room tbody td.tr-flag { border-radius: 0 1rem 1rem 0; text-align: center; }
-.tr-flag span { display: inline-block; background: var(--yes); color: var(--on-yes); border-radius: 1.4rem; padding: .5rem 1.1rem; font: 600 1.2rem/1.02 var(--font-fredoka); text-wrap: balance; }
-.tr-room .is-back :is(th, td) { background: #fff; }
-.tr-room .is-back td:nth-child(5) i { background: var(--yes); animation: tr-pop .6s var(--spring); }
+.tr-service .tr-chat { min-height: 11.5rem; }
+.tr-again { grid-column: 1 / -1; justify-self: center; min-height: 44px; }
+.tr-chat > .tr-page-ask { max-width: none; width: 100%; padding: .6rem 0; background: none; font-size: 2rem; line-height: 1.05; font-weight: 700; text-align: center; }
+/* The phone's own reminder: nobody sends it. */
+.tr-chat > .tr-nudge { max-width: none; width: 100%; display: flex; align-items: center; gap: .8rem; padding: .8rem .9rem; border-radius: 1.2rem; background: var(--pale); font-weight: 550; line-height: 1.3; animation: tr-pop .5s var(--spring); transform-origin: 50% 0; }
+.tr-nudge small { display: block; font-size: .85rem; }
+.tr-nudge b { display: block; font: 600 1.25rem/1.15 var(--font-fredoka); }
+.tr-nudge-icon { flex: none; width: 2.7rem; height: 2.7rem; display: grid; place-items: center; border-radius: .8rem; background: var(--mid); color: #fff; font-size: 1.25rem; }
+
+/* ---- 2. Gyms: every visit puts a plate on the bar ---- */
+.tr-member { grid-template-columns: minmax(0, 42rem) minmax(0, 20rem); }
+.tr-barbell { display: block; width: 100%; margin-top: .6rem; }
+.tr-rise { transition: transform .5s var(--spring) .25s; }
+.is-full .tr-rise { transform: translateY(-34px); }
+.tr-hook { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 7 7; opacity: .55; }
+.tr-disc { fill: #fff; stroke: var(--ink); stroke-width: 6; opacity: 0; translate: 0 -9rem; }
+.tr-disc.is-on { opacity: 1; translate: 0 0; transition: translate .42s var(--spring), opacity .08s; }
+.tr-chat > .tr-tick { display: flex; align-items: center; gap: .6rem; background: none; padding: 0; font-weight: 700; }
+.tr-tick .tr-icon { padding: .16em; border-radius: 50%; background: var(--yes); color: var(--on-yes); stroke-width: 3.4; }
+.tr-chat > .tr-won { background: none; padding: 0; font-size: 2.2rem; line-height: 1; font-weight: 700; }
+.tr-chat > .tr-gift { max-width: none; }
+.tr-gift b { font: 600 1.35rem/1.2 var(--font-fredoka); }
+/* The sign at the door is the button. */
+.tr-door { width: 100%; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .1rem .9rem; padding: .75rem 1rem; background: var(--ink); color: #fff; border: var(--line); border-radius: 1.2rem; animation: tr-pop .5s var(--spring); transition: scale .15s; }
+.tr-door:active { scale: .97; }
+.tr-door .tr-icon { grid-row: 1 / 3; grid-column: 1; width: 3.4rem; height: 3.4rem; padding: .35rem; border-radius: .7rem; background: #fff; color: var(--ink); stroke-width: 2; }
+.tr-door span { font-size: .9rem; font-weight: 600; }
+.tr-door b { font-size: 1.35rem; line-height: 1.1; }
+.tr-door-arm { --turn: 62deg; --x: 84%; --y: 52%; }
+
 .tr-chat > p { max-width: 90%; width: fit-content; border-radius: 1.15rem 1.15rem 1.15rem .3rem; background: var(--pale); padding: .7rem 1rem; font-weight: 550; line-height: 1.35; animation: tr-say .45s var(--spring); transform-origin: 0 100%; }
 .tr-chat > p.is-mine { background: var(--mid); color: #fff; border-radius: 1.15rem 1.15rem .3rem 1.15rem; }
-.tr-chat > p.tr-soft { background: none; padding: 0 .3rem; color: color-mix(in srgb, var(--ink) 74%, #fff); }
-.tr-class .tr-chat { min-height: 15.5rem; }
-.tr-chat > p.tr-full { background: none; padding: 0; font-size: 1.9rem; margin-top: auto; font-weight: 700; }
+.tr-chat > p.tr-soft { background: none; padding: 0; color: color-mix(in srgb, var(--ink) 74%, #fff); }
 .tr-reply { position: relative; }
-.tr-class-arm { --turn: 62deg; --x: 78%; --y: 46%; }
 
 /* ---- 2. Garages: two years on the road ---- */
 .tr-drive { display: grid; justify-items: center; gap: .3rem; }
@@ -232,6 +246,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-slot { display: flex; align-items: center; gap: .7rem; text-align: left; background: var(--yes); color: var(--on-yes); border-radius: 1rem; padding: .55rem .9rem; font-size: 1.05rem; line-height: 1.25; animation: tr-pop .5s var(--spring); }
 .tr-slot .tr-icon { font-size: 1.5rem; }
 .tr-slot b { display: block; font: 600 1.25rem/1.1 var(--font-fredoka); }
+.tr-chat > .tr-slot { max-width: none; width: 100%; }
 .tr-service .tr-fine strong { font-size: 1.7rem; animation: tr-pop .5s var(--spring); display: block; }
 
 /* ---- The example website, working inside a phone ---- */
@@ -403,20 +418,9 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-knobs { grid-template-columns: minmax(0, 1fr); gap: .2rem; margin-top: .3rem; }
   .tr-kinds span { padding: .5rem 1.05rem; font-size: 1.05rem; }
   .tr-mapstage .fp-wrap { grid-template-columns: minmax(0, 1fr); }
-  .tr-class, .tr-service { grid-template-columns: minmax(0, 25rem); gap: 1.2rem; }
-  .tr-quiet { grid-template-columns: minmax(0, 30rem); }
-  .tr-room { padding: .6rem .7rem .4rem; }
-  .tr-room table { border-spacing: 0 .35rem; }
-  .tr-room thead th { font-size: 1.05rem; }
-  .tr-room thead th:first-child { font-size: .82rem; padding-left: .2rem; }
-  .tr-room tbody :is(th, td) { height: 2.7rem; }
-  .tr-room tbody th { font-size: 1.1rem; padding-left: .7rem; }
-  .tr-visits { gap: .12rem; }
-  /* Three visits always leave a gap before the next week. */
-  .tr-visits i { flex: none; width: clamp(.76rem, 3.9vw, 1.15rem); height: clamp(.76rem, 3.9vw, 1.15rem); font-size: clamp(.42rem, 2.1vw, .6rem); }
-  .tr-flag span { font-size: 1rem; padding: .3rem .8rem; border-radius: 1rem; max-width: 7.6rem; }
+  .tr-service { grid-template-columns: minmax(0, 25rem); gap: 1.2rem; }
   .tr-deep .tr-chat { min-height: 9.5rem; }
-  .tr-class .tr-chat { min-height: 13.4rem; }
+  .tr-service .tr-chat { min-height: 8.6rem; }
 
   /* The phone rises from the bottom edge of its section. */
   .tr-stage.tr-play { padding-bottom: 0; }
@@ -462,6 +466,8 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 
 /* ---- Motion ---- */
 @media (prefers-reduced-motion: no-preference) {
+  .tr-wall b { animation: tr-turn .22s ease-out; }
+  .is-due .tr-handy { animation: tr-buzz .3s linear 2; }
   .tr-mark-hand { animation: tr-tap-dot 1.1s var(--out) .2s backwards; }
   .tr-search span { animation: tr-type calc(var(--n) * 42ms) steps(var(--n)) .35s backwards; }
   .tr-pins li { animation: tr-fall .75s var(--out) calc(1.1s + var(--i) * .13s) backwards; }
@@ -474,6 +480,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 @keyframes tr-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes tr-fall { from { translate: 0 -45rem; } 62% { translate: 0 0; } 78% { translate: 0 -.9rem; } }
 @keyframes tr-buzz { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+@keyframes tr-turn { from { transform: rotateX(-68deg); } }
 @keyframes tr-in { from { opacity: 0; translate: 0 .5rem; } }
 @keyframes tr-pop { from { scale: .6; opacity: 0; } }
 @keyframes tr-say { from { scale: .4; opacity: 0; } }

@@ -22,17 +22,17 @@
 .tr-board span { font-weight: 700; font-size: max(.95rem, 3.4cqw); line-height: 1.2; }
 .tr-board b { font-size: min(10.5cqw, 4rem); line-height: 1; white-space: nowrap; }
 
-/* The fronts. Every place fills in its turn. */
+/* The fronts. Every place changes in its turn. */
 .fr { --glow: #ffd766; --tail: #e63946; display: block; width: 100%; }
 .fr-glass { fill: var(--mid); transition: fill .12s calc(var(--k) * 60ms); }
-.fr-who { transform: translateY(56px); transition: transform .3s cubic-bezier(.5,0,.8,.5) calc(var(--k) * 40ms); }
-.fr-gym .fr-who { transform: translateY(70px) scale(.6); opacity: 0; transition: transform .3s cubic-bezier(.5,0,.8,.5) calc(var(--k) * 40ms), opacity 0s calc(.3s + var(--k) * 40ms); }
-.fr-garage .fr-who { transform: translateY(190px) scale(1.3); transform-origin: 56px 100%; }
-.is-in .fr-glass, .is-changed .fr-glass { fill: var(--glow); }
-.is-in .fr-who, .is-changed .fr-who { transform: none; opacity: 1; transition: transform .55s var(--spring) calc(var(--k) * 60ms + 40ms); }
-.is-changed .fr-garage .fr-who { transition: transform .6s var(--out) calc(var(--k) * 160ms); }
-.fr-slats { transform: translateY(-101%); transform-box: fill-box; transition: transform .45s cubic-bezier(.5,0,.8,.5); }
-.is-changed .fr-slats { transform: none; transition: transform .5s cubic-bezier(.5,0,.3,1.25); }
+.fr-who { transform: translateY(var(--hide, 56px)); transition: transform .3s cubic-bezier(.5,0,.8,.5) calc(var(--k) * 40ms); }
+.fr-gym .fr-who { transform: scale(.3); transform-origin: 0 276px; opacity: 0; transition: transform .25s cubic-bezier(.5,0,.8,.5) calc(var(--k) * 40ms), opacity 0s calc(.25s + var(--k) * 40ms); }
+.is-changed .fr-glass { fill: var(--glow); }
+.is-changed .fr-who { transform: none; opacity: 1; transition: transform .55s var(--spring) calc(var(--k) * 60ms + 40ms); }
+/* Shutters: the practice's come down, the garage's go up. */
+.fr-slats { transform-box: fill-box; }
+.fr-dentist .fr-slats, .is-changed .fr-garage .fr-slats { transform: translateY(-101%); transition: transform .45s cubic-bezier(.5,0,.3,1) calc(var(--k, 0) * 90ms); }
+.fr-garage .fr-slats, .is-changed .fr-dentist .fr-slats { transform: none; transition: transform .5s cubic-bezier(.5,0,.3,1.25) calc(var(--k, 0) * 60ms); }
 
 /* The chat under it. */
 .tr-talk .tr-chat { min-height: 0; padding: 0; }

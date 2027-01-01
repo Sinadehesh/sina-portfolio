@@ -14,7 +14,7 @@
 // anything else (a T-shirt, a towel) is a prize promotion with written rules
 // and a deposit (DPR 430/2001). See docs/phone-cards.md.
 
-import { plusDays } from "./when.js";
+import { plusDays, plusMonths } from "./when.js";
 
 /** What the card's page is called. Dentists have none: no loyalty offers for health care (L. 145/2018, art. 1, c. 525). */
 export const PLACE = { gym: "tessera", hotel: "tessera", garage: "libretto" };
@@ -30,11 +30,6 @@ export const AGAIN = { check: 24, service: 12 };
 
 /** One line of text without hidden characters, at most n letters. */
 export const oneLine = (x, n) => [...String(x ?? "").replace(/[\p{C}\p{Z}]+/gu, " ").trim()].slice(0, n).join("").trim();
-/** "2027-01" and 12 -> "2028-01" */
-export function plusMonths(month, n) {
-  const [y, m] = month.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
-}
 const DATE = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const realDay = (d) => DATE.test(d) && plusDays(d, 0) === d;
 

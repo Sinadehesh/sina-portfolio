@@ -8,27 +8,25 @@ import Knobs from "./Knobs";
 import { fit, Scene, weigh } from "./Load";
 import { Person } from "./People";
 
-const WEEKS = 44;
-/** A week has about fifty appointments, and ten people stand for them. These places empty first. */
-const ORDER = [8, 3, 5, 1];
+/** Of every ten people, four had no check-up in the last year: these places are empty. */
+const EMPTY = [1, 3, 5, 8];
 
 const LOOKS = [0, 3, 1, 2, 0, 1, 2, 0, 3, 1];
 
-/** Dentists: the dentist under the tooth, and below them the ten who booked. One chair stays empty. */
+/** Dentists: the dentist under the tooth, and below them ten people. Four skip their check-up, and that is the weight. */
 export default function EmptyChairs({ copy, plate, lang }: { copy: Said<typeof emptyChairs>; plate: string; lang: FattoLang }) {
-  const [v, setV] = useState({ missed: 5, worth: 80 });
-  const total = v.missed * v.worth * WEEKS;
+  const [v, setV] = useState({ missed: 200, worth: 80 });
+  const total = v.missed * v.worth;
   const sum = fattoEuro(total, lang);
   const each = `−${fattoEuro(v.worth, lang)}`;
-  const empty = ORDER.slice(0, Math.max(1, Math.round(v.missed / 5)));
   return (
     <div className="tr-lead">
       <div className="tr-sky">
-        <Scene tall={460} load={weigh(total, 1320, 264000)} front={
+        <Scene tall={460} load={weigh(total, 1000, 200000)} front={
           <>
             <path d="M-900 252H1300V900H-900Z" fill="var(--pale)" stroke="var(--ink)" strokeWidth="8" />
             {copy.names.map((name, i) => {
-              const gone = empty.includes(i);
+              const gone = EMPTY.includes(i);
               return (
                 <g key={name} transform={`translate(${8 + (i % 5) * 77.5} ${i < 5 ? 268 : 359})`} className={gone ? "tr-seat is-empty" : "tr-seat"}>
                   <path className="tr-hole" d="M6 66V34a26 26 0 0 1 52 0v32" stroke="var(--ink)" strokeWidth="5" strokeDasharray="2 10" />
@@ -54,7 +52,7 @@ export default function EmptyChairs({ copy, plate, lang }: { copy: Said<typeof e
         <p className="sr-only" aria-live="polite">{`${sum} ${plate.toLowerCase()} ${copy.toll}.`}</p>
         <Knobs
           knobs={[
-            { id: "missed", label: copy.knobs.missed, value: v.missed, shown: String(v.missed), min: 1, max: 20, step: 1 },
+            { id: "missed", label: copy.knobs.missed, value: v.missed, shown: String(v.missed), min: 10, max: 1000, step: 10 },
             { id: "worth", label: copy.knobs.worth, value: v.worth, shown: fattoEuro(v.worth, lang), min: 30, max: 300, step: 10 },
           ]}
           onChange={(id, value) => setV({ ...v, [id]: value })}

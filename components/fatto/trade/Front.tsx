@@ -5,16 +5,16 @@ import { Person } from "./People";
 
 /**
  * The visitor's website, drawn as the front of their business: 390 by 300, with room for the sign at the top.
- * One message changes it: the hotel lights up, the bikes fill, the cars roll in, the shutters come down.
- * "fr-spot" is a place that fills in its own turn (--k); "is-in" is taken from the start. Motion: front.css.
+ * One message changes it: the hotel opens for the season, a class fills the room, the garage opens on a Saturday, the
+ * practice closes. "fr-spot" is a place that changes in its own turn (--k). Motion: front.css.
  */
-const turn = (k: number) => ({ "--k": k }) as CSSProperties;
+const turn = (k: number, hide?: string) => ({ "--k": k, "--hide": hide }) as CSSProperties;
 
-/** Window by window: where it is, when it lights up (none: a guest is already there) and who looks out. */
-const ROOMS: [number, number, number | null, number][] = [
-  [65, 110, 3, 1], [135, 110, null, 0], [205, 110, 6, 2], [275, 110, 1, 3],
-  [65, 172, 5, 2], [135, 172, 2, 3], [205, 172, null, 1], [275, 172, 7, 0],
-  [65, 234, 0, 0], [275, 234, 4, 2],
+/** Window by window: where it is, when it lights up and who looks out. */
+const ROOMS: [number, number, number, number][] = [
+  [65, 110, 4, 1], [135, 110, 6, 0], [205, 110, 7, 2], [275, 110, 3, 3],
+  [65, 172, 2, 2], [135, 172, 5, 3], [205, 172, 1, 1], [275, 172, 7, 0],
+  [65, 234, 3, 0], [275, 234, 1, 2],
 ];
 const PANE = "M0 52V24a25 25 0 0 1 50 0v28Z";
 
@@ -25,42 +25,44 @@ function Hotel() {
       <path d="M38 320V58H352V320Z" fill="var(--main)" />
       <clipPath id="fr-pane"><path d={PANE} /></clipPath>
       {ROOMS.map(([x, y, k, look], i) => (
-        <g key={i} transform={`translate(${x} ${y})`} className={`fr-spot ${k === null ? "is-in" : ""}`} style={turn(k ?? 0)}>
+        <g key={i} transform={`translate(${x} ${y})`} className="fr-spot" style={turn(k)}>
           <path className="fr-glass" d={PANE} />
           <g clipPath="url(#fr-pane)"><g className="fr-who"><g transform="translate(3 8) scale(.69)"><Person look={look} /></g></g></g>
           <path d={PANE} stroke="var(--ink)" strokeWidth="5" />
         </g>
       ))}
-      <path d="M155 320V270a40 36 0 0 1 80 0v50Z" fill="var(--glow)" stroke="var(--ink)" strokeWidth="6" />
-      <g transform="translate(141 200) scale(.4)"><Receptionist /></g>
+      {/* The door opens first, with the receptionist in it. */}
+      <clipPath id="fr-entry"><path d="M155 300V270a40 36 0 0 1 80 0v30Z" /></clipPath>
+      <g className="fr-spot" style={turn(0, "80px")}>
+        <path className="fr-glass" d="M155 320V270a40 36 0 0 1 80 0v50Z" />
+        <g clipPath="url(#fr-entry)"><g className="fr-who"><g transform="translate(141 200) scale(.4)"><Receptionist /></g></g></g>
+        <path d="M155 320V270a40 36 0 0 1 80 0v50Z" stroke="var(--ink)" strokeWidth="6" />
+      </g>
       <path d="M133 300H257" stroke="var(--ink)" strokeWidth="9" />
     </>
   );
 }
 
-/** Bike by bike: where it stands, when it is taken (none: somebody is already on it) and by whom. */
-const BIKES: [number, number | null, number][] = [[39, 1, 2], [117, null, 3], [195, 0, 1], [273, 3, 0], [351, 2, 2]];
+/** Mat by mat: where it lies, when somebody sits down on it and who. */
+const MATS: [number, number, number, string][] = [[49, 2, 2, "#fff"], [122, 3, 3, "var(--pale)"], [195, 0, 1, "#fff"], [268, 1, 0, "var(--pale)"], [341, 4, 2, "#fff"]];
 
+/** A room with a bar along the wall. When the class is on the timetable, everybody is on their mat with their arms up. */
 function Gym() {
   return (
     <>
       <path d="M-20-20H410V320H-20Z" fill="var(--btn)" />
-      <path d="M-20 256H410V320H-20Z" fill="var(--ink)" />
-      {BIKES.map(([x, k, look], i) => (
-        <g key={x} transform={`translate(${x} 198)`} className={`fr-spot ${k === null ? "is-in" : ""}`} style={turn(k ?? 0)}>
+      <path d="M-20 196H410" stroke="var(--ink)" strokeWidth="17" /><path d="M-20 196H410" stroke="#fff" strokeWidth="5" />
+      <path d="M-20 240H410V320H-20Z" fill="var(--ink)" />
+      {MATS.map(([x, k, look, shirt]) => (
+        <g key={x} transform={`translate(${x} 0)`} className="fr-spot" style={turn(k)}>
+          <path d="M-22 258H22L33 290H-33Z" fill="var(--pale)" />
           <g className="fr-who">
-            <path d="M-30 60V16a20 20 0 0 1 20-20h20a20 20 0 0 1 20 20v44Z" fill={i % 2 ? "var(--pale)" : "#fff"} stroke="var(--ink)" strokeWidth="6" />
-            <g transform="translate(-28 -58) scale(.88)"><Person look={look} /></g>
+            <path d="M-12 226C-40 204-33 158-4 128M12 226C40 204 33 158 4 128" stroke="var(--ink)" strokeWidth="20" />
+            <path d="M-12 226C-40 204-33 158-4 128M12 226C40 204 33 158 4 128" stroke="#fff" strokeWidth="9" />
+            <path d="M-19 268V230c0-9 8-14 19-14s19 5 19 14v38Z" fill={shirt} stroke="var(--ink)" strokeWidth="6" />
+            <path d="M-31 272c0-10 14-15 31-15s31 5 31 15c0 7-12 9-31 9s-31-2-31-9Z" fill="var(--btn)" stroke="var(--ink)" strokeWidth="6" />
+            <g transform="translate(-23 164) scale(.72)"><Person look={look} /></g>
           </g>
-          {/* From the front: bars with grips, a wheel, two pedals and a foot. */}
-          {[["var(--ink)", 0], ["#fff", 1]].map(([color, inner]) => (
-            <g key={color} stroke={color as string}>
-              <path d="M0 14V84" strokeWidth={inner ? 13 : 24} />
-              <path d="M-22 92H22" strokeWidth={inner ? 6 : 17} />
-              <path d="M-17 50v10M17 64v10M-17 60H0M0 64H17" strokeWidth={inner ? 5 : 15} />
-              <path d="M-29-2v6a9 9 0 0 0 9 9h40a9 9 0 0 0 9-9v-6" strokeWidth={inner ? 6 : 17} />
-            </g>
-          ))}
         </g>
       ))}
     </>
@@ -78,19 +80,21 @@ const Car = ({ paint }: { paint: string }) => (
   </g>
 );
 
-/** Three bays. In the middle one the mechanic waits, and stays there behind the car. */
+/** Three bays behind three shutters: two cars, and the mechanic with the spanner in the middle. */
 function Garage() {
-  const bays: [number, string, number | null][] = [[14, "#fff", null], [139, "var(--yes)", 0], [264, "var(--main)", 1]];
+  const bays: [number, string | null][] = [[14, "#fff"], [139, null], [264, "var(--yes)"]];
   return (
     <>
       <path d="M-20-20H410V320H-20Z" fill="var(--main)" />
       <path d="M-20 284H410V320H-20Z" fill="var(--mid)" />
-      <clipPath id="fr-bay"><path d="M0 0H112V200H0Z" /></clipPath>
-      {bays.map(([x, paint, k]) => (
-        <g key={x} transform={`translate(${x} 124)`} className={`fr-spot ${k === null ? "is-in" : ""}`} style={turn(k ?? 0)}>
+      <clipPath id="fr-bay"><path d="M0 22H112V160H0Z" /></clipPath>
+      {bays.map(([x, paint], k) => (
+        <g key={x} transform={`translate(${x} 124)`} className="fr-spot" style={turn(k)}>
           <path d="M0 160V0H112V160Z" fill="var(--deep)" />
-          {k === 0 && <g clipPath="url(#fr-bay)"><g transform="translate(-18 24) scale(.5)"><Shoulders /><Mechanic /></g></g>}
-          <g clipPath="url(#fr-bay)"><g className="fr-who"><g transform="translate(6 72)"><Car paint={paint} /></g></g></g>
+          <g clipPath="url(#fr-bay)">
+            {paint ? <g transform="translate(6 64)"><Car paint={paint} /></g> : <g transform="translate(-28 40) scale(.58)"><Shoulders /><Mechanic /></g>}
+            <g transform="translate(0 4)"><Slats w={112} h={156} /></g>
+          </g>
           <path d="M0 11H112" stroke="var(--pale)" strokeWidth="22" strokeLinecap="butt" />
           <path d="M4 7H108M4 16H108" stroke="var(--ink)" strokeWidth="3" />
           <path d="M0 160V0H112V160" stroke="var(--ink)" strokeWidth="8" strokeLinecap="butt" />
