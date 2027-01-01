@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Said, Trade, TradeId, tradeUi } from "@/lib/fatto-trades";
 import Front from "./Front";
 import { useTimers } from "./hooks";
@@ -23,18 +23,23 @@ export default function MessageTool({ id, copy, ui }: {
   const [phase, setPhase] = useState<Phase>("ask");
   const [started, setStarted] = useState(false);
   const { after, clear } = useTimers();
-  const yes = useRef<HTMLButtonElement>(null);
+  /** The button on screen, YES or the next message: each press takes it away, so the next one takes over the focus. */
+  const button = useRef<HTMLButtonElement>(null);
   const board = useRef<HTMLDivElement>(null);
   const flyer = useRef<HTMLSpanElement>(null);
   const ask = copy.asks[round];
   const changed = (phase === "done") === (round === 0);
 
+  useEffect(() => {
+    if (started && (phase === "ask" || phase === "done")) button.current?.focus({ preventScroll: true });
+  }, [started, phase]);
+
   const send = () => {
     const middle = (el: HTMLElement) => { const b = el.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; };
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setStarted(true);
-    if (still || !yes.current || !board.current || !flyer.current) { setPhase("done"); return; }
-    const [from, to, home] = [middle(yes.current), middle(board.current), middle(flyer.current)];
+    if (still || !button.current || !board.current || !flyer.current) { setPhase("done"); return; }
+    const [from, to, home] = [middle(button.current), middle(board.current), middle(flyer.current)];
     const at = (p: number[], more: string) => `translate(${p[0] - home[0]}px, ${p[1] - home[1]}px) ${more}`;
     flyer.current.animate(
       [{ transform: at(from, "scale(1)"), visibility: "visible" }, { transform: at(to, "rotate(-14deg) scale(1.5)"), visibility: "visible" }],
@@ -78,8 +83,8 @@ export default function MessageTool({ id, copy, ui }: {
           {(phase === "yes" || phase === "done") && <li className="is-mine">{ui.yes}</li>}
           {phase === "done" && <li className="tr-fatto"><b className="fp-title">Fatto!</b>{ui.done && <span>{ui.done}</span>}</li>}
         </ol>
-        {phase === "ask" && <button ref={yes} type="button" className="fp-btn tr-yes" onClick={send}>{ui.yes}</button>}
-        {phase === "done" && <button type="button" className="tr-next" onClick={next}>{copy.asks[1 - round].say}<Icon name="send" /></button>}
+        {phase === "ask" && <button ref={button} type="button" className="fp-btn tr-yes" onClick={send}>{ui.yes}</button>}
+        {phase === "done" && <button ref={button} type="button" className="tr-next" onClick={next}>{copy.asks[1 - round].say}<Icon name="send" /></button>}
       </div>
       <span ref={flyer} className="tr-flyer" aria-hidden="true">{ui.yes}</span>
     </div>
