@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 /* Thick, round, one-colour icons for the trade pages. All on a 24 by 24 grid. */
 const ICONS = {
   pin: <><path d="M12 21.5s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12Z" /><circle cx="12" cy="9.5" r="2.3" /></>,
-  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.4 2" /></>,
+  /* The sign on a shop door: open or closed. */
+  sign: <><path d="M12 3.6 6.4 9.4M12 3.6l5.6 5.8M8 14.5h8" /><rect x="2.8" y="9.4" width="18.4" height="10.2" rx="2.6" /></>,
   tooth: <path d="M12 6C10.4 4.9 8.9 4 7.3 4 4.9 4 3.4 6 3.4 8.6c0 2.6 1.1 3.9 1.6 6 .5 2.3.7 5.9 2.4 5.9 2 0 1.7-5.3 4.6-5.3s2.6 5.3 4.6 5.3c1.7 0 1.9-3.6 2.4-5.9.5-2.1 1.6-3.4 1.6-6C20.6 6 19.1 4 16.7 4 15.1 4 13.6 4.9 12 6Z" />,
   parking: <><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><path d="M9.5 17V7h3.3a3.2 3.2 0 0 1 0 6.4H9.5" /></>,
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 2.7 4 5.7 4 9s-1 6.3-4 9c-3-2.7-4-5.7-4-9s1-6.3 4-9Z" /></>,

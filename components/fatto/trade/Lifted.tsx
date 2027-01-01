@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import type { TradeId } from "@/lib/fatto-trades";
 import { POINT } from "./Arm";
-import { BigCar, Cloche, Dentist, Lifter, Mechanic, Plates, Receptionist, Tooth } from "./Giants";
+import { BigCar, Cloche, Dentist, Lifter, Mechanic, Plates, Receptionist, Shoulders, Tooth } from "./Giants";
 import { useSeen } from "./hooks";
 
 /**
@@ -11,11 +11,10 @@ import { useSeen } from "./hooks";
  * it at the top of the page. It happens once, when the visitor gets here. Without numbers: what is lifted is the
  * work, not a sum anybody can promise. The sign with the visitor's name (children) stands in front.
  */
-const SHOULDERS = "M76 340V212c0-20 14-32 32-32h80c18 0 32 12 32 32v128Z";
 const WHO: Record<TradeId, ReactNode> = {
-  hotel: <g transform="translate(-8 62) scale(.92)"><path className="k" transform="translate(-14 22)" d={SHOULDERS} fill="var(--mid)" /><Receptionist /></g>,
+  hotel: <g transform="translate(-8 62) scale(.92)"><g transform="translate(-14 22)"><Shoulders /></g><Receptionist /></g>,
   dentist: <g transform="translate(-16 42) scale(.9)"><Dentist /></g>,
-  garage: <g transform="translate(-22 80) scale(.88)"><path className="k" d={SHOULDERS} fill="var(--mid)" /><Mechanic /></g>,
+  garage: <g transform="translate(-22 80) scale(.88)"><Shoulders /><Mechanic /></g>,
   gym: <g transform="translate(-34 136) scale(.84)"><Lifter free /></g>,
 };
 /** Each weight hangs from the point that rests on the fingertip, which is 0,0. */

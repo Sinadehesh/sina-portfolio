@@ -55,7 +55,7 @@ const DRAWN: Record<GiantId, (words: Words) => ReactNode> = {
   /* A mechanic with the head through a tyre and the spanner between the teeth. */
   garage: () => (
     <>
-      <path className="k g-body" d="M76 300v-88c0-20 14-32 32-32h80c18 0 32 12 32 32v88Z" fill="var(--mid)" />
+      <g className="g-body"><Shoulders /></g>
       <g className="g-load">
         <path d="M104 4A108 113 0 0 0 104 230H146A108 113 0 0 0 146 4Z" fill="var(--ink)" />
         <path d="M34 30l36 16M11 58l40 9M-3 94l42 3M-4 130l42-1M6 166l40-6M30 200l38-14" stroke="var(--sky, var(--main))" strokeWidth="10" strokeLinecap="butt" />
@@ -142,6 +142,9 @@ export const BigCar = ({ children }: { children?: ReactNode }) => (
     </g>
   </>
 );
+
+/** Work clothes, for an owner who is only a head: they go under the mechanic's. */
+export const Shoulders = () => <path className="k" d="M76 300v-88c0-20 14-32 32-32h80c18 0 32 12 32 32v88Z" fill="var(--mid)" />;
 
 /* The owners alone, for the pictures where nothing weighs on them or something else does. */
 export const Dentist = ({ children }: { children?: ReactNode }) => (

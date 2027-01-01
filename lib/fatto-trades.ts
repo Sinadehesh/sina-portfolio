@@ -58,7 +58,6 @@ export interface Trade {
   title: Text;
   description: Text;
   /** When somebody looks for this business on the map. */
-  time: string;
   hero: { title: [Text, Text]; lede: Text };
   map: {
     title: Text;
@@ -141,7 +140,7 @@ export const tradeUi = {
     plus: t("Tutto il pacchetto prima, più:", "Everything in the one before, plus:"),
     open: t("Guarda cosa c’è", "See what’s inside"),
     trial: t("Provalo", "Try it"),
-    choose: t("Comincia con una demo gratis", "Start with a free demo"),
+    choose: t("Prova la demo gratis", "Start with a free demo"),
     extras: t(
       "Inserzioni e costi dei messaggi WhatsApp si pagano a parte. Te li dico prima di iniziare.",
       "Ads and WhatsApp message fees are paid separately. I tell you the cost before we start.",
@@ -193,7 +192,7 @@ const BRANCHES = {
   name: t("Fino a 3 sedi", "Up to 3 locations"),
   detail: t("Un sito e una scheda Google per ognuna", "A website and a Google listing for each one"),
 };
-const CLOCK = t("Oggi", "Today");
+const TODAY = t("Oggi", "Today");
 const NOBODY = t("non si sa", "unknown");
 const CALL = { act: t("Chiama", "Call"), wait: t("Squilla…", "Ringing…") };
 
@@ -209,7 +208,6 @@ const dentist: Trade = {
     "Sito informativo, scheda Google curata e orari che cambi con un messaggio. Per studi dentistici, senza promozioni. Demo gratuita.",
     "An informative website, a well-kept Google listing and opening hours you change with a message. For dental practices in Italy. Free demo.",
   ),
-  time: "14:30",
   hero: {
     title: [t("Dieci prenotano.", "Ten book."), t("Nove vengono.", "Nine turn up.")],
     lede: t(
@@ -229,7 +227,7 @@ const dentist: Trade = {
     places: [
       {
         rows: [
-          { icon: "clock", label: CLOCK, value: t("orari non indicati", "no hours listed") },
+          { icon: "sign", label: TODAY, value: t("orari non indicati", "no hours listed") },
           { icon: "tooth", label: t("Urgenze", "Emergencies"), value: NOBODY },
           { icon: "parking", label: t("Parcheggio", "Parking"), value: NOBODY },
         ],
@@ -238,7 +236,7 @@ const dentist: Trade = {
       },
       {
         rows: [
-          { icon: "clock", label: CLOCK, value: t("orari del 2023", "hours from 2023") },
+          { icon: "sign", label: TODAY, value: t("orari del 2023", "hours from 2023") },
           { icon: "globe", label: t("Sito", "Website"), value: t("non si apre", "won’t open") },
           { icon: "phone", label: t("Telefono", "Phone"), value: t("un vecchio numero", "an old number") },
         ],
@@ -247,7 +245,7 @@ const dentist: Trade = {
       },
       {
         rows: [
-          { icon: "clock", label: CLOCK, value: t("aperto fino alle 19", "open until 7 pm"), ok: true },
+          { icon: "sign", label: TODAY, value: t("aperto fino alle 19", "open until 7 pm"), ok: true },
           { icon: "tooth", label: t("Urgenze", "Emergencies"), value: t("sì, chiama prima", "yes, call first"), ok: true },
           { icon: "parking", label: t("Parcheggio", "Parking"), value: t("nel cortile", "in the courtyard"), ok: true },
         ],
@@ -369,7 +367,6 @@ const garage: Trade = {
     "Sito, scheda Google curata e prezzi che cambi con un messaggio. Per officine e concessionarie. Demo gratuita.",
     "A website, a well-kept Google listing and prices you change with a message. For garages and car dealers in Italy. Free demo.",
   ),
-  time: "17:00",
   hero: {
     title: [t("Un’auto spende €800 l’anno.", "A car spends €800 a year."), t("Da te?", "With you?")],
     lede: t(
@@ -389,7 +386,7 @@ const garage: Trade = {
     places: [
       {
         rows: [
-          { icon: "clock", label: CLOCK, value: t("orari non indicati", "no hours listed") },
+          { icon: "sign", label: TODAY, value: t("orari non indicati", "no hours listed") },
           { icon: "wrench", label: t("Marche", "Makes"), value: NOBODY },
           { icon: "calendar", label: t("Primo posto", "Next slot"), value: NOBODY },
         ],
@@ -407,7 +404,7 @@ const garage: Trade = {
       },
       {
         rows: [
-          { icon: "clock", label: CLOCK, value: t("aperta fino alle 18:30", "open until 6:30 pm"), ok: true },
+          { icon: "sign", label: TODAY, value: t("aperta fino alle 18:30", "open until 6:30 pm"), ok: true },
           { icon: "wrench", label: t("Marche", "Makes"), value: t("tutte, anche ibride", "all, hybrids too"), ok: true },
           { icon: "calendar", label: t("Primo posto", "Next slot"), value: t("oggi alle 17:30", "today at 5:30 pm"), ok: true },
         ],
@@ -524,7 +521,6 @@ const gym: Trade = {
     "Prove prenotate con un tocco, corsi sempre aggiornati e un messaggio a chi non viene da due settimane. Per palestre e studi. Demo gratuita.",
     "Trials booked in one tap, classes always up to date and a message to people who haven’t come for two weeks. For gyms and studios in Italy. Free demo.",
   ),
-  time: "19:00",
   hero: {
     title: [t("Gennaio riempie.", "January fills your gym."), t("Marzo svuota.", "March empties it.")],
     lede: t(
@@ -546,7 +542,7 @@ const gym: Trade = {
         rows: [
           { icon: "calendar", label: t("Corsi", "Classes"), value: t("una foto del 2023", "a photo from 2023") },
           { icon: "euro", label: t("Prezzi", "Prices"), value: t("chiedere in sede", "ask at the desk") },
-          { icon: "clock", label: CLOCK, value: t("orari non indicati", "no hours listed") },
+          { icon: "sign", label: TODAY, value: t("orari non indicati", "no hours listed") },
         ],
         act: t("Ci vado", "I’ll go there"),
         wait: t("Ci vai…", "On your way…"),
@@ -684,7 +680,6 @@ const hotel: Trade = {
     "Un sito in quattro lingue con una pagina per ogni camera, la scheda Google curata e le richieste che arrivano a te. Per hotel, B&B e ostelli. Demo gratuita.",
     "A website in four languages with a page for every room, a well-kept Google listing and requests that come straight to you. For hotels, B&Bs and hostels in Italy. Free demo.",
   ),
-  time: "22:00",
   hero: {
     title: [t("La stanza è tua.", "It’s your room."), t("Anche la prenotazione.", "Make it your booking.")],
     lede: t(
@@ -956,7 +951,10 @@ export const carYear = {
   ),
 };
 
-/** Gyms: the people who come, and the one who has stopped. */
+/**
+ * Gyms: the people who come, and the one who has stopped. Two visits a week or more in the first 12 weeks: 21.9 months
+ * (median), fewer than 0.8: 11.4 (the same HFA report as above).
+ */
 export const visitBoard = {
   names: ["Giulia", "Omar", "Marco", "Sara", "Elena"],
   week: t("Settimana", "Week"),
@@ -972,8 +970,8 @@ export const visitBoard = {
   back: t("Marco è tornato.", "Marco is back."),
   again: t("Ricomincia", "Start again"),
   note: t(
-    "Chi viene due volte a settimana resta iscritto quasi il doppio: 22 mesi invece di 11. Esempio: il messaggio arriva solo a chi ti ha detto sì, e tornare dipende da loro.",
-    "People who come twice a week stay almost twice as long: 22 months instead of 11. This is an example: the message only goes to people who said yes, and coming back is up to them.",
+    "Chi all’inizio viene almeno due volte a settimana resta iscritto circa 22 mesi, chi viene meno di una volta 11 (Health & Fitness Association, 2026). Esempio: il messaggio arriva solo a chi ti ha detto sì, e tornare dipende da loro.",
+    "Members who start with two visits a week or more stay about 22 months, those who come less than once a week 11 (Health & Fitness Association, 2026). Example: the message only goes to people who said yes, and coming back is up to them.",
   ),
 };
 

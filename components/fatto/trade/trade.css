@@ -51,7 +51,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-head { max-width: 50rem; margin: 0 auto clamp(1.8rem, 3.5vw, 3rem); text-align: center; }
 .fp.tr .fp-h2 { white-space: pre-line; font-size: clamp(2.3rem, 5.2vw, 4.1rem); line-height: 1.02; letter-spacing: -.02em; }
 .tr-head p { margin: 1rem auto 0; max-width: 42em; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: balance; }
-.tr-small { margin: 1.8rem auto 0; max-width: 46rem; text-align: center; font-size: .97rem; }
+.tr-small { margin: 1.8rem auto 0; max-width: 46rem; text-align: center; text-wrap: pretty; font-size: .97rem; }
 @media (max-width: 799px) { .tr-hero { --bar: 4rem; } .tr-mark-logo { width: 5.8rem; } .tr-stage { scroll-margin-top: -1.05rem; } .tr-demo { padding-top: 1.9rem; } }
 @media (min-width: 900px) and (min-height: 700px) {
   .tr-stage { min-height: min(100svh, 56rem); display: grid; align-content: center; padding-block: clamp(2.6rem, 6svh, 5rem); }
@@ -86,8 +86,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-river-bank { stroke: #fff; fill: none; }
 .tr-river { stroke: var(--water); fill: none; }
 
-.tr-search { position: absolute; z-index: 4; top: 1.25rem; left: 1.25rem; max-width: calc(100% - 2.5rem); display: flex; align-items: center; gap: .55rem; background: #fff; border: var(--line); border-radius: 99px; padding: .4rem 1.2rem .4rem .4rem; font-weight: 650; }
-.tr-search b { font: 600 1.05rem/1 var(--font-fredoka); background: var(--ink); color: #fff; border-radius: 99px; padding: .6rem .8rem; }
+.tr-search { position: absolute; z-index: 4; top: 1.25rem; left: 1.25rem; max-width: calc(100% - 2.5rem); display: flex; align-items: center; gap: .55rem; background: #fff; border: var(--line); border-radius: 99px; padding: .8rem 1.3rem .8rem 1rem; font-weight: 650; }
 .tr-search span { white-space: nowrap; }
 
 /* Where the three places stand. The hand points at the first one. */
@@ -105,7 +104,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-pins .is-off .tr-drop { background: color-mix(in srgb, var(--ink) 34%, #fff); }
 .tr-pins .is-off .tr-name { text-decoration: line-through 2px; }
 .tr-pins .is-ringing .tr-drop { animation: tr-buzz .32s linear 4; }
-.tr-prompt { position: absolute; z-index: 3; left: 50%; bottom: 1.6rem; translate: -50% 0; width: max-content; max-width: calc(100% - 2.5rem); text-align: center; font: 600 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--font-fredoka); background: #fff; border: var(--line); border-radius: 99px; padding: .8rem 1.5rem; transition: opacity .2s, visibility 0s .2s; }
+.tr-prompt { position: absolute; z-index: 3; left: 50%; bottom: 1.6rem; translate: -50% 0; width: max-content; max-width: calc(100% - 2.5rem); text-align: center; text-wrap: balance; font: 600 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--font-fredoka); background: #fff; border: var(--line); border-radius: 99px; padding: .8rem 1.5rem; transition: opacity .2s, visibility 0s .2s; }
 .tr-prompt.is-gone { opacity: 0; visibility: hidden; }
 
 .tr-call { position: absolute; z-index: 5; left: 1.25rem; bottom: 1.25rem; width: min(100% - 2.5rem, 25.5rem); background: #fff; border: var(--line); border-radius: 1.6rem; padding: 1.25rem 1.35rem 1.35rem; translate: 0 calc(100% + 2rem); visibility: hidden; transition: translate .35s cubic-bezier(.5,0,.8,.4), visibility 0s .35s, background-color .25s; }

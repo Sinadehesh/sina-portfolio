@@ -11,8 +11,7 @@ import { Icon, type IconName } from "./icons";
  * The owner becomes the customer: it hurts, it's half past two, there are three
  * places on the map. Two of them don't say enough; the third answers.
  */
-export default function MapChoice({ time, icon, copy, ui }: {
-  time: string;
+export default function MapChoice({ icon, copy, ui }: {
   icon: IconName;
   copy: Said<Trade["map"]>;
   ui: { want: string; another: string };
@@ -49,7 +48,6 @@ export default function MapChoice({ time, icon, copy, ui }: {
     <div className="tr-map">
       <CityMap />
       <p className="tr-search">
-        <b>{time}</b>
         <Icon name="search" />
         <span style={{ "--n": copy.query.length } as CSSProperties}>{copy.query}</span>
       </p>

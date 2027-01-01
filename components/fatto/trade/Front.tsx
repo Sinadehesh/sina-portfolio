@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { TradeId } from "@/lib/fatto-trades";
-import { Dentist, Mechanic, Receptionist } from "./Giants";
+import { Dentist, Mechanic, Receptionist, Shoulders } from "./Giants";
 import { Person } from "./People";
 
 /**
@@ -89,7 +89,7 @@ function Garage() {
       {bays.map(([x, paint, k]) => (
         <g key={x} transform={`translate(${x} 124)`} className={`fr-spot ${k === null ? "is-in" : ""}`} style={turn(k ?? 0)}>
           <path d="M0 160V0H112V160Z" fill="var(--deep)" />
-          {k === 0 && <g clipPath="url(#fr-bay)"><g transform="translate(-18 24) scale(.5)"><Mechanic /></g></g>}
+          {k === 0 && <g clipPath="url(#fr-bay)"><g transform="translate(-18 24) scale(.5)"><Shoulders /><Mechanic /></g></g>}
           <g clipPath="url(#fr-bay)"><g className="fr-who"><g transform="translate(6 72)"><Car paint={paint} /></g></g></g>
           <path d="M0 11H112" stroke="var(--pale)" strokeWidth="22" strokeLinecap="butt" />
           <path d="M4 7H108M4 16H108" stroke="var(--ink)" strokeWidth="3" />

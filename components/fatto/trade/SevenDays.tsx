@@ -50,7 +50,7 @@ export default function SevenDays({ copy, ui, icon, children }: {
           <div className={`tr-cover ${on(0.9)}`}><Icon name={icon} /></div>
           <div className="tr-sheet">
             <p className={`fp-title tr-pop ${on(1.3)}`}>{copy.name}</p>
-            <p className={`tr-pop ${on(1.8)}`}><Icon name="clock" />{copy.hours}</p>
+            <p className={`tr-pop ${on(1.8)}`}><Icon name="sign" />{copy.hours}</p>
             <p className={`tr-chips tr-pop ${on(3.2)}`}>{copy.services.map((s) => <span key={s}>{s}</span>)}</p>
             <p className={`tr-strip tr-pop ${on(4.4)}`}><Icon name="pin" /></p>
             <p className={`tr-press tr-pop ${on(5.8)}`}>{copy.button}</p>
