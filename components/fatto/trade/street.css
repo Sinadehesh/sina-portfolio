@@ -1,5 +1,5 @@
-/* Idea A: the street. White sky, five shops in their own colours. */
-.fp.tr-hub:has(.st) { background: #fff; color: #202020; }
+/* The street where visitors choose their trade: white sky, five shops in their own colours. */
+.fp.tr-hub { background: #fff; color: #202020; }
 .st { flex: 1; display: grid; grid-template-rows: auto 1fr; overflow-x: clip; --shop: clamp(19rem, 100svh - 32.4rem, 27rem); }
 .st-head { text-align: center; padding: 0 var(--gutter); }
 .st-head h1 { font-size: clamp(3rem, 6.4vw, 5.6rem); letter-spacing: -.03em; line-height: 1; }

@@ -484,10 +484,6 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 /* ---- The first screen ---- */
 .fp.tr-hub { min-height: 100svh; display: flex; flex-direction: column; }
 .tr-hub .fp-bar { position: relative; z-index: 3; background: none; }
-.tr-note a { display: inline-grid; place-items: center; min-width: 2rem; min-height: 1.6rem; margin-left: .3rem; border: 2px solid; border-radius: 99px; font-weight: 700; }
-.tr-note a[aria-current] { background: var(--ink); color: #fff; }
-@media (max-width: 480px) { .tr-note { font-size: .8rem; padding-inline: .5rem; } .tr-note a { min-width: 1.75rem; margin-left: .15rem; } }
-@media (max-width: 370px) { .tr-note { font-size: .7rem; } }
 
 /* ---- Phones and small tablets ---- */
 @media (max-width: 899px) {

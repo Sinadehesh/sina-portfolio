@@ -143,7 +143,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
             <h2 id="map-heading" className="fp-title fp-h2">{copy.map.title}</h2>
             <p>{copy.map.lede}</p>
           </div>
-          <MapChoice time={copy.moment.time} icon={copy.icon} copy={copy.map} ui={ui.map} />
+          <MapChoice time={copy.time} icon={copy.icon} copy={copy.map} ui={ui.map} />
         </div>
       </section>
 

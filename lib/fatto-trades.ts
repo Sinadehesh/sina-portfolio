@@ -54,7 +54,8 @@ export interface Trade {
   kicker: Text;
   title: Text;
   description: Text;
-  moment: { time: string; need: Text; seek: Text };
+  /** When somebody looks for this business on the map. */
+  time: string;
   hero: { title: [Text, Text]; lede: Text };
   map: {
     title: Text;
@@ -202,7 +203,7 @@ const dentist: Trade = {
     "Sito informativo, scheda Google curata e orari che cambi con un messaggio. Per studi dentistici, senza promozioni. Demo gratuita.",
     "An informative website, a well-kept Google listing and opening hours you change with a message. For dental practices in Italy. Free demo.",
   ),
-  moment: { time: "14:30", need: t("Mal di denti.", "Toothache."), seek: t("Cerca un dentista aperto adesso.", "Looking for a dentist who’s open now.") },
+  time: "14:30",
   hero: {
     title: [t("Dieci prenotano.", "Ten book."), t("Nove vengono.", "Nine turn up.")],
     lede: t(
@@ -367,7 +368,7 @@ const garage: Trade = {
     "Sito, scheda Google curata e prezzi che cambi con un messaggio. Per officine e concessionarie. Demo gratuita.",
     "A website, a well-kept Google listing and prices you change with a message. For garages and car dealers in Italy. Free demo.",
   ),
-  moment: { time: "17:00", need: t("Si accende una spia.", "A warning light comes on."), seek: t("Cerca un’officina aperta.", "Looking for a garage that’s open.") },
+  time: "17:00",
   hero: {
     title: [t("Un’auto spende €800 l’anno.", "A car spends €800 a year."), t("Da te?", "With you?")],
     lede: t(
@@ -527,7 +528,7 @@ const gym: Trade = {
     "Prove prenotate con un tocco, corsi sempre aggiornati e un messaggio a chi non viene da due settimane. Per palestre e studi. Demo gratuita.",
     "Trials booked in one tap, classes always up to date and a message to people who haven’t come for two weeks. For gyms and studios in Italy. Free demo.",
   ),
-  moment: { time: "19:00", need: t("“Da lunedì mi alleno.”", "“I’ll start on Monday.”"), seek: t("Cerca una palestra vicino.", "Looking for a gym nearby.") },
+  time: "19:00",
   hero: {
     title: [t("Gennaio riempie.", "January fills your gym."), t("Marzo svuota.", "March empties it.")],
     lede: t(
@@ -692,7 +693,7 @@ const hotel: Trade = {
     "Un sito in quattro lingue con una pagina per ogni camera, la scheda Google curata e le richieste che arrivano a te. Per hotel, B&B e ostelli. Demo gratuita.",
     "A website in four languages with a page for every room, a well-kept Google listing and requests that come straight to you. For hotels, B&Bs and hostels in Italy. Free demo.",
   ),
-  moment: { time: "22:00", need: t("Due notti a Torino.", "Two nights in Torino."), seek: t("Cerca una stanza in centro.", "Looking for a room in the centre.") },
+  time: "22:00",
   hero: {
     title: [t("La stanza è tua.", "It’s your room."), t("Anche la prenotazione.", "Make it your booking.")],
     lede: t(
@@ -1017,7 +1018,7 @@ export const serviceRoad = {
   note: t("Esempio. Il messaggio arriva solo a chi ti ha detto sì.", "Example. The message only goes to customers who said yes."),
 };
 
-/* The first screen: the visitor picks their trade. Three ideas for Sina to choose from (Dec 31, 2026); two of them go. */
+/* The first screen: the visitor picks their trade. Sina chose the street on Jan 1, 2027. */
 
 export const hubPath = t("/it/fatto/per-chi", "/fatto/who-for");
 export const hub = {
@@ -1026,8 +1027,8 @@ export const hub = {
     "Bar, dentisti, officine, palestre e hotel: scegli la tua attività e guarda cosa faccio per te.",
     "Bars, dentists, garages, gyms and hotels: choose your trade and see what I do for you.",
   ),
-  bars: { path: t("/it/fatto", "/fatto"), short: t("Bar e ristoranti", "Bars and restaurants") },
-  /** A. A street with five doors. */
+  barPath: t("/it/fatto", "/fatto"),
+  /** A street with five doors. */
   street: {
     h1: t("Dove lavori?", "Where do you work?"),
     lede: t("Tocca la tua porta.", "Tap your door."),
@@ -1039,43 +1040,5 @@ export const hub = {
       gym: [t("Palestra", "Gym"), t("e studi", "and studios")],
       hotel: [t("Hotel", "Hotel"), t("B&B e ostelli", "B&Bs and hostels")],
     },
-  },
-  /** B. One sentence that fills the screen. */
-  sentence: {
-    label: t("Scegli la tua frase", "Choose your sentence"),
-    have: t("Ho", "I run"),
-    go: t("Fammi vedere", "Show me"),
-    rows: {
-      bar: [t("un bar", "a bar"), t("e voglio più clienti.", "and I want more customers.")],
-      dentist: [t("uno studio dentistico", "a dental practice"), t("e non voglio più poltrone vuote.", "and I’m done with empty chairs.")],
-      garage: [t("un’officina", "a garage"), t("e voglio che i clienti tornino.", "and I want customers to come back.")],
-      gym: [t("una palestra", "a gym"), t("e voglio che gli iscritti restino.", "and I want members to stay.")],
-      hotel: [t("un hotel", "a hotel"), t("e voglio meno commissioni.", "and I want to pay less commission.")],
-    },
-  },
-  /**
-   * C. What a year costs each trade. Every number is an example worked out in the note:
-   * - bar: delivery sites take about 30% (Deliveroo 30%, Glovo 25 to 30%: in3giorni.com; "up to 30%", Linkiesta, Oct 2020)
-   * - the others: the same sums as on their own pages (emptyChairs, carYear, whoStays, yearBill)
-   */
-  race: {
-    h1: t("Quanto se ne va in un anno?", "How much slips away in a year?"),
-    lede: t("Tocca il tuo.", "Tap yours."),
-    months: [
-      t("Gennaio", "January"), t("Febbraio", "February"), t("Marzo", "March"), t("Aprile", "April"), t("Maggio", "May"), t("Giugno", "June"),
-      t("Luglio", "July"), t("Agosto", "August"), t("Settembre", "September"), t("Ottobre", "October"), t("Novembre", "November"), t("Dicembre", "December"),
-    ],
-    names: { bar: t("Bar e ristoranti", "Bars and restaurants"), dentist: t("Dentisti", "Dentists"), garage: t("Officine", "Garages"), gym: t("Palestre", "Gyms"), hotel: t("Hotel e B&B", "Hotels and B&Bs") },
-    lost: {
-      bar: { euro: 18000, to: t("a Glovo, Deliveroo e Just Eat", "to Glovo, Deliveroo and Just Eat") },
-      dentist: { euro: 17600, to: t("in poltrone rimaste vuote", "in chairs left empty") },
-      garage: { euro: 16000, to: t("in clienti che non tornano", "in customers who don’t come back") },
-      gym: { euro: 24800, to: t("in iscritti che smettono", "in members who quit") },
-      hotel: { euro: 24700, to: t("a Booking.com, Expedia e Airbnb", "to Booking.com, Expedia and Airbnb") },
-    },
-    note: t(
-      "Esempi, non promesse. Bar: 200 consegne al mese da €25, commissione 30%. Dentista: 10 appuntamenti al giorno da €80, 220 giorni, uno su dieci saltato. Officina: 20 clienti persi da €800 l’anno. Palestra: 100 nuovi iscritti a €45 al mese, 46 smettono. Hotel: 110 notti al mese dai portali a €120. Fatto! non è legato a questi siti.",
-      "Examples, not promises. Bar: 200 deliveries a month at €25, 30% commission. Dentist: 10 appointments a day at €80, 220 days, one in ten missed. Garage: 20 lost customers worth €800 a year. Gym: 100 new members at €45 a month, 46 quit. Hotel: 110 nights a month from booking sites at €120. Fatto! isn’t connected to these sites.",
-    ),
   },
 };

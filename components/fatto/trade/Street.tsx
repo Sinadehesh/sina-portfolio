@@ -118,7 +118,7 @@ const INSIDE: Record<Id, ReactNode> = {
 export interface Door { id: Id; path: string }
 
 /**
- * Idea A. A street with five shops. The giant objects land on the roofs, the shutters go up, and every
+ * A street with five shops. The giant objects land on the roofs, the shutters go up, and every
  * shop is one big link to its page. No scripts: the motion is all in the stylesheet.
  */
 export default function Street({ doors, copy }: { doors: Door[]; copy: Said<typeof hub.street> }) {
