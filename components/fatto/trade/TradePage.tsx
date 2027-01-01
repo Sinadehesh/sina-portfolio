@@ -26,17 +26,17 @@ import "./front.css";
 import "./turn.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
-import { aYear, carYear, emptyChairs, hubPath, nextCheck, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitCard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
+import { aYear, carYear, emptyChairs, hubPath, nextCheck, nightCover, nightSaved, say, serviceRoad, tradePrices, trades, tradeUi, visitCard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
+import { packageOffer } from "@/lib/fatto-offer";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
 export const tradeViewport = (id: TradeId): Viewport => ({ themeColor: trades[id].theme, colorScheme: "light" });
 
 export function tradeMetadata(id: TradeId, lang: FattoLang): Metadata {
-  const { path, title, description } = say(trades[id], lang);
+  const { path, title, description, hero } = say(trades[id], lang);
   return {
     title,
     description,
-    ...(tradeDraft ? { robots: { index: false, follow: false } } : {}),
     alternates: {
       canonical: path,
       languages: { en: trades[id].path.en, it: trades[id].path.it, "x-default": trades[id].path.en },
@@ -46,8 +46,9 @@ export function tradeMetadata(id: TradeId, lang: FattoLang): Metadata {
       description,
       url: path,
       locale: lang === "it" ? "it_IT" : "en_US",
-      images: [{ url: "/images/fatto-og.jpg", width: 1200, height: 630, alt: "Fatto!" }],
+      images: [{ url: `/images/fatto/share/${id}-${lang}.jpg`, width: 1200, height: 630, alt: `Fatto! ${hero.title.join(" ")}` }],
     },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -91,7 +92,25 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
             name: copy.title,
             description: copy.description,
             inLanguage: lang,
+            about: { "@id": absoluteUrl(`${copy.path}#service`) },
             author: { "@id": PERSON_ID },
+          },
+          {
+            "@type": "Service",
+            "@id": absoluteUrl(`${copy.path}#service`),
+            name: copy.title,
+            serviceType: it ? "Marketing locale" : "Local marketing",
+            description: copy.description,
+            provider: { "@type": "Organization", "@id": absoluteUrl(`${fattoPaths.en}#organization`), name: "Fatto!", url: absoluteUrl(fattoPaths.en), founder: { "@id": PERSON_ID } },
+            areaServed: { "@type": "Country", name: "Italy" },
+            audience: { "@type": "BusinessAudience", audienceType: copy.short },
+            offers: copy.packs.map((p, i) => packageOffer({
+              name: p.name,
+              description: [i > 0 && ui.packs.plus, p.items.map((item) => item.name).join(", ")].filter(Boolean).join(" "),
+              path: copy.path,
+              prices: tradePrices[i],
+              words: ui.packs,
+            })),
           },
           faqPageNode(copy.faqs, copy.path),
           breadcrumbNode([
@@ -102,7 +121,6 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
         ]}
       />
       <Turn />
-      {tradeDraft && <p className="tr-note">{ui.draft}</p>}
       <div className="fp-bar">
         <nav className="fp-wrap ft-nav" aria-label="Fatto!">
           <a href="#top"><Mark /></a>
@@ -237,7 +255,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
       <footer className="tr-foot">
         <p className="fp-wrap">
           <a href={hubPath[lang]} className="fp-link">{ui.hub}</a>
-          <a href="/" className="fp-link">{ui.by}</a>
+          <a href="https://sinadehesh.com/" className="fp-link">{ui.by}</a>
           <a href={otherPath} hrefLang={other} lang={other} className="fp-link">{otherLabel}</a>
         </p>
       </footer>

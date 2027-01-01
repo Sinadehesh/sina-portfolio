@@ -4,7 +4,8 @@
   min-height: max(35rem, min(52rem, calc(100svh - 6.2rem))); --fill: var(--mid); --rest: color-mix(in srgb, var(--ink) 20%, var(--pale)); }
 .tr-gym .tr-lead { border-color: var(--btn); }
 .tr-sky { container-type: inline-size; flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; padding-top: 1.6rem; }
-.tr-ground { position: relative; display: grid; justify-items: center; gap: .9rem; padding: 0 clamp(1.25rem, 3vw, 3rem) 1.5rem; }
+/* One pixel under the picture, so that no thin line shows between the two. */
+.tr-ground { position: relative; display: grid; justify-items: center; gap: .9rem; margin-top: -1px; padding: 0 clamp(1.25rem, 3vw, 3rem) 1.5rem; }
 .tr-ground > * { width: 100%; max-width: 35rem; }
 .tr-gym .tr-ground { background: var(--ink); color: #fff; --fill: var(--btn); --rest: #555; }
 .tr-garage .tr-ground { background: var(--mid); color: #fff; --fill: var(--btn); --rest: color-mix(in srgb, #fff 32%, var(--mid)); }

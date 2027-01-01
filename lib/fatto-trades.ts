@@ -3,8 +3,7 @@
  * Every page has the same sections (components/fatto/trade/TradePage.tsx); the words, colours, prices and
  * one graphic of its own come from here. Each text is written once in both languages with `t(italian, english)`.
  *
- * DRAFT: Sina approved the colours (Dec 31, 2026) and wants changes before anything goes public (Jan 1, 2027).
- * While `tradeDraft` is true the pages carry a notice, stay out of search engines and are linked from nowhere.
+ * Sina approved the colours on Dec 31, 2026 and the prices on Jan 1, 2027.
  *
  * THE OFFER (Sina, Jan 1, 2027: "stick to the bar and restaurants first … provide similar things for the other ones
  * … unless there is a clear thing that we can do"). Everybody gets the same three steps as a bar, under the same
@@ -19,8 +18,6 @@
 
 import type { IconName } from "@/components/fatto/trade/icons";
 import { fatto, fattoIt, fattoPackages, type FattoLang } from "./fatto";
-
-export const tradeDraft = true;
 
 export interface Text { it: string; en: string }
 const t = (it: string, en: string): Text => ({ it, en });
@@ -87,18 +84,10 @@ export interface Trade {
 
 /** A bigger website than a bar's (a page for every room, class, job or treatment) costs this much more, once. */
 const BIGGER_SITE = 290;
-/**
- * Prices in euros: a bar's, plus the bigger website. The months cost the same as for a bar.
- * Proposed to Sina on Jan 1, 2027. The list of Dec 31 (€590, €1,490, €2,900 and €149, €490, €990 a month) was for work
- * that is no longer in the packages.
- */
+/** Prices in euros: a bar's, plus the bigger website. The months cost the same as for a bar. Chosen by Sina on Jan 1, 2027. */
 export const tradePrices = fattoPackages.map((p) => ({ setup: p.setup + BIGGER_SITE, monthly: p.monthly }));
 
 export const tradeUi = {
-  draft: t(
-    "Anteprima per Sina: non è ancora online.",
-    "Preview for Sina: not public yet.",
-  ),
   example: t("Esempio", "Example"),
   nav: { how: t("Come funziona", "How it works"), price: t("Prezzi", "Prices") },
   cta: t("Demo su WhatsApp", "Demo on WhatsApp"),

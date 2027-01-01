@@ -1,6 +1,5 @@
 /* The street where visitors choose their trade. Names can be read and tapped from the first moment: only the owners move. */
-.fp.tr-hub { background: #fff; color: #202020; --note: 0rem; }
-.tr-hub:has(.tr-note) { --note: 2.45rem; }
+.fp.tr-hub { background: #fff; color: #202020; }
 .st { flex: 1; display: flex; flex-direction: column; overflow-x: clip; }
 .st-head { position: relative; z-index: 9; text-align: center; padding: 0 var(--gutter); pointer-events: none; }
 .st-head h1 { letter-spacing: -.03em; line-height: 1; }
@@ -19,7 +18,7 @@
 
 /* A phone: five rows, all on the first screen. */
 @media (max-width: 899px) {
-  .st { --row: max(5.4rem, (100svh - var(--head, 11.9rem) - var(--note)) / 5); }
+  .st { --row: max(5.4rem, (100svh - var(--head, 11.9rem)) / 5); }
   .st-head { padding-block: .1rem 1.5rem; }
   .st-head h1 { font-size: clamp(2rem, 10vw, 4.4rem); }
   .st-head p { max-width: 23em; margin: .4rem auto 0; font-size: clamp(1rem, 4.3vw, 1.4rem); line-height: 1.3; }
@@ -39,12 +38,12 @@
 
 /* A computer: five houses as tall as the screen, each under its own sky. */
 @media (min-width: 900px) {
-  .tr-hub .fp-bar { position: absolute; inset: calc(var(--note)) 0 auto; z-index: 10; }
+  .tr-hub .fp-bar { position: absolute; inset: 0 0 auto; z-index: 10; }
   .st { --giant: min(21.8vw, 34.5svh); --wall: clamp(14rem, 41svh, 32rem); }
-  .st-head { position: absolute; inset: calc(3.6rem + var(--note)) 0 auto; }
+  .st-head { position: absolute; inset: 3.6rem 0 auto; }
   .st-head h1 { font-size: min(6.4vw, 10.4svh); }
   .st-head p { margin-top: .5rem; font-size: clamp(1.1rem, 2.5svh, 1.5rem); }
-  .st-street { grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1.5rem solid #202020; min-height: calc(100svh - var(--note));
+  .st-street { grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1.5rem solid #202020; min-height: 100svh;
     background: linear-gradient(90deg, #ffee32 20%, #dcf0e0 0 40%, #e2edf9 0 60%, #f1efee 0 80%, #fdeee2 0); }
   .st-shop { display: flex; align-items: end; --sky: var(--pale); }
   .tr-dentist { z-index: 1; } .tr-bar { z-index: 2; }

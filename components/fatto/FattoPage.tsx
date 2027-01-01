@@ -13,6 +13,8 @@ import { getCaseStudy, personalInfo } from "@/lib/content";
 import type { FaqItem } from "@/lib/faq";
 import { fattoEuro, fattoExample, fattoLimits, fattoPackages, fattoPaths, fattoWhatsApp, type FattoCopy } from "@/lib/fatto";
 import { absoluteUrl, breadcrumbNode, caseStudyPath, faqPageNode, PERSON_ID } from "@/lib/schema";
+import { packageOffer } from "@/lib/fatto-offer";
+import { hubPath } from "@/lib/fatto-trades";
 
 /** The logo on yellow, for link previews (1200 × 630). */
 const OG_IMAGE = "/images/fatto-og.jpg";
@@ -99,35 +101,21 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
           {
             "@type": "Service",
             "@id": serviceId,
-            name: copy.tagline,
+            name: copy.title,
             serviceType: copy.lang === "it" ? "Marketing locale" : "Local marketing",
             description: copy.description,
             provider: { "@id": ORG_ID },
             areaServed: places,
             audience: {
               "@type": "BusinessAudience",
-              audienceType: copy.lang === "it" ? "Bar, ristoranti, palestre, dentisti e negozi" : "Bars, restaurants, gyms, dentists and shops",
+              audienceType: copy.lang === "it" ? "Bar, ristoranti e negozi" : "Bars, restaurants and shops",
             },
-            offers: copy.pricing.packages.map((p, i) => ({
-              "@type": "Offer" as const,
+            offers: copy.pricing.packages.map((p, i) => packageOffer({
               name: p.name,
               description: [p.plus, p.items.map((item) => item.name).join(", ")].filter(Boolean).join(" "),
-              url: absoluteUrl(`${path}#price`),
-              priceSpecification: [
-                {
-                  "@type": "UnitPriceSpecification" as const,
-                  name: copy.pricing.setup,
-                  price: fattoPackages[i].setup,
-                  priceCurrency: "EUR",
-                },
-                {
-                  "@type": "UnitPriceSpecification" as const,
-                  name: copy.pricing.monthly,
-                  price: fattoPackages[i].monthly,
-                  priceCurrency: "EUR",
-                  unitCode: "MON",
-                },
-              ],
+              path,
+              prices: fattoPackages[i],
+              words: copy.pricing,
             })),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
@@ -209,6 +197,10 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
         <div className="fp-wrap fp-pad">
           <p className="ft-kicker">{how}</p>
           <h2 id="how-heading" className="fp-title fp-h2">{it ? "Cosa vuoi migliorare?" : "What would you like to improve?"}</h2>
+          <p className="ft-others">
+            {it ? "Hotel, palestra, officina o dentista?" : "Hotel, gym, garage or dentist?"}{" "}
+            <a href={hubPath[copy.lang]} className="fp-link">{it ? "La tua pagina è qui" : "Your page is here"}</a>
+          </p>
           <CustomerTrial
             lang={copy.lang}
             packages={copy.pricing.packages.map((plan, i) => ({
@@ -325,9 +317,10 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
             {fattoLimits && (it
               ? `Se confermi, il sito va online ${fattoLimits.liveDays} giorni dopo l’invio del menu o del listino. `
               : `If you approve, the website goes live ${fattoLimits.liveDays} days after you send your menu or price list. `)}
-            {copy.pricing.start} {it
-            ? "Per gli studi medici e dentistici concordiamo un sito informativo, senza promozioni o tessere fedeltà."
-            : "For medical and dental practices, we tailor an informational site without promotions or loyalty cards."}</p>
+            {copy.pricing.start}{" "}
+            {it ? "Hotel, palestre, officine e dentisti hanno un sito più grande e prezzi a parte:" : "Hotels, gyms, garages and dentists have a bigger website and their own prices:"}{" "}
+            <a href={hubPath[copy.lang]} className="underline underline-offset-[0.2em]">{it ? "scegli la tua attività" : "choose your trade"}</a>.
+          </p>
           <details className="fp-details ft-more">
             <summary>{copy.offersTitle}<span className="fp-plus" aria-hidden="true">+</span></summary>
             {copy.offers.map((o) => <p key={o.name}><strong>{o.name}.</strong> {o.what}</p>)}
@@ -367,7 +360,10 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
                     +
                   </span>
                 </summary>
-                <p className="max-w-[62ch] pb-6 text-[1.1rem] leading-relaxed">{f.answer}</p>
+                <p className="max-w-[62ch] pb-6 text-[1.1rem] leading-relaxed">
+                  {f.answer}
+                  {f.link && <>{" "}<a href={f.link.href} className="fp-link">{f.link.label}</a></>}
+                </p>
               </details>
             ))}
           </div>
@@ -384,6 +380,9 @@ export default function FattoPage({ copy, faqs }: { copy: FattoCopy; faqs: FaqIt
             </a>
             <a href={copy.example.casePath} className="fp-link py-2">
               {copy.footer.caseStudy}
+            </a>
+            <a href={hubPath[copy.lang]} className="fp-link py-2">
+              {it ? "Hotel, palestre, officine e dentisti" : "Hotels, gyms, garages and dentists"}
             </a>
             <a href={copy.other.path} hrefLang={copy.other.lang} lang={copy.other.lang} className="fp-link py-2">
               {copy.other.label}

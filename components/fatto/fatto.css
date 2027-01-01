@@ -170,8 +170,8 @@ body:has(.fp)::after { display: none; }
 .ft-demo-tap { position: absolute; top: -12rem; height: 14rem; width: auto; right: 3%; pointer-events: none; z-index: 1; }
 .fp .ft-compose { padding-top: 3.5rem; }
 .ft-how { background: var(--cream); }
-.ft-clinic { display: flex; padding-block: .7rem; gap: .5rem; font-size: .92rem; color: #434343; align-items: center; width: fit-content; cursor: pointer; }
-.ft-clinic input { width: 1.15rem; height: 1.15rem; accent-color: var(--coal); }
+.ft-others { padding-block: .9rem .2rem; font-size: 1rem; color: #434343; }
+.ft-others a { display: inline-block; padding-block: .3rem; color: var(--coal); }
 .ft-goals { display: flex; gap: 1.2rem; margin-block: 1rem 1.6rem; }
 .ft-goals button { display: flex; flex-direction: column; flex: 1; border-radius: 1.35rem; border: 3px solid var(--coal); overflow: hidden; background: white; cursor: pointer; }
 .ft-goals .fp-title { width: 100%; padding: 1rem .25rem; font-size: clamp(1.2rem, 2.05vw,1.65rem); line-height: 1.1; border-top: 3px solid; flex: 1; display: grid; place-items: center; }
@@ -249,15 +249,12 @@ body:has(.fp)::after { display: none; }
   .ft-recommend { font-size: 1rem; }
   .ft-match { font-size: .92rem; }
   .ft-channels button { font-size: .79rem; }
-  .ft-clinic { font-size: .86rem; }
-  .ft-clinic input { flex-shrink: 0; }
   .ft-trial .ft-actions { gap: .5rem 1rem; }
 }
 @media (max-width: 370px) {
   .ft-goals .fp-title { font-size: 1rem; }
   .ft-recommend,.ft-play { padding: 1.05rem .9rem; }
   .ft-channels button { font-size: .74rem; padding-inline: .12rem; }
-  .ft-clinic { font-size: .81rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ft-stroke path { stroke-dasharray: 1; animation: ft-draw .55s .4s both ease-out; }

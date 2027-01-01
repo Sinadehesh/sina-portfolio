@@ -5,6 +5,7 @@ import { expertise } from "@/lib/expertise";
 import { italianCaseStudyPaths } from "@/lib/case-studies-it";
 import { fattoPaths } from "@/lib/fatto";
 import { playableGames, playPath } from "@/lib/play";
+import { hubPath, trades } from "@/lib/fatto-trades";
 import { absoluteUrl, caseStudyPath } from "@/lib/schema";
 
 export const dynamic = "force-static";
@@ -21,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: absoluteUrl("/consumer-psychology"), lastModified, priority: 1 },
     ...expertise.map((e) => ({ url: absoluteUrl(e.path), lastModified, priority: 0.9 })),
+    // Fatto! for hotels, gyms, garages and dentists, and the street where owners choose.
+    ...[hubPath, ...Object.values(trades).map((t) => t.path)].flatMap(({ en, it }) => {
+      const alternates = { languages: { en: absoluteUrl(en), it: absoluteUrl(it) } };
+      return [en, it].map((path) => ({ url: absoluteUrl(path), lastModified, priority: 0.9, alternates }));
+    }),
     { url: absoluteUrl("/work"), lastModified, priority: 0.9 },
     ...publishedCaseStudies.flatMap((c) => {
       const en = absoluteUrl(caseStudyPath(c.slug));

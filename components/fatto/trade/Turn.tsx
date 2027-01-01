@@ -14,7 +14,7 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".
 addEventListener("pageswap",function(e){if(e.viewTransition&&e.activation){var to=path(e.activation.entry.url);mark(to);far(to)}});
 addEventListener("pageshow",function(e){if(e.persisted){near();setTimeout(rest,600)}});
 addEventListener("pagereveal",function(e){near();var t=e.viewTransition,a=n&&n.activation,from=path(a?a.from&&a.from.url:d.referrer),street=d.querySelector(".st-street");if(!t)return;
-if(street?(a?mark(from):street.querySelector("[data-turn]")):hubs.indexOf(from)>=0&&scrollY<innerHeight){d.documentElement.setAttribute("data-turned","");if(street)t.finished.then(rest)}else t.skipTransition()})
+if(street?(a?mark(from):street.querySelector("[data-turn]")):hubs.indexOf(from)>=0&&scrollY<innerHeight){d.documentElement.setAttribute("data-turned","");if(street)t.finished.then(rest)}else{t.ready.catch(function(){});t.skipTransition()}})
 })(document)`;
 
 /* The page somebody is about to open starts loading while the finger is still on it. */

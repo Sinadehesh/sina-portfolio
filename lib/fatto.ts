@@ -1,7 +1,8 @@
 /**
  * Fatto! is Sina's local-marketing business for bars, restaurants, gyms, dentists and shops.
  * Source for /fatto (English) and /it/fatto (Italian), their JSON-LD,
- * the homepage block, llms.txt and the sitemap.
+ * the homepage block, llms.txt and the sitemap. These two pages speak to bars, restaurants and shops;
+ * hotels, gyms, garages and dentists have their own pages and prices (lib/fatto-trades.ts).
  *
  * Written for owners who don't use computers: short sentences, no technical words without an
  * explanation, and no promises nobody can keep (first place on Google, review numbers).
@@ -108,7 +109,7 @@ export const fatto: FattoCopy = {
   name: "Fatto!",
   path: fattoPaths.en,
   other: { lang: "it", path: fattoPaths.it, label: "Leggi in italiano" },
-  title: "Fatto! Local marketing for bars, gyms, dentists and shops in Torino",
+  title: "Fatto! Local marketing for bars, restaurants and shops in Torino",
   description: "Local marketing in Torino. I manage your Google Maps listing, make it easy to leave real reviews and offer digital loyalty cards and daily social posts. Try a free demo.",
   tagline: "Local marketing for bars, restaurants, gyms, dentists and shops",
   lede: "I help local businesses get found on Google Maps and collect honest customer reviews. I also offer phone-based loyalty cards and daily posts on Instagram, TikTok and Facebook.",
@@ -247,7 +248,7 @@ export const fattoIt: FattoCopy = {
   name: "Fatto!",
   path: fattoPaths.it,
   other: { lang: "en", path: fattoPaths.en, label: "Read in English" },
-  title: "Fatto! Marketing locale per bar, palestre, dentisti e negozi a Torino",
+  title: "Fatto! Marketing locale per bar, ristoranti e negozi a Torino",
   description: "Marketing locale a Torino. Curo la tua scheda Google Maps e semplifico le recensioni. Puoi aggiungere la tessera fedeltà digitale e i post quotidiani sui social. Demo gratuita.",
   tagline: "Marketing locale per bar, ristoranti, palestre, dentisti e negozi",
   lede: "Aiuto le attività locali a farsi trovare su Google Maps e a raccogliere recensioni autentiche. Posso seguire anche la tessera fedeltà sul telefono e i post quotidiani su Instagram, TikTok e Facebook.",
@@ -390,9 +391,10 @@ export const fattoFaqIt: FaqItem[] = [
     proof: ["turkish-bar-torino"],
   },
   {
-    question: "Non ho un bar. Funziona anche per palestre e dentisti?",
+    question: "Funziona anche per hotel, palestre, officine e dentisti?",
     answer:
-      "Sì. Per una palestra il sito mostra corsi, orari e prezzi, e con “Tornano” gli iscritti hanno la tessera sul telefono. Per dentisti e studi medici preparo il sito e la scheda Google Maps con servizi, orari e come prenotare, e ogni testo lo approva il direttore sanitario. Per gli studi medici niente sconti, offerte, tessera fedeltà o promesse sulle cure, e il pacchetto lo adattiamo insieme. Per ora l'esempio vero che posso mostrarti è un bar.",
+      "Sì. Ognuno ha la sua pagina, con un sito d'esempio da provare. Il sito è più grande, con una pagina per ogni camera, corso, lavoro o cura, quindi il primo pacchetto costa 590 euro una volta sola, poi 50 euro al mese come per un bar. Per i dentisti solo informazioni: niente sconti, offerte, tessera fedeltà o promesse sulle cure, e ogni testo lo approva il direttore sanitario. Per ora l'esempio vero che posso mostrarti è un bar.",
+    link: { href: "/it/fatto/per-chi", label: "Scegli la tua attività" },
     proof: ["turkish-bar-torino"],
   },
   {
