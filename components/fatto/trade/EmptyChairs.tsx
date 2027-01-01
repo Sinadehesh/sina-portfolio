@@ -1,22 +1,17 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { fattoEuro, type FattoLang } from "@/lib/fatto";
 import type { emptyChairs, Said } from "@/lib/fatto-trades";
 import Giant from "./Giants";
 import Knobs from "./Knobs";
 import { fit, Scene, weigh } from "./Load";
+import { Person } from "./People";
 
 const WEEKS = 44;
 /** A week has about fifty appointments, and ten people stand for them. These places empty first. */
 const ORDER = [8, 3, 5, 1];
 
-const HAIR: ReactNode[] = [
-  <path key="0" d="M6 34a26 26 0 0 1 52 0c-16-9-36-9-52 0Z" fill="var(--ink)" />,
-  <path key="1" d="M6 40V34a26 26 0 0 1 52 0c-20 0-34-6-38-14-2 8-8 14-14 20Z" fill="var(--mid)" />,
-  <path key="2" d="M20 10c0-12 24-12 24 0M6 32a26 26 0 0 1 52 0c-16-11-36-11-52 0Z" fill="var(--ink)" />,
-  <path key="3" d="M18 50c6-6 12-4 14 0 2-4 8-6 14 0-4 6-12 6-14 2-2 4-10 4-14-2Z" fill="var(--ink)" />,
-];
 const LOOKS = [0, 3, 1, 2, 0, 1, 2, 0, 3, 1];
 
 /** Dentists: the dentist under the tooth, and below them the ten who booked. One chair stays empty. */
@@ -39,9 +34,7 @@ export default function EmptyChairs({ copy, plate, lang }: { copy: Said<typeof e
                   <path className="tr-hole" d="M6 66V34a26 26 0 0 1 52 0v32" stroke="var(--ink)" strokeWidth="5" strokeDasharray="2 10" />
                   <text className="tr-hole" x="32" y="53" textAnchor="middle" fontSize={fit(each, 46, 22)}>{each}</text>
                   <g className="tr-sitter">
-                    <path d="M6 66V34a26 26 0 0 1 52 0v32Z" fill="#fff" stroke="var(--ink)" strokeWidth="6" />
-                    {HAIR[LOOKS[i]]}
-                    <circle cx="24" cy="42" r="3.6" fill="var(--ink)" /><circle cx="41" cy="42" r="3.6" fill="var(--ink)" />
+                    <Person look={LOOKS[i]} />
                   </g>
                   <path d="M0 69H64" stroke="var(--ink)" strokeWidth="7" />
                   <text className="tr-who" x="32" y="87" textAnchor="middle" fontSize="13.5">{name}</text>

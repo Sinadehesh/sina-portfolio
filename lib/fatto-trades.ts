@@ -44,6 +44,9 @@ export interface Place {
   out: [Text, Text];
 }
 
+/** What the owner writes, and what the robot reads back before it changes anything. Both work (venue-kit, docs/trade-sites.md). */
+interface Ask { say: Text; confirm: Text }
+
 export interface Trade {
   id: TradeId;
   icon: IconName;
@@ -66,13 +69,14 @@ export interface Trade {
   scene?: { title: Text; lede: Text };
   /** The example website of this trade, tried inside a phone. Pages: public/esempi, written by tools/demo.mjs in the venue-kit repository. */
   play: { title: Text; lede: Text; alt: Text; picks: { icon: IconName; name: Text; to: Text }[] };
-  chat: { rows: { label: Text; value: Text }[]; asks: { say: Text; confirm: Text; row: number; value: Text }[] };
+  /** One message that changes the website: the sign goes from `before` to `after`, and the second message brings it back. */
+  chat: { label: Text; before: Text; after: Text; asks: [Ask, Ask] };
   week: { name: Text; hours: Text; services: Text[]; button: Text };
   /** to: where the visitor can try it, on the example website. */
   packs: { name: Text; when: Text; items: { icon: IconName; name: Text; detail: Text; to?: Text }[] }[];
   packsNote: Text;
   first: Text;
-  form: { title: Text; subject: Text; intro: Text; venue: Text; placeholder: Text };
+  form: { subject: Text; intro: Text; placeholder: Text };
   faqs: { question: Text; answer: Text }[];
 }
 
@@ -103,13 +107,12 @@ export const tradeUi = {
   chat: {
     title: [t("Scrivi.", "Text it."), t("Rispondi SÌ.", "Reply YES."), t("Cambiato.", "Changed.")],
     lede: t(
-      "Cambi il sito dal telefono, come scrivi a un amico. Provalo adesso.",
-      "You change your website from your phone, the way you text a friend. Try it now.",
+      "Orari, ferie, posti liberi: scrivi un messaggio e il sito cambia. Tocca SÌ.",
+      "Hours, holidays, free places: send a message and your website changes. Tap YES.",
     ),
-    phone: t("Il tuo telefono", "Your phone"),
-    empty: t("Tocca un messaggio", "Tap a message"),
-    another: t("Prova un altro", "Try another"),
     yes: t("SÌ", "YES"),
+    /** After the "Fatto!" that answers the YES. */
+    done: t("", "That’s “done” in Italian."),
     site: t("Il tuo sito", "Your website"),
     fresh: t("Aggiornato adesso", "Updated just now"),
   },
@@ -153,10 +156,13 @@ export const tradeUi = {
     href: t(fattoIt.example.casePath, fatto.example.casePath),
     alt: t("Il sito del Turkish Bar sul telefono", "Turkish Bar website on a phone"),
   },
+  formTitle: t("Mandami il nome.\nIl peso lo alzo io.", "Send me the name.\nI’ll do the lifting."),
   formLede: t(
-    "Scrivimi il nome e la città. Entro 48 ore provi la demo sul tuo telefono, poi decidi tu.",
-    "Send me the name and town. Within 48 hours you try the demo on your phone, then you decide.",
+    "Entro 48 ore provi la demo gratis, poi decidi tu.",
+    "Try your free demo within 48 hours, then you decide.",
   ),
+  formName: t("Nome e città", "Name and town"),
+  formButton: t("Demo gratis su WhatsApp", "Free demo on WhatsApp"),
   formNote: t(
     "Puoi aggiungere una foto prima di premere Invia oppure mandarla dopo.",
     "You can add a photo before pressing Send, or send it later.",
@@ -266,15 +272,12 @@ const dentist: Trade = {
     ],
   },
   chat: {
-    rows: [
-      { label: t("Lunedì", "Monday"), value: t("dalle 9 alle 19", "9 am to 7 pm") },
-      { label: t("Sabato", "Saturday"), value: t("dalle 9 alle 13", "9 am to 1 pm") },
-      { label: t("Ferie", "Holidays"), value: t("nessuna", "none") },
-    ],
+    label: t("Sabato", "Saturday"),
+    before: t("Aperto", "Open"),
+    after: t("Chiuso", "Closed"),
     asks: [
-      { say: t("Sabato siamo chiusi", "We’re closed on Saturday"), confirm: t("Questo sabato: chiuso. Lo scrivo sul sito?", "This Saturday: closed. Shall I put it on the website?"), row: 1, value: t("chiuso", "closed") },
-      { say: t("Lunedì apriamo alle 14", "On Monday we open at 2"), confirm: t("Questo lunedì: dalle 14 alle 19. Lo scrivo sul sito?", "This Monday: 2 pm to 7 pm. Shall I put it on the website?"), row: 0, value: t("dalle 14 alle 19", "2 pm to 7 pm") },
-      { say: t("Ferie dal 10 al 20 agosto", "Closed 10 to 20 August"), confirm: t("Dal 10 al 20 agosto: chiuso per ferie. Lo scrivo sul sito?", "10 to 20 August: closed for holidays. Shall I put it on the website?"), row: 2, value: t("dal 10 al 20 agosto", "10 to 20 August") },
+      { say: t("Sabato siamo chiusi", "We’re closed on Saturday"), confirm: t("Questo sabato: chiuso. Lo scrivo sul sito?", "This Saturday: closed. Shall I put it on your website?") },
+      { say: t("Sabato siamo aperti", "We’re open on Saturday after all"), confirm: t("Questo sabato: aperto dalle 9 alle 13. Lo scrivo sul sito?", "This Saturday: open 9 am to 1 pm. Shall I put it on your website?") },
     ],
   },
   week: {
@@ -321,10 +324,8 @@ const dentist: Trade = {
   ),
   first: t("Il primo studio dentistico puoi essere tu.", "You could be the first dental practice."),
   form: {
-    title: t("Vediamo il tuo studio.", "Let’s look at your practice."),
     subject: t("Fatto! | Demo per studio dentistico", "Fatto! | Dental practice demo"),
     intro: t("Ciao Sina, vorrei una demo gratuita di Fatto! per il mio studio dentistico.", "Hi Sina, I’d like a free Fatto! demo for my dental practice."),
-    venue: t("Nome dello studio e città", "Practice name and town"),
     placeholder: t("Es. Studio Rossi, Torino", "E.g. Studio Rossi, Torino"),
   },
   faqs: [
@@ -431,15 +432,12 @@ const garage: Trade = {
     ],
   },
   chat: {
-    rows: [
-      { label: t("Sabato", "Saturday"), value: t("dalle 8 alle 12", "8 am to noon") },
-      { label: t("Cambio gomme", "Tyre change"), value: t("€45", "€45") },
-      { label: t("Primo posto", "Next slot"), value: t("venerdì", "Friday") },
-    ],
+    label: t("Primo posto libero", "Next free slot"),
+    before: t("Domani", "Tomorrow"),
+    after: t("Martedì", "Tuesday"),
     asks: [
-      { say: t("Sabato aperti fino alle 13", "Open on Saturday until 1"), confirm: t("Questo sabato: dalle 8 alle 13. Lo scrivo sul sito?", "This Saturday: 8 am to 1 pm. Shall I put it on the website?"), row: 0, value: t("dalle 8 alle 13", "8 am to 1 pm") },
-      { say: t("Cambio gomme a 40 euro", "Tyre change for 40 euros"), confirm: t("Cambio gomme: da €45 a €40. Cambio il prezzo?", "Tyre change: from €45 to €40. Shall I change the price?"), row: 1, value: t("€40", "€40") },
-      { say: t("Fino a lunedì siamo pieni", "We’re full until Monday"), confirm: t("Pieni fino a lunedì. Primo posto libero: martedì. Lo scrivo sul sito?", "Full until Monday. Next free slot: Tuesday. Shall I put it on the website?"), row: 2, value: t("martedì", "Tuesday") },
+      { say: t("Fino a lunedì siamo pieni", "We’re full until Monday"), confirm: t("Pieni fino a lunedì, primo posto martedì. Lo scrivo sul sito?", "Full until Monday, next slot Tuesday. Shall I put it on your website?") },
+      { say: t("Domani c’è di nuovo posto", "We have room again tomorrow"), confirm: t("Domani: di nuovo posto. Lo scrivo sul sito?", "Tomorrow: room again. Shall I put it on your website?") },
     ],
   },
   week: {
@@ -484,10 +482,8 @@ const garage: Trade = {
   packsNote: t("I promemoria arrivano solo ai clienti che hanno detto sì.", "Reminders only go to customers who said yes."),
   first: t("La prima officina puoi essere tu.", "You could be the first garage."),
   form: {
-    title: t("Vediamo la tua officina.", "Let’s look at your garage."),
     subject: t("Fatto! | Demo per officina", "Fatto! | Garage demo"),
     intro: t("Ciao Sina, vorrei una demo gratuita di Fatto! per la mia officina.", "Hi Sina, I’d like a free Fatto! demo for my garage."),
-    venue: t("Nome dell’officina e città", "Garage name and town"),
     placeholder: t("Es. Autofficina Rossi, Torino", "E.g. Autofficina Rossi, Torino"),
   },
   faqs: [
@@ -597,15 +593,12 @@ const gym: Trade = {
     ],
   },
   chat: {
-    rows: [
-      { label: t("Yoga", "Yoga"), value: t("giovedì 19:00", "Thursday 7 pm") },
-      { label: t("Spinning stasera", "Spinning tonight"), value: t("c’è posto", "spots left") },
-      { label: t("Mensile", "Monthly"), value: t("€49", "€49") },
-    ],
+    label: t("Spinning stasera", "Spinning tonight"),
+    before: t("C’è posto", "Bikes free"),
+    after: t("Al completo", "Full"),
     asks: [
-      { say: t("Ogni giovedì yoga alle 20", "Yoga every Thursday at 8"), confirm: t("Yoga, ogni giovedì: 19:00 → 20:00. Cambio l’orario?", "Yoga, every Thursday: 7 pm → 8 pm. Shall I change it?"), row: 0, value: t("giovedì 20:00", "Thursday 8 pm") },
-      { say: t("Spinning stasera è pieno", "Spinning is full tonight"), confirm: t("Spinning stasera: al completo. Lo scrivo sul sito?", "Spinning tonight: full. Shall I put it on the website?"), row: 1, value: t("al completo", "full") },
-      { say: t("Mensile a 45 euro", "Monthly for 45 euros"), confirm: t("Mensile: da €49 a €45. Cambio il prezzo?", "Monthly: from €49 to €45. Shall I change the price?"), row: 2, value: t("€45", "€45") },
+      { say: t("Spinning stasera è pieno", "Spinning is full tonight"), confirm: t("Spinning stasera: al completo. Lo scrivo sul sito?", "Spinning tonight: full. Shall I put it on your website?") },
+      { say: t("A spinning c’è di nuovo posto", "Spinning has free bikes again"), confirm: t("Spinning stasera: di nuovo posto. Lo scrivo sul sito?", "Spinning tonight: free bikes again. Shall I put it on your website?") },
     ],
   },
   week: {
@@ -649,10 +642,8 @@ const gym: Trade = {
   packsNote: t("I messaggi arrivano solo a chi ha detto sì.", "Messages only go to people who said yes."),
   first: t("La prima palestra puoi essere tu.", "You could be the first gym."),
   form: {
-    title: t("Vediamo la tua palestra.", "Let’s look at your gym."),
     subject: t("Fatto! | Demo per palestra", "Fatto! | Gym demo"),
     intro: t("Ciao Sina, vorrei una demo gratuita di Fatto! per la mia palestra.", "Hi Sina, I’d like a free Fatto! demo for my gym."),
-    venue: t("Nome della palestra e città", "Gym name and town"),
     placeholder: t("Es. Studio Pilates Po, Torino", "E.g. Studio Pilates Po, Torino"),
   },
   faqs: [
@@ -755,15 +746,12 @@ const hotel: Trade = {
     ],
   },
   chat: {
-    rows: [
-      { label: t("Camera verde", "Green room"), value: t("€105 a notte", "€105 a night") },
-      { label: t("Stanotte", "Tonight"), value: t("c’è posto", "rooms free") },
-      { label: t("Check-in", "Check-in"), value: t("fino alle 20", "until 8 pm") },
-    ],
+    label: t("Stanotte", "Tonight"),
+    before: t("C’è posto", "Rooms free"),
+    after: t("Al completo", "Full"),
     asks: [
-      { say: t("Camera verde a 95 euro", "Green room for 95 euros"), confirm: t("Camera verde: da €105 a €95 a notte. Cambio il prezzo?", "Green room: from €105 to €95 a night. Shall I change the price?"), row: 0, value: t("€95 a notte", "€95 a night") },
-      { say: t("Stanotte siamo al completo", "We’re full tonight"), confirm: t("Stanotte: al completo. Prima notte libera: domani. Lo scrivo sul sito?", "Tonight: full. First free night: tomorrow. Shall I put it on the website?"), row: 1, value: t("al completo", "full") },
-      { say: t("Check-in fino alle 22", "Check-in until 10"), confirm: t("Check-in: fino alle 22. Cambio l’orario?", "Check-in: until 10 pm. Shall I change it?"), row: 2, value: t("fino alle 22", "until 10 pm") },
+      { say: t("Stanotte siamo al completo", "We’re full tonight"), confirm: t("Stanotte: al completo. Lo scrivo sul sito?", "Tonight: full. Shall I put it on your website?") },
+      { say: t("Di nuovo posto stanotte", "Rooms free again tonight"), confirm: t("Stanotte: di nuovo posto. Lo scrivo sul sito?", "Tonight: rooms free again. Shall I put it on your website?") },
     ],
   },
   week: {
@@ -811,10 +799,8 @@ const hotel: Trade = {
   ),
   first: t("Il primo hotel puoi essere tu.", "You could be the first hotel."),
   form: {
-    title: t("Vediamo la tua struttura.", "Let’s look at your place."),
     subject: t("Fatto! | Demo per hotel e B&B", "Fatto! | Hotel and B&B demo"),
     intro: t("Ciao Sina, vorrei una demo gratuita di Fatto! per la mia struttura.", "Hi Sina, I’d like a free Fatto! demo for my hotel or B&B."),
-    venue: t("Nome della struttura e città", "Property name and town"),
     placeholder: t("Es. B&B Via Po, Torino", "E.g. B&B Via Po, Torino"),
   },
   faqs: [

@@ -1,93 +1,87 @@
 "use client";
 
-import { useState } from "react";
-import type { Said, Trade, tradeUi } from "@/lib/fatto-trades";
-import { Arm } from "./Arm";
-import { useSeen, useTimers } from "./hooks";
-import { Icon, type IconName } from "./icons";
+import { useRef, useState } from "react";
+import type { Said, Trade, TradeId, tradeUi } from "@/lib/fatto-trades";
+import Front from "./Front";
+import { useTimers } from "./hooks";
+import { Icon } from "./icons";
 
-type Phase = "pick" | "typing" | "ask" | "yes" | "done";
+type Phase = "typing" | "ask" | "yes" | "done";
 /** Which of the three words of the headline is happening now. */
-const WORD: Record<Phase, number> = { pick: 0, typing: 0, ask: 1, yes: 1, done: 2 };
+const WORD: Record<Phase, number> = { typing: 0, ask: 1, yes: 1, done: 2 };
 
-/** The strongest thing Fatto! sells: text it, answer yes, and the website has changed. The headline keeps the place. */
-export default function MessageTool({ copy, ui, name, icon }: {
+/**
+ * The strongest thing Fatto! sells, in one picture: the message is written, the visitor taps YES, and the YES flies
+ * up and turns the sign on their website. The next message turns it back, as often as they like.
+ */
+export default function MessageTool({ id, copy, ui }: {
+  id: TradeId;
   copy: Said<Trade["chat"]>;
   ui: Said<(typeof tradeUi)["chat"]>;
-  name: string;
-  icon: IconName;
 }) {
-  const [ask, setAsk] = useState(0);
-  const [phase, setPhase] = useState<Phase>("pick");
-  const [done, setDone] = useState<number[]>([]);
-  const [ref, seen] = useSeen<HTMLDivElement>();
+  const [round, setRound] = useState(0);
+  const [phase, setPhase] = useState<Phase>("ask");
+  const [started, setStarted] = useState(false);
   const { after, clear } = useTimers();
-  const current = copy.asks[ask];
-  const started = phase !== "pick" || done.length > 0;
+  const yes = useRef<HTMLButtonElement>(null);
+  const board = useRef<HTMLDivElement>(null);
+  const flyer = useRef<HTMLSpanElement>(null);
+  const ask = copy.asks[round];
+  const changed = (phase === "done") === (round === 0);
 
-  const send = (i: number) => {
-    clear();
-    setAsk(i);
-    setPhase("typing");
-    after(1000, () => setPhase("ask"));
-  };
-  const yes = () => {
+  const send = () => {
+    const middle = (el: HTMLElement) => { const b = el.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setStarted(true);
+    if (still || !yes.current || !board.current || !flyer.current) { setPhase("done"); return; }
+    const [from, to, home] = [middle(yes.current), middle(board.current), middle(flyer.current)];
+    const at = (p: number[], more: string) => `translate(${p[0] - home[0]}px, ${p[1] - home[1]}px) ${more}`;
+    flyer.current.animate(
+      [{ transform: at(from, "scale(1)"), visibility: "visible" }, { transform: at(to, "rotate(-14deg) scale(1.5)"), visibility: "visible" }],
+      { duration: 330, easing: "cubic-bezier(.5,0,.9,.6)" },
+    );
     setPhase("yes");
-    after(650, () => {
-      setPhase("done");
-      setDone((d) => [...d.filter((x) => x !== ask), ask]);
-    });
+    clear();
+    after(320, () => setPhase("done"));
+  };
+  const next = () => {
+    clear();
+    setRound(1 - round);
+    setPhase("typing");
+    after(800, () => setPhase("ask"));
   };
 
   return (
-    <div ref={ref} className={`tr-tool is-${phase}`}>
+    <div className={`tr-tool is-${phase} ${changed ? "is-changed" : ""}`}>
       <div className="tr-say-head">
         <h2 id="chat-heading" className={`fp-title fp-h2 ${started ? "is-live" : ""}`}>
           {ui.title.map((word, i) => <span key={word} className={i === WORD[phase] ? "is-now" : ""}>{word} </span>)}
         </h2>
         <p>{ui.lede}</p>
       </div>
-      <div className="tr-handy">
-        <p className="tr-label">{ui.phone}</p>
-        {phase === "pick" ? (
-          <ul className="tr-chat tr-drafts">
-            {copy.asks.map((a, i) => (
-              <li key={a.say}>
-                <button type="button" onClick={() => send(i)}>{a.say}<Icon name={done.includes(i) ? "check" : "send"} /></button>
-                {i === 0 && <Arm className="tr-draft-arm" gone={!seen || started} />}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <ol className="tr-chat" aria-live="polite">
-            <li className="is-mine">{current.say}</li>
-            {phase === "typing" ? <li className="tr-dots" aria-hidden="true"><i /><i /><i /></li> : <li>{current.confirm}</li>}
-            {(phase === "yes" || phase === "done") && <li className="is-mine">{ui.yes}</li>}
-          </ol>
-        )}
-        <div className="tr-reply">
-          {phase === "pick" && <p>{ui.empty}</p>}
-          {phase === "ask" && <button type="button" className="fp-btn" onClick={yes}>{ui.yes}</button>}
-          {phase === "done" && <button type="button" className="fp-link" onClick={() => setPhase("pick")}>{ui.another}</button>}
+      <div className="tr-front">
+        <p className="tr-label">{ui.site}<b>{started && phase === "done" && <><Icon name="check" />{ui.fresh}</>}</b></p>
+        <div className="tr-shop">
+          <Front id={id} />
+          <div ref={board} className="tr-board" aria-hidden="true">
+            <div>
+              {[copy.before, copy.after].map((state) => <p key={state}><span>{copy.label}</span><b className="fp-title">{state}</b></p>)}
+            </div>
+          </div>
         </div>
+        <p className="sr-only" role="status">{`${copy.label}: ${changed ? copy.after : copy.before}`}</p>
       </div>
-      <span className="tr-wire" aria-hidden="true"><i /></span>
-      <div className="tr-site">
-        <p className="tr-label">{ui.site}<b role="status">{phase === "done" ? <><Icon name="check" />{ui.fresh}</> : ""}</b></p>
-        <p className="fp-title"><Icon name={icon} />{name}</p>
-        <dl>
-          {copy.rows.map((row, r) => {
-            const i = done.filter((d) => copy.asks[d].row === r).pop();
-            const value = i === undefined ? row.value : copy.asks[i].value;
-            return (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd key={value} className={i === undefined ? "" : "is-new"}>{value}</dd>
-              </div>
-            );
-          })}
-        </dl>
+      <div className="tr-talk">
+        <ol className="tr-chat" aria-live="polite">
+          <li key={`say-${round}`} className="is-mine">{ask.say}</li>
+          {phase === "typing" ? <li className="tr-dots" aria-hidden="true"><i /><i /><i /></li> : <li key={`ask-${round}`}>{ask.confirm}</li>}
+          {(phase === "yes" || phase === "done") && <li className="is-mine">{ui.yes}</li>}
+          {phase === "done" && <li className="tr-fatto"><b className="fp-title">Fatto!</b>{ui.done && <span>{ui.done}</span>}</li>}
+        </ol>
+        {phase === "ask" && <button ref={yes} type="button" className="fp-btn tr-yes" onClick={send}>{ui.yes}</button>}
+        {phase === "done" && <button type="button" className="tr-next" onClick={next}>{copy.asks[1 - round].say}<Icon name="send" /></button>}
       </div>
+      <span ref={flyer} className="tr-flyer" aria-hidden="true">{ui.yes}</span>
     </div>
   );
 }

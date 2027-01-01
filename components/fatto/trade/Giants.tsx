@@ -48,19 +48,8 @@ const DRAWN: Record<GiantId, (words: Words) => ReactNode> = {
   /* A dentist who wears the tooth like a helmet. */
   dentist: ({ load, who }) => (
     <>
-      <g className="g-who">
-        <path className="k" d="M76 300V166a54 54 0 0 1 108 0v134Z" fill="var(--pale)" />
-        <path className="k" d="M72 164a58 54 0 0 1 116 0c-34-15-82-15-116 0Z" fill="var(--mid)" />
-        <path className="k w" d="M76 198c34-10 74-10 108 0v102H76Z" />
-        <path d="M104 212c18-3 34-3 52 0" stroke="var(--ink)" strokeWidth="6" />
-        <Eyes a={112} b={148} y={178} />
-        {who}
-      </g>
-      <g className="g-load">
-        <path className="k w" d="M130 10C112-2 88-9 64-4 26 4 8 36 14 74c5 30 18 42 21 70 3 30-3 74 22 74 18 0 15-30 17-60 3-44 24-66 56-66s53 22 56 66c2 30-1 60 17 60 25 0 19-44 22-74 3-28 16-40 21-70 6-38-12-70-50-78-24-5-48 2-66 14Z" />
-        <path d="M200 2c34 9 47 39 41 72-5 28-18 42-21 70-3 32 2 70-17 69 10-22 4-58 8-86 3-32 20-47 19-77-1-22-13-40-30-48Z" fill="var(--pale)" />
-        {load ?? <path d="M40 60c2-18 12-30 28-35" stroke="var(--main)" strokeWidth="10" />}
-      </g>
+      <Dentist>{who}</Dentist>
+      <g className="g-load"><Tooth>{load}</Tooth></g>
     </>
   ),
   /* A mechanic with the head through a tyre and the spanner between the teeth. */
@@ -88,40 +77,93 @@ const DRAWN: Record<GiantId, (words: Words) => ReactNode> = {
         <path d="M14 126H246" stroke="#fff" strokeWidth="6" />
       </g>
       <Lifter />
-      <g className="g-load">
-        <g className="g-plate g-left">
-          <rect className="k" x="-26" y="100" width="28" height="100" rx="12" fill="var(--btn)" />
-          <rect className="k" x="4" y="74" width="42" height="152" rx="16" fill="var(--btn)" />
-        </g>
-        <g className="g-plate g-right">
-          <rect className="k" x="258" y="100" width="28" height="100" rx="12" fill="var(--btn)" />
-          <rect className="k" x="214" y="74" width="42" height="152" rx="16" fill="var(--btn)" />
-        </g>
-      </g>
+      <g className="g-load"><Plates /></g>
     </>
   ),
   /* A receptionist with the bell of the front desk on the head. */
   hotel: ({ load }) => (
     <>
-      <g className="g-who">
-        <path className="k" d="M84 222v-84a50 50 0 0 1 100 0v84Z" fill="var(--pale)" />
-        <Eyes a={117} b={153} y={146} />
-        <path className="e" d="M134 168c-8-12-26-10-38 4 11 12 29 12 38 3 9 9 27 9 38-3-12-14-30-16-38-4Z" />
-      </g>
+      <Receptionist />
       <g className="g-load">
-        <rect className="k" x="119" y="-10" width="30" height="36" rx="11" fill="var(--mid)" />
-        <path className="k w" d="M28 116C28 56 74 18 134 18s106 38 106 98Z" />
-        <path d="M152 24c50 9 82 44 83 87H200c0-40-16-70-48-87Z" fill="var(--pale)" />
-        {load ? null : <path d="M56 90c5-20 17-34 36-42" stroke="var(--main)" strokeWidth="10" />}
-        <rect className="k" x="14" y="102" width="240" height="24" rx="12" fill="var(--mid)" />
-        {load}
+        <Cloche>{load}</Cloche>
       </g>
       {load ? null : <rect className="k" x="20" y="190" width="228" height="35" rx="14" fill="var(--mid)" />}
     </>
   ),
 };
 
-/** The mechanic alone: on the garage page the weight is a whole car. */
+/* The weights alone. */
+export const Cloche = ({ children }: { children?: ReactNode }) => (
+  <>
+    <rect className="k" x="119" y="-10" width="30" height="36" rx="11" fill="var(--mid)" />
+    <path className="k w" d="M28 116C28 56 74 18 134 18s106 38 106 98Z" />
+    <path d="M152 24c50 9 82 44 83 87H200c0-40-16-70-48-87Z" fill="var(--pale)" />
+    {children ? null : <path d="M56 90c5-20 17-34 36-42" stroke="var(--main)" strokeWidth="10" />}
+    <rect className="k" x="14" y="102" width="240" height="24" rx="12" fill="var(--mid)" />
+    {children}
+  </>
+);
+
+export const Tooth = ({ children }: { children?: ReactNode }) => (
+  <>
+    <path className="k w" d="M130 10C112-2 88-9 64-4 26 4 8 36 14 74c5 30 18 42 21 70 3 30-3 74 22 74 18 0 15-30 17-60 3-44 24-66 56-66s53 22 56 66c2 30-1 60 17 60 25 0 19-44 22-74 3-28 16-40 21-70 6-38-12-70-50-78-24-5-48 2-66 14Z" />
+    <path d="M200 2c34 9 47 39 41 72-5 28-18 42-21 70-3 32 2 70-17 69 10-22 4-58 8-86 3-32 20-47 19-77-1-22-13-40-30-48Z" fill="var(--pale)" />
+    {children ?? <path d="M40 60c2-18 12-30 28-35" stroke="var(--main)" strokeWidth="10" />}
+  </>
+);
+
+export const Plates = () => (
+  <>
+    <g className="g-plate g-left">
+      <rect className="k" x="-26" y="100" width="28" height="100" rx="12" fill="var(--btn)" />
+      <rect className="k" x="4" y="74" width="42" height="152" rx="16" fill="var(--btn)" />
+    </g>
+    <g className="g-plate g-right">
+      <rect className="k" x="258" y="100" width="28" height="100" rx="12" fill="var(--btn)" />
+      <rect className="k" x="214" y="74" width="42" height="152" rx="16" fill="var(--btn)" />
+    </g>
+  </>
+);
+
+/** A car from the front, 360 wide. The chassis moves on its wheels. */
+export const BigCar = ({ children }: { children?: ReactNode }) => (
+  <>
+    <path fill="var(--ink)" d="M38 206h60v56a12 12 0 0 1-12 12H50a12 12 0 0 1-12-12ZM262 206h60v56a12 12 0 0 1-12 12h-36a12 12 0 0 1-12-12Z" />
+    <g className="tr-chassis" stroke="var(--ink)" strokeWidth="8" fill="var(--main)">
+      <path d="M44 112H14c-9 0-15-5-15-13s6-13 15-13h34ZM316 112h30c9 0 15-5 15-13s-6-13-15-13h-34Z" />
+      <path d="M24 138 52 36c5-16 16-24 32-24h192c16 0 27 8 32 24l28 102Z" />
+      <path d="M50 122 70 46c2-7 8-12 16-12h188c8 0 14 5 16 12l20 76Z" fill="#fff" />
+      <path d="M14 232v-62c0-20 12-32 30-36l20-4h232l20 4c18 4 30 16 30 36v62c0 10-6 16-16 16H30c-10 0-16-6-16-16Z" />
+      <rect x="40" y="154" width="52" height="42" rx="16" fill="var(--yes)" />
+      <rect x="268" y="154" width="52" height="42" rx="16" fill="var(--yes)" />
+      <path fill="var(--ink)" stroke="none" d="M124 160h112a11 11 0 0 1 0 22H124a11 11 0 0 1 0-22Z" />
+      <rect x="112" y="196" width="136" height="36" rx="7" fill="#fff" />
+      {children}
+    </g>
+  </>
+);
+
+/* The owners alone, for the pictures where nothing weighs on them or something else does. */
+export const Dentist = ({ children }: { children?: ReactNode }) => (
+  <g className="g-who">
+    <path className="k" d="M76 300V166a54 54 0 0 1 108 0v134Z" fill="var(--pale)" />
+    <path className="k" d="M72 164a58 54 0 0 1 116 0c-34-15-82-15-116 0Z" fill="var(--mid)" />
+    <path className="k w" d="M76 198c34-10 74-10 108 0v102H76Z" />
+    <path d="M104 212c18-3 34-3 52 0" stroke="var(--ink)" strokeWidth="6" />
+    <Eyes a={112} b={148} y={178} />
+    {children}
+  </g>
+);
+
+export const Receptionist = () => (
+  <g className="g-who">
+    <path className="k" d="M84 222v-84a50 50 0 0 1 100 0v84Z" fill="var(--pale)" />
+    <Eyes a={117} b={153} y={146} />
+    <path className="e" d="M134 168c-8-12-26-10-38 4 11 12 29 12 38 3 9 9 27 9 38-3-12-14-30-16-38-4Z" />
+  </g>
+);
+
+/** On the garage page the weight is a whole car. */
 export const Mechanic = () => (
   <g className="g-who">
     <path className="k" d="M98 186v-76a50 50 0 0 1 100 0v76Z" fill="var(--pale)" />
@@ -137,18 +179,24 @@ export const Mechanic = () => (
   </g>
 );
 
-/** The lifter alone: on the gym page the bar goes from one side of the page to the other. */
-export const Lifter = ({ children }: { children?: ReactNode }) => (
+/** On the gym page the bar goes from one side of the page to the other. `free`: nothing to hold up any more. */
+export const Lifter = ({ children, free = false }: { children?: ReactNode; free?: boolean }) => (
   <g className="g-who">
     <path className="k" d="M62 300V170c0-26 14-38 34-38h68c20 0 34 12 34 38v130Z" fill="var(--btn)" />
     <path className="k" d="M104 20c4-14 14-16 20-8 6-12 18-10 20 2 8-6 18 0 16 12Z" fill="var(--ink)" />
     <path className="k" d="M78 146V70a52 54 0 0 1 104 0v76c-14 16-90 16-104 0Z" fill="var(--pale)" />
     <path d="M78 70c30-13 74-13 104 0V48C152 34 108 34 78 48Z" fill="var(--btn)" />
     <path d="M78 72c30-13 74-13 104 0M82 46c30-12 66-12 96 0" stroke="var(--ink)" strokeWidth="7" />
-    <path className="g-brows" d="M98 78 118 84M162 78 142 84" stroke="var(--ink)" strokeWidth="7" />
+    {!free && <path className="g-brows" d="M98 78 118 84M162 78 142 84" stroke="var(--ink)" strokeWidth="7" />}
     <Eyes a={113} b={147} y={97} />
-    <rect x="98" y="116" width="64" height="26" rx="10" fill="#fff" stroke="var(--ink)" strokeWidth="7" />
-    <path d="M114 116v26M130 116v26M146 116v26" stroke="var(--ink)" strokeWidth="5" />
+    {free
+      ? <path d="M106 120q24 22 48 0" stroke="var(--ink)" strokeWidth="7" />
+      : (
+        <>
+          <rect x="98" y="116" width="64" height="26" rx="10" fill="#fff" stroke="var(--ink)" strokeWidth="7" />
+          <path d="M114 116v26M130 116v26M146 116v26" stroke="var(--ink)" strokeWidth="5" />
+        </>
+      )}
     {children}
   </g>
 );

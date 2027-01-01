@@ -53,3 +53,22 @@
 @keyframes tr-put-down { from { translate: 0 -3.5rem; } }
 @keyframes tr-slide-in { from { translate: 30rem 0; } }
 @media (prefers-reduced-motion: reduce) { .tr-scene :is(*, svg) { transition: none !important; } }
+
+/* The end of the page (Lifted.tsx): the finger takes the weight off, and the owner stands behind their own sign. */
+.tr-lift { position: relative; container-type: inline-size; height: clamp(11rem, 100svh - 29.3rem, 16.8rem); color: var(--ink); }
+@media (min-width: 800px) { .tr-lift { height: clamp(16rem, 100svh - 27rem, 20rem); } }
+.tr-lift-room { position: absolute; inset: 0; overflow: hidden; background: var(--pale); border: 5px solid var(--ink); border-bottom: 0; border-radius: 2rem 2rem 0 0; }
+.tr-lift .gi { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tr-lift .gi :is(.g-left, .g-right) { transform: none; }
+.tr-lift .g-eyes { transform: translate(6px, -5px); }
+.fp.tr .tr-lift ~ .ft-compose { margin-top: 0; border-radius: 0 0 2rem 2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .tr-lift-arm { transition: transform .45s var(--out); }
+  .tr-lift-go { transition: transform .6s var(--spring) .3s; transform-origin: 228px 118px; }
+  .tr-lift-who { transition: transform .5s var(--spring) .4s; }
+  body:not(.js-off) .tr-lift:not(.is-up) .tr-lift-arm { transform: translate(190px, 170px); }
+  body:not(.js-off) .tr-lift:not(.is-up) .tr-lift-go { transform: translate(-98px, 62px) rotate(-16deg); }
+  body:not(.js-off) .tr-lift:not(.is-up) .tr-lift-who { transform: translateY(22px); }
+  .tr-lift .g-eyes { transition: transform .3s var(--out) .75s; }
+  body:not(.js-off) .tr-lift:not(.is-up) .g-eyes { transform: none; }
+}

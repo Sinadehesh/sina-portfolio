@@ -52,7 +52,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .fp.tr .fp-h2 { white-space: pre-line; font-size: clamp(2.3rem, 5.2vw, 4.1rem); line-height: 1.02; letter-spacing: -.02em; }
 .tr-head p { margin: 1rem auto 0; max-width: 42em; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: balance; }
 .tr-small { margin: 1.8rem auto 0; max-width: 46rem; text-align: center; font-size: .97rem; }
-@media (max-width: 799px) { .tr-hero { --bar: 4rem; } .tr-mark-logo { width: 5.8rem; } .tr-stage { scroll-margin-top: -1.05rem; } }
+@media (max-width: 799px) { .tr-hero { --bar: 4rem; } .tr-mark-logo { width: 5.8rem; } .tr-stage { scroll-margin-top: -1.05rem; } .tr-demo { padding-top: 1.9rem; } }
 @media (min-width: 900px) and (min-height: 700px) {
   .tr-stage { min-height: min(100svh, 56rem); display: grid; align-content: center; padding-block: clamp(2.6rem, 6svh, 5rem); }
   .tr-head { margin-bottom: clamp(1.4rem, 4svh, 2.8rem); }
@@ -243,7 +243,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-picks a:hover { background: var(--pale); }
 .tr-picks a[aria-current] { background: var(--ink); color: #fff; }
 .tr-top .tr-picks a { border-color: #fff; }
-.tr-top .tr-picks a[aria-current] { background: var(--btn); }
+.tr-top .tr-picks a[aria-current] { background: var(--btn); color: var(--on-btn); }
 .tr-try-note { margin-top: 1.3rem; max-width: 31rem; font-size: .97rem; text-wrap: pretty; }
 .tr-try .fp-link { display: inline-block; padding-block: .7rem; }
 .tr-phone { position: relative; height: clamp(33rem, 100svh - 12rem, 44rem); }
@@ -253,25 +253,13 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-wake { position: absolute; inset: 0; z-index: 2; width: 100%; background: none; border-radius: 2.8rem; }
 .tr-try-arm { --turn: 97deg; --x: 71%; --y: 92%; }
 
-/* ---- 3. The website you change by message ---- */
-.tr-tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem) 4rem minmax(0, 20rem); align-items: center; }
-.tr-say-head { padding-right: clamp(1.5rem, 3vw, 3rem); }
-.tr-say-head h2 span { display: block; transition: opacity .3s; }
-.tr-say-head h2.is-live span { opacity: .3; }
-.tr-say-head h2.is-live .is-now { opacity: 1; }
-.tr-say-head p { margin-top: 1.2rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); }
+/* ---- 3. A chat (the website you change by message is in front.css) ---- */
 .tr-label { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem; }
 .tr-handy { background: #fff; border: 5px solid var(--ink); border-radius: 2.2rem; padding: 1.1rem 1rem 1rem; }
 .tr-handy .tr-label { justify-content: center; padding-bottom: .7rem; border-bottom: 2px solid var(--pale); }
 .tr-chat { min-height: 16.5rem; padding-block: 1rem; display: flex; flex-direction: column; gap: .6rem; }
 .tr-chat li { max-width: 88%; width: fit-content; border-radius: 1.15rem 1.15rem 1.15rem .3rem; background: var(--pale); padding: .65rem .95rem; font-weight: 550; line-height: 1.35; animation: tr-say .45s var(--spring); transform-origin: 0 100%; }
 .tr-chat .is-mine { align-self: end; border-radius: 1.15rem 1.15rem .3rem 1.15rem; background: var(--mid); color: #fff; transform-origin: 100% 100%; }
-.tr-chat.tr-drafts li { position: relative; align-self: end; max-width: 100%; background: none; padding: 0; }
-.tr-drafts li:nth-child(2) { animation-delay: .07s; animation-fill-mode: backwards; }
-.tr-drafts li:nth-child(3) { animation-delay: .14s; animation-fill-mode: backwards; }
-.tr-drafts button { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 3.3rem; border: var(--line); border-radius: 1.3rem 1.3rem .3rem 1.3rem; padding: .7rem 1rem; font: 600 1.12rem/1.2 var(--font-fredoka); text-wrap: balance; background: #fff; transition: background-color .2s; }
-.tr-drafts button:hover { background: var(--pale); }
-.tr-draft-arm { --turn: 16deg; --x: 90%; --y: 34%; }
 .tr-dots { display: flex; gap: .3rem; padding-block: 1rem !important; }
 .tr-dots i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--ink); animation: tr-dot .6s ease-in-out 2 alternate; }
 .tr-dots i:nth-child(2) { animation-delay: .12s; }
@@ -279,16 +267,6 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-reply { min-height: 3.4rem; display: grid; align-items: center; text-align: center; font-weight: 600; }
 .tr-reply .fp-btn { width: 100%; min-height: 3.3rem; animation: tr-pop .5s var(--spring); }
 .tr-reply .fp-link { min-height: 44px; }
-.tr-wire { position: relative; height: 6px; background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 20px); }
-.tr-wire i { position: absolute; left: 0; top: 50%; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--yes); border: var(--line); translate: -50% -50%; scale: 0; }
-.is-yes .tr-wire i { animation: tr-wire .62s cubic-bezier(.5,0,.6,1); }
-.tr-site { background: #fff; border: var(--line); border-radius: 1.4rem; padding: 1rem 1.25rem 1.1rem; box-shadow: 7px 7px 0 var(--ink); }
-.tr-site .tr-label b { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.9rem; }
-.tr-site .tr-label b:not(:empty) { background: var(--yes); color: var(--on-yes); border-radius: 99px; padding: .1rem .7rem; font-size: .86rem; animation: tr-pop .5s var(--spring); }
-.tr-site > .fp-title { display: flex; align-items: center; gap: .5rem; font-size: 1.7rem; margin-block: .5rem .8rem; }
-.tr-site dl > div { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding-block: .65rem; border-top: 2px solid var(--pale); min-height: 3.5rem; perspective: 500px; }
-.tr-site dd { font-weight: 700; text-align: right; }
-.tr-site dd.is-new { background: var(--yes); color: var(--on-yes); border-radius: .6rem; padding: .25rem .7rem; animation: tr-flap .6s var(--spring); }
 
 /* ---- 4. Seven days ---- */
 .tr-stage.tr-days { padding-block: clamp(2.6rem, 6svh, 5rem) 3.4rem; }
@@ -382,14 +360,15 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 .tr-proof p { margin-block: 1rem .6rem; font-size: 1.15rem; }
 .tr-proof .fp-link { display: inline-block; padding-block: .6rem; }
 .tr .ft-compose { color: var(--ink); --btn: var(--yes); --on-btn: var(--on-yes); border-color: var(--ink); box-shadow: none; }
-.fp.tr .ft-compose { padding-top: 2.2rem; }
+.fp.tr .ft-compose { padding-top: 2rem; }
+.tr-demo h2 + p { text-wrap: balance; }
+.fp.tr .ft-compose .ft-primary { font-size: clamp(1rem, 4.7vw, 1.2rem); }
 .tr .ft-compose input { border-color: var(--ink); color: var(--ink); }
 .tr .ft-compose :focus-visible { outline-color: var(--ink) !important; }
-.tr-sign { position: relative; z-index: 1; width: fit-content; max-width: calc(100% - 2rem); min-height: 5rem; margin: 2.4rem auto -1.1rem; display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .8rem 1.5rem; background: var(--mid); color: #fff; border: 4px solid #fff; border-radius: 1.2rem; font-size: 1.7rem; transform-origin: 50% -2.4rem; transition: background-color .3s, color .3s; }
-.tr-sign .fp-title { overflow-wrap: anywhere; line-height: 1.05; }
-.tr-sign::before, .tr-sign::after { content: ""; position: absolute; bottom: 100%; width: 5px; height: 20rem; background: #fff; }
-.tr-sign::before { left: 18%; } .tr-sign::after { right: 18%; }
-.tr-sign.is-lit { background: var(--yes); color: var(--on-yes); animation: tr-swing 1.4s ease-out; }
+.tr-sign { position: absolute; z-index: 1; left: 1.3rem; bottom: -1.8rem; width: max-content; max-width: calc(100% - 2.6rem); min-height: 4.2rem; display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .6rem 1.5rem; background: var(--mid); color: #fff; border: 4px solid #fff; border-radius: 1.2rem; font-size: 1.7rem; transition: background-color .3s, color .3s; }
+/* As big as fits on one line: a letter is about .57 of its height wide, icon and padding take 7.6rem. */
+.tr-sign .fp-title { overflow-wrap: anywhere; line-height: 1.05; font-size: clamp(1.1rem, (100cqw - 7.6rem) * 1.75 / var(--n), 2.1rem); }
+.tr-sign.is-lit { background: var(--yes); color: var(--on-yes); animation: tr-lit .35s var(--out); }
 .tr-faq { max-width: 52rem; margin-top: 1.8rem; border-top: 3px solid var(--ink); }
 .tr-faq details { border-bottom: 3px solid var(--ink); }
 .tr-faq summary { display: flex; align-items: center; gap: 1rem; min-height: 4.4rem; padding-block: .9rem; }
@@ -450,14 +429,7 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-glass :is(img, iframe) { border-radius: 1.95rem 1.95rem 0 0; }
   .tr-try-arm { --turn: 78deg; --x: 72%; --y: 84%; }
 
-  .tr-tool { grid-template-columns: minmax(0, 24rem); justify-content: center; }
-  .tr-say-head { padding: 0 0 1.4rem; text-align: center; }
-  .tr-say-head p { margin-top: .8rem; }
   .tr-chat { min-height: 12.6rem; }
-  .tr-draft-arm { --turn: -88deg; --x: 4%; --y: 56%; }
-  .tr-wire { width: 6px; height: 2.2rem; justify-self: center; background: repeating-linear-gradient(0deg, var(--ink) 0 8px, transparent 8px 15px); }
-  .tr-wire i { left: 50%; top: 0; }
-  .is-yes .tr-wire i { animation-name: tr-wire-down; }
 
   .tr-stage.tr-days { padding-block: 2.8rem 2.6rem; }
   .tr-week { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
@@ -478,8 +450,6 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
   .tr-more { margin-top: .9rem; }
   .tr-inside > div { padding: 0 1.25rem 1.25rem; }
 
-  .tr-sign { margin-top: 1rem; }
-  .tr-sign::before, .tr-sign::after { height: 2rem; border-radius: 9px; }
   .tr-proof .fp-wrap { grid-template-columns: minmax(0, 1fr); }
   .tr-proof img { width: 10.5rem; height: 15rem; }
 }
@@ -510,7 +480,4 @@ html.has-cursor:has(.tr) :is(.is-held .tr-grab, .is-held .tr-grab *) { cursor: g
 @keyframes tr-say { from { scale: .4; opacity: 0; } }
 @keyframes tr-dot { to { translate: 0 -.35rem; } }
 @keyframes tr-thumb { from { translate: 45rem 0; } }
-@keyframes tr-wire { 0% { left: 0; scale: 0; } 20% { scale: 1; } 85% { scale: 1; } 100% { left: 100%; scale: 0; } }
-@keyframes tr-wire-down { 0% { top: 0; scale: 0; } 20% { scale: 1; } 85% { scale: 1; } 100% { top: 100%; scale: 0; } }
-@keyframes tr-flap { from { transform: rotateX(-95deg); } }
-@keyframes tr-swing { 0% { rotate: 0deg; } 20% { rotate: 4deg; } 45% { rotate: -3deg; } 70% { rotate: 1.4deg; } 100% { rotate: 0deg; } }
+@keyframes tr-lit { from { scale: .92; } }

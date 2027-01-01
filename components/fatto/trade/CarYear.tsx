@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { fattoEuro, type FattoLang } from "@/lib/fatto";
 import type { carYear, Said } from "@/lib/fatto-trades";
-import { Mechanic } from "./Giants";
+import { BigCar, Mechanic } from "./Giants";
 import Knobs from "./Knobs";
 import { fit, Scene, weigh } from "./Load";
 
@@ -35,19 +35,10 @@ export default function CarYear({ copy, plate, lang }: { copy: Said<typeof carYe
           front={
             <g className="tr-drop-in">
               <g transform="translate(24 0) scale(.95)">
-                <path fill="var(--ink)" d="M38 206h60v56a12 12 0 0 1-12 12H50a12 12 0 0 1-12-12ZM262 206h60v56a12 12 0 0 1-12 12h-36a12 12 0 0 1-12-12Z" />
-                <g className="tr-chassis" stroke="var(--ink)" strokeWidth="8" fill="var(--main)">
-                  <path d="M44 112H14c-9 0-15-5-15-13s6-13 15-13h34ZM316 112h30c9 0 15-5 15-13s-6-13-15-13h-34Z" />
-                  <path d="M24 138 52 36c5-16 16-24 32-24h192c16 0 27 8 32 24l28 102Z" />
-                  <path d="M50 122 70 46c2-7 8-12 16-12h188c8 0 14 5 16 12l20 76Z" fill="#fff" />
-                  <path d="M14 232v-62c0-20 12-32 30-36l20-4h232l20 4c18 4 30 16 30 36v62c0 10-6 16-16 16H30c-10 0-16-6-16-16Z" />
-                  <rect x="40" y="154" width="52" height="42" rx="16" fill="var(--yes)" />
-                  <rect x="268" y="154" width="52" height="42" rx="16" fill="var(--yes)" />
-                  <path fill="var(--ink)" stroke="none" d="M124 160h112a11 11 0 0 1 0 22H124a11 11 0 0 1 0-22Z" />
-                  <rect x="112" y="196" width="136" height="36" rx="7" fill="#fff" />
+                <BigCar>
                   <text x="180" y="101" stroke="none" textAnchor="middle" fontSize={fit(sum, 204, 62)}>{sum}</text>
                   <text x="180" y="222" stroke="none" textAnchor="middle" fontSize="22">{plate}</text>
-                </g>
+                </BigCar>
               </g>
             </g>
           }>

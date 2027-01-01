@@ -6,6 +6,7 @@ import { Mark } from "./Arm";
 import CarYear from "./CarYear";
 import DayBefore from "./DayBefore";
 import EmptyChairs from "./EmptyChairs";
+import Lifted from "./Lifted";
 import MapChoice from "./MapChoice";
 import MessageTool from "./MessageTool";
 import Packages from "./Packages";
@@ -21,6 +22,7 @@ import "../fatto.css";
 import "./trade.css";
 import "./giants.css";
 import "./load.css";
+import "./front.css";
 import "./turn.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
@@ -161,7 +163,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
 
       <section aria-labelledby="chat-heading" className="tr-stage tr-pale">
         <div className="fp-wrap">
-          <MessageTool copy={copy.chat} ui={ui.chat} name={copy.week.name} icon={copy.icon} />
+          <MessageTool id={id} copy={copy.chat} ui={ui.chat} />
         </div>
       </section>
 
@@ -196,15 +198,15 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
         </div>
       </section>
 
-      <section id="demo" aria-labelledby="demo-heading" className="tr-stage tr-deep">
+      <section id="demo" aria-labelledby="demo-heading" className="tr-stage tr-deep tr-demo">
         <div className="fp-wrap ft-grid ft-demo">
           <div>
-            <h2 id="demo-heading" className="fp-title fp-h2">{copy.form.title}</h2>
+            <h2 id="demo-heading" className="fp-title fp-h2">{ui.formTitle}</h2>
             <p>{ui.formLede}</p>
           </div>
           <div className="ft-compose-wrap">
-            <Sign empty={copy.week.name} icon={copy.icon} />
-            <DemoForm copy={{ ...base.form, ...copy.form, noteWhatsApp: ui.formNote }} email={personalInfo.email} whatsapp={fattoWhatsApp} />
+            <Lifted id={id}><Sign empty={copy.week.name} icon={copy.icon} /></Lifted>
+            <DemoForm copy={{ ...base.form, ...copy.form, venue: ui.formName, chat: ui.formButton, noteWhatsApp: ui.formNote }} email={personalInfo.email} whatsapp={fattoWhatsApp} />
           </div>
           <div className="ft-owner">
             <img src="/images/portrait.jpg" width="512" height="640" alt={base.about.alt} loading="lazy" />
