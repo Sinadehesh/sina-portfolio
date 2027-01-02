@@ -1,0 +1,55 @@
+/* One message changes the website (MessageTool.tsx, Front.tsx): picture, sign and chat fit in one phone screen. */
+.tr-tool { position: relative; display: grid; grid-template: "head site" auto "talk site" auto / minmax(0, 27rem) minmax(0, 37rem); justify-content: center; align-content: center; gap: 1.8rem clamp(2rem, 5vw, 5rem); }
+.tr-say-head { grid-area: head; align-self: end; }
+.tr-talk { grid-area: talk; min-height: 18.8rem; display: flex; flex-direction: column; gap: .7rem; }
+.tr-front { grid-area: site; align-self: center; overflow: hidden; border: 5px solid var(--ink); border-radius: 2.2rem; background: #fff; }
+.tr-say-head h2 span { display: block; transition: opacity .3s; }
+.tr-say-head h2.is-live span { opacity: .3; }
+.tr-say-head h2.is-live .is-now { opacity: 1; }
+.tr-say-head p { margin-top: 1rem; font-size: clamp(1.08rem, 1.5vw, 1.25rem); text-wrap: pretty; }
+.tr-front .tr-label { min-height: 2.9rem; padding: .3rem .9rem .3rem 1.3rem; border-bottom: 5px solid var(--ink); }
+.tr-front .tr-label b:not(:empty) { display: inline-flex; align-items: center; gap: .3rem; background: var(--yes); color: var(--on-yes); border-radius: 99px; padding: .15rem .75rem; font-size: .88rem; animation: tr-pop .5s var(--spring); }
+
+/* The sign has two sides. */
+.tr-shop { position: relative; container-type: inline-size; overflow: hidden; --lit: var(--ink); --on-lit: #fff; }
+.tr-hotel .tr-shop { --lit: #ffd766; --on-lit: var(--ink); }
+.tr-garage .tr-shop { --lit: var(--yes); --on-lit: var(--on-yes); }
+.tr-board { position: absolute; top: 4%; left: 50%; translate: -50% 0; width: min(78%, 24rem); perspective: 700px; }
+.tr-board > div { display: grid; transform-style: preserve-3d; transition: transform .9s var(--spring); }
+.is-changed .tr-board > div { transform: rotateX(-180deg); }
+.tr-board p { grid-area: 1 / 1; display: grid; justify-items: center; padding: 2.2cqw .6rem 2.8cqw; text-align: center; background: #fff; border: 5px solid var(--ink); border-radius: 1.1rem; backface-visibility: hidden; }
+.tr-board p + p { transform: rotateX(180deg); background: var(--lit); color: var(--on-lit); }
+.tr-board span { font-weight: 700; font-size: max(.95rem, 3.4cqw); line-height: 1.2; }
+.tr-board b { font-size: min(10.5cqw, 4rem); line-height: 1; white-space: nowrap; }
+
+/* The fronts. Every place changes in its turn. */
+.fr { --glow: #ffd766; --tail: #e63946; display: block; width: 100%; }
+.fr-glass { fill: var(--mid); transition: fill .12s calc(var(--k) * 60ms); }
+.fr-who { transform: translateY(var(--hide, 56px)); transition: transform .3s cubic-bezier(.5,0,.8,.5) calc(var(--k) * 40ms); }
+.fr-gym .fr-who { transform: scale(.3); transform-origin: 0 276px; opacity: 0; transition: transform .25s cubic-bezier(.5,0,.8,.5) calc(var(--k) * 40ms), opacity 0s calc(.25s + var(--k) * 40ms); }
+.is-changed .fr-glass { fill: var(--glow); }
+.is-changed .fr-who { transform: none; opacity: 1; transition: transform .55s var(--spring) calc(var(--k) * 60ms + 40ms); }
+/* Shutters: the practice's come down, the garage's go up. */
+.fr-slats { transform-box: fill-box; }
+.fr-dentist .fr-slats, .is-changed .fr-garage .fr-slats { transform: translateY(-101%); transition: transform .45s cubic-bezier(.5,0,.3,1) calc(var(--k, 0) * 90ms); }
+.fr-garage .fr-slats, .is-changed .fr-dentist .fr-slats { transform: none; transition: transform .5s cubic-bezier(.5,0,.3,1.25) calc(var(--k, 0) * 60ms); }
+
+/* The chat under it. */
+.tr-talk .tr-chat { min-height: 0; padding: 0; }
+.tr-talk .tr-chat li:not(.is-mine) { background: #fff; }
+.tr-talk .tr-chat .tr-fatto { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .6rem; }
+.tr-fatto b { font-size: 1.7rem; line-height: 1.1; }
+.tr-fatto span { font-size: .95rem; }
+.tr-yes { width: 100%; min-height: 4rem; font-size: 1.6rem; }
+.tr-tool .tr-yes, .tr-flyer { --btn: var(--yes); --on-btn: var(--on-yes); }
+.tr-next { align-self: end; display: flex; align-items: center; gap: .7rem; min-height: 3.3rem; margin-top: auto; border: var(--line); border-radius: 1.3rem 1.3rem .3rem 1.3rem; padding: .7rem 1rem; background: #fff; font: 600 1.12rem/1.2 var(--font-fredoka); animation: tr-pop .5s var(--spring) .9s backwards; transition: background-color .2s; }
+.tr-next:hover { background: var(--yes); color: var(--on-yes); }
+.tr-flyer { position: absolute; z-index: 5; left: 0; top: 0; padding: .4rem 1.3rem; border: var(--line); border-radius: 99px; background: var(--btn); color: var(--on-btn); font: 700 1.6rem/1.2 var(--font-fredoka); pointer-events: none; visibility: hidden; }
+
+@media (max-width: 899px) {
+  .tr-tool { grid-template: "head" auto "site" auto "talk" auto / minmax(0, 25rem); gap: .9rem; }
+  .tr-say-head { text-align: center; padding-bottom: .5rem; }
+  .tr-front { border-radius: 1.8rem; }
+  .tr-front .tr-label { min-height: 2.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tr-tool :is(.fr *, .tr-board > div) { transition: none !important; } }

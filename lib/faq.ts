@@ -6,6 +6,8 @@ export interface FaqItem {
   answer: string;
   /** Case-study slugs cited as proof; rendered as links. */
   proof: string[];
+  /** Where to read more, shown after the answer on the Fatto! pages. */
+  link?: { href: string; label: string };
   featured?: boolean;
   /**
    * Questions tagged "consumer-psychology" appear on /consumer-psychology/, and "local-marketing" ones on
@@ -147,9 +149,10 @@ export const faqs: FaqItem[] = [
     topic: "local-marketing",
   },
   {
-    question: "Does Fatto! work for gyms and dentists too?",
+    question: "Does Fatto! work for hotels, gyms, garages and dentists too?",
     answer:
-      "Yes. For a gym, the website shows classes, times and prices, and with “Bring them back” your members carry your card on their phone. For dentists and clinics, Sina sets up the website and the Google Maps listing with services, opening hours and how to book, and the medical director approves every text. Clinics get no discounts, offers, loyalty card or promises about treatment, and the package is adapted together. For now, the real example to show is a bar.",
+      "Yes. Each of them has its own page, with an example website to try. Their websites are bigger, with a page for every room, class, job or treatment, so the first package is 590 euros once, then 50 euros a month like a bar's. Dentists get information only: no discounts, offers, loyalty card or promises about treatment, and the medical director approves every text. For now, the real example to show is a bar.",
+    link: { href: "/fatto/who-for", label: "Choose your trade" },
     proof: ["turkish-bar-torino"],
     topic: "local-marketing",
   },

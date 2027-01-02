@@ -1,0 +1,64 @@
+"use client";
+
+import { useState } from "react";
+import { fattoEuro, type FattoLang } from "@/lib/fatto";
+import type { emptyChairs, Said } from "@/lib/fatto-trades";
+import Giant from "./Giants";
+import Knobs from "./Knobs";
+import { fit, Scene, weigh } from "./Load";
+import { Person } from "./People";
+
+/** Of every ten people, four had no check-up in the last year: these places are empty. */
+const EMPTY = [1, 3, 5, 8];
+
+const LOOKS = [0, 3, 1, 2, 0, 1, 2, 0, 3, 1];
+
+/** Dentists: the dentist under the tooth, and below them ten people. Four skip their check-up, and that is the weight. */
+export default function EmptyChairs({ copy, plate, lang }: { copy: Said<typeof emptyChairs>; plate: string; lang: FattoLang }) {
+  const [v, setV] = useState({ missed: 200, worth: 80 });
+  const total = v.missed * v.worth;
+  const sum = fattoEuro(total, lang);
+  const each = `−${fattoEuro(v.worth, lang)}`;
+  return (
+    <div className="tr-lead">
+      <div className="tr-sky">
+        <Scene tall={460} load={weigh(total, 1000, 200000)} front={
+          <>
+            <path d="M-900 252H1300V900H-900Z" fill="var(--pale)" stroke="var(--ink)" strokeWidth="8" />
+            {copy.names.map((name, i) => {
+              const gone = EMPTY.includes(i);
+              return (
+                <g key={name} transform={`translate(${8 + (i % 5) * 77.5} ${i < 5 ? 268 : 359})`} className={gone ? "tr-seat is-empty" : "tr-seat"}>
+                  <path className="tr-hole" d="M6 66V34a26 26 0 0 1 52 0v32" stroke="var(--ink)" strokeWidth="5" strokeDasharray="2 10" />
+                  <text className="tr-hole" x="32" y="53" textAnchor="middle" fontSize={fit(each, 46, 22)}>{each}</text>
+                  <g className="tr-sitter">
+                    <Person look={LOOKS[i]} />
+                  </g>
+                  <path d="M0 69H64" stroke="var(--ink)" strokeWidth="7" />
+                  <text className="tr-who" x="32" y="87" textAnchor="middle" fontSize="13.5">{name}</text>
+                </g>
+              );
+            })}
+          </>
+        }>
+          <Giant id="dentist" className="tr-giant" words={{
+            load: <text x="130" y="75" textAnchor="middle" fontSize={fit(sum, 196, 58)}>{sum}</text>,
+            who: <text x="130" y="148" textAnchor="middle" fontSize="21" style={{ fill: "#fff" }}>{plate}</text>,
+          }} />
+        </Scene>
+      </div>
+      <div className="tr-ground">
+        <p className="tr-for" aria-hidden="true">{copy.toll}</p>
+        <p className="sr-only" aria-live="polite">{`${sum} ${plate.toLowerCase()} ${copy.toll}.`}</p>
+        <Knobs
+          knobs={[
+            { id: "missed", label: copy.knobs.missed, value: v.missed, shown: String(v.missed), min: 10, max: 1000, step: 10 },
+            { id: "worth", label: copy.knobs.worth, value: v.worth, shown: fattoEuro(v.worth, lang), min: 30, max: 300, step: 10 },
+          ]}
+          onChange={(id, value) => setV({ ...v, [id]: value })}
+        />
+        <p className="tr-source">{copy.note}</p>
+      </div>
+    </div>
+  );
+}

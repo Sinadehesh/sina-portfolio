@@ -1,0 +1,34 @@
+/* The five owners stuck in their objects (Giants.tsx). "g-who" is the owner, "g-load" the weight. */
+.gi { overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; --o: var(--ink); --ow: 10; --up: 1; }
+.gi .k { stroke: var(--o); stroke-width: var(--ow); }
+.gi .w { fill: #fff; }
+.gi .e { fill: var(--ink); }
+.gi text { font-family: var(--font-fredoka); font-weight: 700; letter-spacing: -.03em; fill: var(--ink); }
+.g-halo { --o: #fff; --ow: 24; }
+.g-eyes { transform-box: fill-box; transform-origin: 50% 50%; }
+.g-who, .g-load, .g-plate, .g-body { transition: transform .4s var(--spring); }
+
+/* At rest the weight leans on its owner. */
+.gi-dentist .g-load { transform-origin: 130px 110px; transform: rotate(-7deg); }
+.gi-hotel .g-load { transform-origin: 134px 110px; transform: rotate(-10deg); }
+.gi-garage .g-load { transform-origin: 130px 117px; }
+.g-body { transform: translateY(60px); }
+.g-left { transform-origin: 20px 150px; transform: rotate(-21deg); }
+.g-right { transform-origin: 240px 150px; transform: rotate(21deg); }
+.g-straight { opacity: 0; }
+
+/* Touch it and it is lifted: the owner comes out. "--up" says how high. */
+.g-lift:is(:hover, :focus-visible, :active, [data-turn]) {
+  .gi-bar .g-who { transform: translateY(-50px); }
+  .gi-dentist .g-load { transform: translate(5px, calc(-80px * var(--up))) rotate(9deg); }
+  .gi-dentist .g-who { transform: translateY(-24px); }
+  .gi-garage .g-load { transform: translate(-8px, calc(-86px * var(--up))) rotate(-14deg); }
+  .g-body { transform: none; }
+  .gi-gym .g-load { transform: translateY(-40px); }
+  .gi-gym .g-bent { opacity: 0; }
+  .gi-gym .g-straight { opacity: 1; }
+  .g-plate { transform: none; }
+  .gi-hotel .g-load { transform: translate(2px, calc(-68px * var(--up))) rotate(13deg); }
+  .gi-hotel .g-who { transform: translateY(-12px); }
+}
+@keyframes g-blink { 50% { scale: 1 .1; } }

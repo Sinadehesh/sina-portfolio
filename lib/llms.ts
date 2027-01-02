@@ -18,6 +18,7 @@ import {
 import { articlePath, getArticles, getTopic, topics } from "./articles";
 import { expertise } from "./expertise";
 import { fatto, fattoEuro, fattoIt, fattoPackages } from "./fatto";
+import { hub, hubPath, tradePrices, trades } from "./fatto-trades";
 import { literature } from "./data";
 import { playableGames, playPath } from "./play";
 import { faqs } from "./faq";
@@ -73,6 +74,10 @@ const fattoSection = () =>
     ),
     "",
     "A free demo comes first.",
+    "",
+    `Those prices are for bars, restaurants and shops. Hotels, gyms, garages and dental practices get a bigger website, with three packages at ${tradePrices.map((p) => `${fattoEuro(p.setup, "en")} + ${fattoEuro(p.monthly, "en")} a month`).join(", ")}. Each has its own page:`,
+    "",
+    ...Object.values(trades).map((trade) => `- **${trade.short.en}**: ${trade.description.en} ${absoluteUrl(trade.path.en)} (in Italian: ${absoluteUrl(trade.path.it)})`),
     "",
     `First client: Turkish Bar in Torino's Parco Braccini (${absoluteUrl(fatto.example.casePath)}; in Italian: ${absoluteUrl(fattoIt.example.casePath)}).`,
   ].join("\n");
@@ -207,8 +212,9 @@ export function buildLlmsTxt(): string {
     "",
     "## Key pages",
     "",
-    `- [${fatto.name}](${absoluteUrl(fatto.path)}): local marketing for bars, restaurants, gyms, dentists and shops in Torino: Google Maps, websites, tap-to-review cards, Search Console and Analytics, in plain words.`,
+    `- [${fatto.name}](${absoluteUrl(fatto.path)}): local marketing for bars, restaurants and shops in Torino: Google Maps, websites, tap-to-review cards, Search Console and Analytics, in plain words.`,
     `- [${fattoIt.name}, in italiano](${absoluteUrl(fattoIt.path)}): ${fattoIt.tagline.toLowerCase()} a Torino, spiegato con parole semplici.`,
+    `- [${hub.title.en}](${absoluteUrl(hubPath.en)}): one page each for hotels, gyms, garages and dental practices, with an example website to try and prices.`,
     `- [Consumer psychology consulting](${absoluteUrl(consumerPsychology.path)}): services, principles, process and consumer psychology FAQ.`,
     ...expertise.map((e) => `- [${e.name}](${absoluteUrl(e.path)}): ${e.blurb}`),
     `- [FAQ](${absoluteUrl("/#faq")}): answers to common hiring and product questions.`,

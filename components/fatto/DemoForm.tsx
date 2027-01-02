@@ -11,6 +11,8 @@ export interface DemoFormCopy {
   package: string;
   clear: string;
   button: string;
+  /** The WhatsApp button, where it says more than "WhatsApp". */
+  chat?: string;
   note: string;
   noteWhatsApp: string;
   fallback: string;
@@ -115,7 +117,7 @@ export default function DemoForm({ copy, email, whatsapp }: {
       )}
       <a className="fp-btn fp-btn-ink ft-primary" data-contact={preferMail ? "mail" : "whatsapp"}
         href={preferMail ? mailto : chat} target={preferMail ? undefined : "_blank"} rel="noopener noreferrer" referrerPolicy="no-referrer">
-        {preferMail ? copy.button : <><ChatIcon /> WhatsApp</>}
+        {preferMail ? copy.button : <><ChatIcon /> {copy.chat ?? "WhatsApp"}</>}
       </a>
       <div className="ft-options">
         {whatsapp && (preferMail

@@ -1,0 +1,75 @@
+/* The top of each page: the owner carries what the problem costs in a year (Load.tsx).
+   "--load" is how heavy it is, from 0 to 1. The ground under the picture holds the visitor's own numbers. */
+.tr-lead { grid-column: 3 / -1; min-width: 0; display: flex; flex-direction: column; overflow: clip; background: var(--pale); color: var(--ink); border-left: 8px solid var(--ink);
+  min-height: max(35rem, min(52rem, calc(100svh - 6.2rem))); --fill: var(--mid); --rest: color-mix(in srgb, var(--ink) 20%, var(--pale)); }
+.tr-gym .tr-lead { border-color: var(--btn); }
+.tr-sky { container-type: inline-size; flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; padding-top: 1.6rem; }
+/* One pixel under the picture, so that no thin line shows between the two. */
+.tr-ground { position: relative; display: grid; justify-items: center; gap: .9rem; margin-top: -1px; padding: 0 clamp(1.25rem, 3vw, 3rem) 1.5rem; }
+.tr-ground > * { width: 100%; max-width: 35rem; }
+.tr-gym .tr-ground { background: var(--ink); color: #fff; --fill: var(--btn); --rest: #555; }
+.tr-garage .tr-ground { background: var(--mid); color: #fff; --fill: var(--btn); --rest: color-mix(in srgb, #fff 32%, var(--mid)); }
+.fp.tr .tr-ground :focus-visible { outline-color: currentColor; }
+.tr-for { text-align: center; font: 600 clamp(1.25rem, 1.9vw, 1.6rem)/1.2 var(--font-fredoka); text-wrap: balance; }
+.tr-source { color: inherit; opacity: .86; }
+
+.tr-scene { position: relative; z-index: 1; flex: none; aspect-ratio: 390 / var(--tall); width: min(100%, 34rem, (100svh - var(--under, 21.5rem)) * 390 / var(--tall)); --sink: calc(var(--load) - .5); }
+/* A drawing may run on to both edges of the page, and ends where the picture ends. */
+.tr-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: inset(-100% calc((100% - 100cqw) / 2) 0); }
+.tr-scene .tr-giant { inset: auto; height: auto; transition: translate .35s var(--out); }
+.tr-scene .tr-who { font-family: var(--font-sans); letter-spacing: 0; }
+
+/* Hotels: the bell comes down over the eyes and the whole tower presses. */
+.tr-hotel .tr-scene { --under: 25rem; }
+.tr-hotel .tr-giant { left: 9.74%; top: 1.5%; width: 78.67%; translate: 0 calc(var(--sink) * 5%); }
+.tr-scene .gi-hotel .g-load { transform: translateY(calc(var(--sink) * 44px)) rotate(-10deg); }
+/* Dentists: tooth and dentist go down behind the counter together. */
+.tr-dentist .tr-giant { left: 13.33%; top: 3%; width: 73.33%; translate: 0 calc(var(--sink) * 15%); }
+.tr-sitter { transition: translate .45s cubic-bezier(.5,0,.8,.5), opacity .2s; }
+.tr-seat { clip-path: none; }
+.tr-hole { opacity: 0; transition: opacity .2s; }
+.is-empty .tr-sitter { translate: 0 30px; opacity: 0; transition: translate .35s cubic-bezier(.5,0,.8,.5), opacity .25s .1s; }
+.is-empty .tr-hole { opacity: 1; transition-delay: .2s; }
+.is-empty .tr-who { opacity: .55; text-decoration: line-through; }
+/* Gyms: the knees give way and the bar bends (the bend is drawn in WhoStays.tsx). */
+.tr-gym .tr-giant { left: 7.69%; top: 32.65%; width: 85.33%; clip-path: inset(-100% -100vw 12%); }
+/* Garages: the car sinks on its wheels, and the mechanic into the pit. */
+.tr-garage .tr-giant { left: 17.36%; top: 50.48%; width: 57.33%; translate: 0 calc(var(--sink) * 5%); }
+.tr-chassis { transform: translateY(calc(var(--sink) * 26px)); transition: transform .35s var(--out); }
+
+@media (max-width: 899px) {
+  .tr-lead { min-height: 0; border-left: 0; border-top: 8px solid var(--ink); }
+  .tr-sky { padding-top: 1rem; }
+  .tr-scene { width: min(100%, 31rem); }
+  .tr-ground { gap: .7rem; padding: 0 var(--gutter) 1.6rem; }
+}
+
+/* On arrival the weight is put down on its owner. The number can be read from the first moment. */
+@media (prefers-reduced-motion: no-preference) {
+  .tr-scene .gi .g-load { animation: tr-put-down .5s cubic-bezier(.5,0,.3,1.4) backwards; }
+  .tr-drop-in { animation: tr-put-down .5s cubic-bezier(.5,0,.3,1.4) backwards; }
+  .tr-scene .g-eyes { animation: g-blink .15s linear .62s; }
+  .tr-case { animation: tr-slide-in .4s var(--out) calc(var(--k) * 60ms) backwards; }
+}
+@keyframes tr-put-down { from { translate: 0 -3.5rem; } }
+@keyframes tr-slide-in { from { translate: 30rem 0; } }
+@media (prefers-reduced-motion: reduce) { .tr-scene :is(*, svg) { transition: none !important; } }
+
+/* The end of the page (Lifted.tsx): the finger takes the weight off, and the owner stands behind their own sign. */
+.tr-lift { position: relative; container-type: inline-size; height: clamp(11rem, 100svh - 29.3rem, 16.8rem); color: var(--ink); }
+@media (min-width: 800px) { .tr-lift { height: clamp(16rem, 100svh - 27rem, 20rem); } }
+.tr-lift-room { position: absolute; inset: 0; overflow: hidden; background: var(--pale); border: 5px solid var(--ink); border-bottom: 0; border-radius: 2rem 2rem 0 0; }
+.tr-lift .gi { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tr-lift .gi :is(.g-left, .g-right) { transform: none; }
+.tr-lift .g-eyes { transform: translate(6px, -5px); }
+.fp.tr .tr-lift ~ .ft-compose { margin-top: 0; border-radius: 0 0 2rem 2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .tr-lift-arm { transition: transform .45s var(--out); }
+  .tr-lift-go { transition: transform .6s var(--spring) .3s; transform-origin: 228px 118px; }
+  .tr-lift-who { transition: transform .5s var(--spring) .4s; }
+  body:not(.js-off) .tr-lift:not(.is-up) .tr-lift-arm { transform: translate(190px, 170px); }
+  body:not(.js-off) .tr-lift:not(.is-up) .tr-lift-go { transform: translate(-98px, 62px) rotate(-16deg); }
+  body:not(.js-off) .tr-lift:not(.is-up) .tr-lift-who { transform: translateY(22px); }
+  .tr-lift .g-eyes { transition: transform .3s var(--out) .75s; }
+  body:not(.js-off) .tr-lift:not(.is-up) .g-eyes { transform: none; }
+}

@@ -29,13 +29,11 @@ const mapChecks = {
     ["Orari", "Controlla il prossimo festivo. Se l’orario cambia, inserisci l’orario speciale così chi organizza la visita sa quando venire.", "Vorrei sistemare gli orari su Google Maps."],
     ["Ingresso", "Prova il percorso a piedi. Se termina sul retro, correggi il segnaposto. Aggiungi una foto della porta vista dalla strada.", "Vorrei rendere più facile trovare l’ingresso su Google Maps."],
     ["Prezzi", "Apri il listino dal telefono. Se trovi solo una vecchia foto, collega una versione leggibile con i prezzi di oggi.", "Vorrei far trovare il listino aggiornato su Google Maps."],
-    ["Prenotazioni", "Prova a prenotare dalla scheda. Controlla che il numero arrivi alla reception e che il link porti direttamente alla prenotazione.", "Vorrei rendere più chiare le modalità di prenotazione su Google Maps."],
   ],
   en: [
     ["Hours", "Check the next public holiday. If your hours change, set special hours so customers can plan their visit.", "I’d like to correct my hours on Google Maps."],
     ["Entrance", "Try walking directions. If they end at the back door, move the pin. Add a photo of the entrance from the street.", "I’d like to make my entrance easier to find on Google Maps."],
     ["Prices", "Open your price list on a phone. If you only see an old photo, link to a readable version with today’s prices.", "I’d like customers to find current prices on Google Maps."],
-    ["Booking", "Try booking from the listing. Check that the number reaches reception and the link takes you straight to the booking page.", "I’d like to make booking instructions clearer on Google Maps."],
   ],
 };
 
@@ -73,7 +71,7 @@ function Loyalty({ it }: { it: boolean }) {
   );
 }
 
-function Review({ it, clinic }: { it: boolean; clinic: boolean }) {
+function Review({ it }: { it: boolean }) {
   const [step, setStep] = useState(0);
   return (
     <div aria-live="polite">
@@ -90,10 +88,10 @@ function Review({ it, clinic }: { it: boolean; clinic: boolean }) {
           <strong>{it ? "Grazie della visita!" : "Thanks for visiting!"}</strong>
           {step === 1 && <div className="ft-review-options">
             <button type="button" onClick={() => setStep(2)}>{it ? "Lascia una recensione" : "Leave a review"}</button>
-            <button type="button" onClick={() => setStep(3)}>{clinic ? (it ? "Orari dello studio" : "Practice hours") : (it ? "Vedi il menu" : "View the menu")}</button>
+            <button type="button" onClick={() => setStep(3)}>{it ? "Vedi il menu" : "View the menu"}</button>
           </div>}
           {step === 2 && <p>{it ? "Qui si aprirebbe Google. Questa è una prova, nessuna recensione viene pubblicata." : "This would open Google. This is a demo and no review will be posted."}</p>}
-          {step === 3 && (clinic ? <p>{it ? "Orari di esempio" : "Sample opening hours"}<br />{it ? "Lun – Ven · 9 – 17" : "Mon – Fri · 9 am to 5 pm"}</p> : <p>{it ? "Menu di esempio" : "Sample menu"}<br />Caffè €1,20 · Cappuccino €1,50</p>)}
+          {step === 3 && <p>{it ? "Menu di esempio" : "Sample menu"}<br />Caffè €1,20 · Cappuccino €1,50</p>}
           <button type="button" className="fp-link" onClick={() => setStep(step === 1 ? 0 : 1)}>{it ? "Indietro" : "Back"}</button>
         </>
       )}
@@ -123,7 +121,6 @@ export default function CustomerTrial({ lang, packages, whatsapp, hands }: {
   const it = lang === "it";
   const [goal, setGoal] = useState(0);
   const [venue, setVenue] = useState("");
-  const [clinic, setClinic] = useState(false);
   const [check, setCheck] = useState<number | null>(null);
   const ids = trialIds[lang];
   // An owner can open one specific example straight from a shared message.
@@ -133,7 +130,6 @@ export default function CustomerTrial({ lang, packages, whatsapp, hands }: {
       const index = ids.indexOf(location.hash.slice(1));
       if (index < 0) return;
       setGoal(index);
-      if (index > 1) setClinic(false);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => document.getElementById(ids[index])?.scrollIntoView({ block: "start" }));
     };
@@ -154,18 +150,13 @@ export default function CustomerTrial({ lang, packages, whatsapp, hands }: {
   const plan = packages[[0,0,1,2][goal]];
   const greeting = it ? "Ciao Sina, " : "Hi Sina, ";
   const ask = it ? " Mi fai vedere una demo gratuita per la mia attività?" : " Could I see a free demo for my business?";
-  const clinicLine = clinic ? (it ? " Per uno studio medico o dentistico." : " For a medical or dental practice.") : "";
-  const intro = greeting + (finding?.[2] || request) + clinicLine + ask;
+  const intro = greeting + (finding?.[2] || request) + ask;
   const fullMessage = intro + (venue.trim() ? "\n" + venue.trim() : "");
   const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(venue.trim() || "Turkish Bar Torino Via Osasco 21A");
   return (
     <div className="ft-trial" data-animate="">
-      <label className="ft-clinic ft-js">
-        <input type="checkbox" checked={clinic} onChange={(e) => { setClinic(e.target.checked); setCheck(null); if (goal > 1) chooseGoal(0); }} />
-        {it ? "Gestisco uno studio medico o dentistico" : "I run a medical or dental practice"}
-      </label>
       <div className="ft-goals ft-js" role="group" aria-label={it ? "Il tuo obiettivo" : "Your goal"}>
-        {options.map(([name],i) => (clinic && i > 1) ? null : (
+        {options.map(([name],i) => (
           <button key={i} id={ids[i]} aria-pressed={goal === i} aria-controls="ft-experience" type="button" onClick={() => chooseGoal(i)}>
             <span className={"ft-art ft-art-" + i}>{hands[i]}</span>
             <span className="fp-title">{name}</span>
@@ -184,27 +175,24 @@ export default function CustomerTrial({ lang, packages, whatsapp, hands }: {
             </a>
             <small>{it ? "Si apre Google Maps in una nuova scheda." : "Opens Google Maps in a new tab."}</small>
           </div>}
-          {goal === 1 && <Review it={it} clinic={clinic} />}
+          {goal === 1 && <Review it={it} />}
           {goal === 2 && <Loyalty it={it} />}
           {goal === 3 && <Social lang={lang} />}
         </div>
         <div className="ft-recommend">
           <div aria-live="polite">
             <h3 className="fp-title">{headline}</h3>
-            <p>{clinic && goal === 0
-              ? (it ? "Chi cerca lo studio trova subito orari, ingresso e indicazioni per prenotare? Controlla la scheda dal telefono." : "Can patients find your hours, entrance and booking details? Open your listing on a phone.")
-              : detail}</p>
+            <p>{detail}</p>
             {goal === 0 && <div className="ft-check ft-js">
               <p>{it ? "Cosa vuoi controllare?" : "What would you like to check?"}</p>
               <div role="group" aria-label={it ? "Controlla la scheda" : "Check your listing"}>
-                {[0, 1, clinic ? 3 : 2].map((id) => (
-                  <button key={id} type="button" aria-pressed={check === id} onClick={() => setCheck(check === id ? null : id)}>{mapChecks[lang][id][0]}</button>
+                {mapChecks[lang].map(([name], id) => (
+                  <button key={id} type="button" aria-pressed={check === id} onClick={() => setCheck(check === id ? null : id)}>{name}</button>
                 ))}
               </div>
               {finding && <p className="ft-tip">{finding[1]}</p>}
             </div>}
-            {clinic ? <p className="ft-match">{it ? "Solo informazioni approvate dal direttore sanitario. Nessuna promozione o tessera. Concordiamo il preventivo insieme." : "Only information approved by the medical director. No promotions or loyalty schemes. We agree on a custom quote."}</p>
-              : <p className="ft-match"><a href="#price"><strong>{plan.title}</strong> · {plan.price}</a></p>}
+            <p className="ft-match"><a href="#price"><strong>{plan.title}</strong> · {plan.price}</a></p>
           </div>
           {venue.trim() && goal !== 0 && <p className="ft-business">{venue.trim()}{" "}<button type="button" className="fp-link" onClick={() => setVenue("")}>{it ? "Rimuovi" : "Remove"}</button></p>}
           <div className="ft-actions">
