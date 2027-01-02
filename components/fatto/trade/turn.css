@@ -5,6 +5,7 @@
 .st-shop a[data-turn] .st-giant, .tr-giant { view-transition-name: giant; }
 .tr-in-front { view-transition-name: in-front; }
 .fp .fp-bar { view-transition-name: bar; }
+.tr-note { view-transition-name: note; }
 @media (min-width: 900px) { .tr-pitch { view-transition-name: words; } }
 @media (max-width: 899px) { .tr-ask-line { view-transition-name: words; } }
 
@@ -21,7 +22,7 @@ html[data-turned] :is(.tr-mark-hand, .st-giant .g-who, .st-giant .g-eyes) { anim
 ::view-transition-old(shop), ::view-transition-new(shop) { width: 100%; height: 100%; object-fit: none; object-position: 0 0; }
 ::view-transition-group(giant) { z-index: 2; }
 ::view-transition-group(in-front), ::view-transition-group(words) { z-index: 3; }
-::view-transition-group(bar) { z-index: 4; }
+::view-transition-group(bar), ::view-transition-group(note) { z-index: 4; }
 ::view-transition-old(giant) { animation: turn-out .1s step-end forwards; }
 ::view-transition-new(giant), ::view-transition-new(in-front) { animation: turn-in .1s step-end backwards; }
 

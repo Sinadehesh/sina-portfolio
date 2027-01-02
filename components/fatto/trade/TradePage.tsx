@@ -26,7 +26,7 @@ import "./front.css";
 import "./turn.css";
 import { personalInfo } from "@/lib/content";
 import { fatto, fattoIt, fattoLimits, fattoPaths, fattoWhatsApp, type FattoLang } from "@/lib/fatto";
-import { aYear, carYear, emptyChairs, hubPath, nextCheck, nightCover, nightSaved, say, serviceRoad, tradePrices, trades, tradeUi, visitCard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
+import { aYear, carYear, emptyChairs, hubPath, nextCheck, nightCover, nightSaved, say, serviceRoad, tradeDraft, tradePrices, trades, tradeUi, visitCard, whoStays, yearBill, type TradeId } from "@/lib/fatto-trades";
 import { packageOffer } from "@/lib/fatto-offer";
 import { absoluteUrl, breadcrumbNode, faqPageNode, PERSON_ID } from "@/lib/schema";
 
@@ -37,6 +37,7 @@ export function tradeMetadata(id: TradeId, lang: FattoLang): Metadata {
   return {
     title,
     description,
+    ...(tradeDraft ? { robots: { index: false, follow: false } } : {}),
     alternates: {
       canonical: path,
       languages: { en: trades[id].path.en, it: trades[id].path.it, "x-default": trades[id].path.en },
@@ -121,6 +122,7 @@ export default function TradePage({ id, lang }: { id: TradeId; lang: FattoLang }
         ]}
       />
       <Turn />
+      {tradeDraft && <p className="tr-note">{ui.draft}</p>}
       <div className="fp-bar">
         <nav className="fp-wrap ft-nav" aria-label="Fatto!">
           <a href="#top"><Mark /></a>

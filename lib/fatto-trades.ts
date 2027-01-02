@@ -3,14 +3,14 @@
  * Every page has the same sections (components/fatto/trade/TradePage.tsx); the words, colours, prices and
  * one graphic of its own come from here. Each text is written once in both languages with `t(italian, english)`.
  *
- * Sina approved the colours on Dec 31, 2026 and the prices on Jan 1, 2027.
+ * NOT PUBLIC: while `tradeDraft` is true the pages say so and stay out of search engines. The owner decides when
+ * they go public: then set it to false, build and merge.
  *
- * THE OFFER (Sina, Jan 1, 2027: "stick to the bar and restaurants first … provide similar things for the other ones
- * … unless there is a clear thing that we can do"). Everybody gets the same three steps as a bar, under the same
- * names; only the words change. Nothing the owner has to keep up to date by hand, no cameras, no messages to send.
- * Something of its own only where the need is clear: the date of the next inspection or check-up, which customers
- * save in the calendar of their own phone. Parts with `to` can be tried on the example websites (venue-kit).
- * Sina, Dec 31: a page opens with what the problem costs in a year, readable in one glance, never as a percentage.
+ * THE OFFER: everybody gets the same three steps as a bar, under the same names; only the words change. Nothing the
+ * business has to keep up to date by hand, no cameras, no messages to send. Something of its own only where the need
+ * is clear: the date of the next inspection or check-up, which customers save in the calendar of their own phone.
+ * Parts with `to` can be tried on the example websites (venue-kit).
+ * A page opens with what the problem costs in a year, readable in one glance, never as a percentage.
  *
  * Rules for the words: "tu", never "Lei"; no first-place, "guaranteed" or "most popular"; no rewards for reviews;
  * for dentists only information, never offers or promises (L. 145/2018, art. 1, c. 525).
@@ -18,6 +18,8 @@
 
 import type { IconName } from "@/components/fatto/trade/icons";
 import { fatto, fattoIt, fattoPackages, type FattoLang } from "./fatto";
+
+export const tradeDraft: boolean = true;
 
 export interface Text { it: string; en: string }
 const t = (it: string, en: string): Text => ({ it, en });
@@ -84,10 +86,11 @@ export interface Trade {
 
 /** A bigger website than a bar's (a page for every room, class, job or treatment) costs this much more, once. */
 const BIGGER_SITE = 290;
-/** Prices in euros: a bar's, plus the bigger website. The months cost the same as for a bar. Chosen by Sina on Jan 1, 2027. */
+/** Prices in euros: a bar's, plus the bigger website. The months cost the same as for a bar. Set by the owner. */
 export const tradePrices = fattoPackages.map((p) => ({ setup: p.setup + BIGGER_SITE, monthly: p.monthly }));
 
 export const tradeUi = {
+  draft: t("Anteprima: non è ancora pubblica.", "Preview: not public yet."),
   example: t("Esempio", "Example"),
   nav: { how: t("Come funziona", "How it works"), price: t("Prezzi", "Prices") },
   cta: t("Demo su WhatsApp", "Demo on WhatsApp"),
@@ -971,7 +974,7 @@ export const serviceRoad = {
   ),
 };
 
-/* The first screen: the visitor picks their trade. Sina chose the street on Jan 1, 2027. */
+/* The first screen: a street where the visitor picks their trade. */
 
 export const hubPath = t("/it/fatto/per-chi", "/fatto/who-for");
 export const hub = {

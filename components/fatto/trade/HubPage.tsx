@@ -9,7 +9,7 @@ import "./giants.css";
 import "./street.css";
 import "./turn.css";
 import type { FattoLang } from "@/lib/fatto";
-import { hub, hubPath, say, trades } from "@/lib/fatto-trades";
+import { hub, hubPath, say, tradeDraft, trades, tradeUi } from "@/lib/fatto-trades";
 
 export const hubViewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
@@ -18,6 +18,7 @@ export function hubMetadata(lang: FattoLang): Metadata {
   return {
     title,
     description,
+    ...(tradeDraft ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: hubPath[lang], languages: { en: hubPath.en, it: hubPath.it, "x-default": hubPath.en } },
     openGraph: {
       title,
@@ -30,7 +31,7 @@ export function hubMetadata(lang: FattoLang): Metadata {
   };
 }
 
-/** Where a visitor picks their trade: a street with five shops. Sina chose it on Jan 1, 2027 (no clock, no hand). */
+/** Where a visitor picks their trade: a street with five shops (no clock, no hand as a control). */
 export default function HubPage({ lang }: { lang: FattoLang }) {
   const copy = say(hub, lang);
   const other: FattoLang = lang === "it" ? "en" : "it";
@@ -41,6 +42,7 @@ export default function HubPage({ lang }: { lang: FattoLang }) {
   return (
     <div lang={lang} className={`fatto fp tr tr-hub tr-bar ${fredoka.variable}`}>
       <Turn />
+      {tradeDraft && <p className="tr-note">{say(tradeUi.draft, lang)}</p>}
       <div className="fp-bar">
         <nav className="fp-wrap ft-nav" aria-label="Fatto!">
           <a href={hubPath[lang]}><Mark /></a>

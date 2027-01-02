@@ -31,6 +31,8 @@ const EXAMPLE = {
 const CSS = `
 *, ::before, ::after { animation: none !important; transition: none !important; }
 html { scrollbar-width: none; }
+.tr-note { display: none !important; }
+.tr-hub { --note: 0rem !important; }
 .fp-bar { position: absolute !important; inset: 0 0 auto; padding-top: 2.1rem; z-index: 9; background: none !important; border: 0 !important; }
 .fp-bar .fp-wrap { max-width: none; padding-inline: 3.2rem; }
 .fp-bar a:not(:first-child) { display: none !important; }
